@@ -1,0 +1,240 @@
+/* ==========================================================================
+   A4 Two-Page Editorial PDF Print Stylesheet
+   Page 1 = 新聞精讀 (News Intensive Reading + Vocab #1 + Notes)
+   Page 2 = 單字與文法 (Vocab #2-#5 + Key Grammar)
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm;
+}
+
+* {
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+body {
+  background: #ffffff !important;
+  color: #222222 !important;
+  font-size: 9pt !important;
+  line-height: 1.45 !important;
+}
+
+.no-print,
+.app-header,
+.app-footer,
+.app-toast,
+.home-progress-strip,
+.reader-toolbar,
+.focus-exit-bar,
+.selection-popover,
+.lookup-popover {
+  display: none !important;
+}
+
+.app-main {
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.magazine-spread {
+  display: block !important;
+  max-width: none !important;
+}
+
+.magazine-page {
+  background-color: #FAFAF6 !important;
+  background-image:
+    linear-gradient(to right, rgba(7, 83, 97, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(7, 83, 97, 0.04) 1px, transparent 1px) !important;
+  background-size: 16px 16px !important;
+  box-shadow: none !important;
+  border: 0.75pt solid rgba(7, 83, 97, 0.25) !important;
+  border-radius: 4px !important;
+  padding: 8mm 9mm !important;
+  margin: 0 !important;
+}
+
+.magazine-page.page-one {
+  page-break-after: always !important;
+  break-after: page !important;
+}
+
+.magazine-page.page-two {
+  page-break-before: always !important;
+  break-before: page !important;
+}
+
+.page-folio {
+  font-size: 7.5pt !important;
+  padding-bottom: 3pt !important;
+  margin-bottom: 6pt !important;
+}
+
+.headline-ja {
+  font-size: 13pt !important;
+  line-height: 1.4 !important;
+}
+
+.headline-zh {
+  font-size: 8.8pt !important;
+  margin-top: 3pt !important;
+}
+
+.headline-block {
+  margin-bottom: 6pt !important;
+  padding-bottom: 5pt !important;
+}
+
+.original-excerpt-box {
+  padding: 5pt 7pt !important;
+  margin-bottom: 6pt !important;
+}
+
+.excerpt-text {
+  font-size: 8pt !important;
+  line-height: 1.48 !important;
+}
+
+.adaptation-banner {
+  padding: 3pt 6pt !important;
+  margin-bottom: 5pt !important;
+  font-size: 7.5pt !important;
+}
+
+.article-body {
+  font-size: 8.8pt !important;
+  line-height: 1.65 !important;
+}
+
+.article-paragraph {
+  margin-bottom: 5pt !important;
+}
+
+.zh-translation {
+  padding: 4pt 6pt !important;
+  font-size: 7.8pt !important;
+  line-height: 1.45 !important;
+}
+
+.editorial-box {
+  padding: 6pt 8pt !important;
+  margin-bottom: 6pt !important;
+  break-inside: avoid;
+}
+
+.section-heading {
+  font-size: 9.5pt !important;
+  margin-bottom: 4pt !important;
+}
+
+.key-points-list {
+  gap: 4pt !important;
+}
+
+.kp-num {
+  width: 20px !important;
+  height: 20px !important;
+  font-size: 7.5pt !important;
+}
+
+.kp-title,
+.kp-detail {
+  font-size: 8pt !important;
+  line-height: 1.38 !important;
+}
+
+.impact-disclaimer {
+  padding: 3.5pt 6pt !important;
+  font-size: 7.8pt !important;
+  margin-bottom: 5pt !important;
+}
+
+.impact-columns {
+  grid-template-columns: 1fr 1fr !important;
+  gap: 5pt !important;
+}
+
+.impact-col {
+  padding: 4.5pt 6pt !important;
+}
+
+.impact-col ul {
+  font-size: 7.6pt !important;
+  line-height: 1.38 !important;
+}
+
+.vocab-stack {
+  gap: 5.5pt !important;
+}
+
+.vocab-card {
+  padding: 5.5pt 7.5pt !important;
+  margin-bottom: 0 !important;
+  break-inside: avoid;
+  border-left: 3.5pt solid #075361 !important;
+}
+
+.vocab-word {
+  font-size: 10.5pt !important;
+}
+
+.vocab-meaning,
+.example-ja,
+.example-zh,
+.context-text {
+  font-size: 7.8pt !important;
+  line-height: 1.4 !important;
+}
+
+.vocab-example-box {
+  padding: 3.5pt 5.5pt !important;
+  margin-bottom: 3.5pt !important;
+}
+
+.vocab-meta-grid {
+  gap: 5pt !important;
+  margin-bottom: 3.5pt !important;
+}
+
+.collocation-chip {
+  font-size: 7pt !important;
+  padding: 1pt 3.5pt !important;
+}
+
+.grammar-card {
+  padding: 6.5pt 8pt !important;
+  margin-top: 6pt !important;
+  border: 1.5pt solid #E77959 !important;
+  break-inside: avoid;
+}
+
+.grammar-pattern {
+  font-size: 10.5pt !important;
+}
+
+.grammar-core-grid {
+  gap: 5pt !important;
+  margin-bottom: 4pt !important;
+}
+
+.grammar-meaning,
+.grammar-connection,
+.grammar-nuance-box,
+.comparison-item,
+.mistake-item {
+  font-size: 7.6pt !important;
+  line-height: 1.38 !important;
+}
+
+.reading-note-section {
+  padding: 5pt 7pt !important;
+  break-inside: avoid;
+}
+
+.reading-note-textarea {
+  min-height: 36pt !important;
+  border: 0.75pt solid rgba(7, 83, 97, 0.25) !important;
+  font-size: 8pt !important;
+}

@@ -1,0 +1,16 @@
+{
+  "name": "japan-daily-reader",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "日本視角・每日新聞日文精讀系統（Japan Daily Reader）— 原生 HTML/CSS/JS + GitHub Actions 自動化 + Supabase 跨裝置同步",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "generate": "node scripts/generate_daily.mjs",
+    "validate": "node scripts/validator.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

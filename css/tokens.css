@@ -1,0 +1,37 @@
+:root {
+  /* Core Japanese Editorial Magazine Palette */
+  --bg-mist: #84A8B4;
+  --bg-mist-deep: #6D93A0;
+  --bg-mist-soft: #96B7C2;
+  --paper-cream: #FAFAF6;
+  --paper-elevated: #FFFFFF;
+  --paper-tint: #F3F2EB;
+  --teal-deep: #075361;
+  --teal-mid: #0F6C7D;
+  --teal-soft: rgba(7, 83, 97, 0.08);
+  --coral: #E77959;
+  --coral-deep: #C95B3C;
+  --coral-soft: rgba(231, 121, 89, 0.12);
+  --ink-primary: #333333;
+  --ink-secondary: #58656C;
+  --ink-muted: #76848C;
+  --border-subtle: rgba(7, 83, 97, 0.14);
+  --border-grid: rgba(7, 83, 97, 0.055);
+  --shadow-page: 0 18px 40px rgba(17, 45, 54, 0.18), 0 3px 10px rgba(17, 45, 54, 0.1);
+  --shadow-card: 0 2px 8px rgba(7, 83, 97, 0.06);
+
+  /* Typography */
+  --font-serif-jp: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+  --font-sans: 'Noto Sans TC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Reading Font Scale (default md) */
+  --read-size: 1.02rem;
+  --read-line-height: 2.05;
+
+  /* Radii & Spacing */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --container-max: 1440px;
+}

@@ -1,0 +1,20 @@
+{
+  "status": "ok",
+  "lastRunAt": "2026-12-06T07:30:00+08:00",
+  "lastSuccessAt": "2026-12-06T07:30:00+08:00",
+  "latestEditionDate": "2026-12-06",
+  "latestSource": "読売新聞",
+  "latestSourceUrl": "https://www.yomiuri.co.jp/politics/20261205-GYT1T00375/",
+  "totalEditions": 1,
+  "lastError": null,
+  "schedule": "每日台灣時間 07:30（UTC 23:30，含週末假日）",
+  "history": [
+    {
+      "runAt": "2026-12-06T07:30:00+08:00",
+      "status": "ok",
+      "editionDate": "2026-12-06",
+      "source": "読売新聞",
+      "message": "創刊號真實新聞晨報建立完成（読売新聞 2026-12-06 05:00 JST）"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+name: Daily Morning Edition & Deploy
+
+on:
+  schedule:
+    # 每日 UTC 23:30 = 台灣時間 (UTC+8) 隔日 07:30，全年無休（含週末假日）
+    - cron: '30 23 * * *'
+  workflow_dispatch:
+    inputs:
+      force_regenerate:
+        description: '若今日已有晨報，是否重新生成今日版本（絕不影響過往歷史晨報）'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+      preferred_category:
+        description: '優先分類關鍵字（選填，如 経済 / 政策 / 科技）'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-news-and-pages
+  cancel-in-progress: false
+
+jobs:
+  generate-daily:
+    runs-on: ubuntu-latest
+    outputs:
+      generation_failed: ${{ steps.generate.outcome == 'failure' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate today's real Japanese news edition
+        id: generate
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FORCE_REGENERATE: ${{ inputs.force_regenerate || 'false' }}
+          PREFERRED_CATEGORY: ${{ inputs.preferred_category || '' }}
+        run: node scripts/generate_daily.mjs
+
+      - name: Validate archived editions & run unit tests
+        run: |
+          npm run validate
+          npm test
+
+      - name: Commit updated data files (editions.json & status.json)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/editions.json data/status.json
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+          else
+            if [ "${{ steps.generate.outcome }}" = "failure" ]; then
+              git commit -m "chore(status): record daily generation failure (existing editions preserved)"
+            else
+              git commit -m "chore(daily): publish morning edition ($(TZ=Asia/Taipei date +%Y-%m-%d))"
+            fi
+            git push origin HEAD:main
+          fi
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Report generation error if failed
+        if: steps.generate.outcome == 'failure'
+        run: |
+          echo "::warning::今日自動生成失敗，已完整保留所有既有晨報並將錯誤原因紀錄於 data/status.json。"
+
+  deploy-pages:
+    needs: generate-daily
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

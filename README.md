@@ -14,7 +14,7 @@
 
 ## 上線 3 步驟設定
 
-1. **開啟 GitHub Pages**：前往 Repository `Settings → Pages`，將 Source 設為 **GitHub Actions**，推送後即可於 `https://peijutsai1210.github.io/japan-daily-reader/` 存取固定網址。
+1. **開啟 GitHub Pages**：前往 Repository `Settings → Pages`，將 Source 設為 **GitHub Actions**，推送後即可於 `https://peijutsai1210.github.io/japan-daily-reader-web/` 存取固定網址。
 2. **設定 `GEMINI_API_KEY` Secret**：前往 Repository `Settings → Secrets and variables → Actions`，新增 Repository secret `GEMINI_API_KEY`（填入您的 Google Gemini API Key，絕不暴露於前端）。
 3. **設定 Supabase 跨裝置同步**：
    - 於 [Supabase Dashboard](https://supabase.com/dashboard/projects) 建立免費專案。

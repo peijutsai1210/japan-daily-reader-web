@@ -2,7 +2,7 @@ export const APP_CONFIG = {
   name: '日本視角・每日新聞日文精讀系統',
   shortName: 'Japan Daily Reader',
   version: '1.0.0',
-  repoUrl: 'https://github.com/peijutsai1210/japan-daily-reader',
+  repoUrl: 'https://github.com/peijutsai1210/japan-daily-reader-web',
   storageKey: 'jdr_user_state_v1',
   supabaseConfigKey: 'jdr_supabase_config_v1',
   supabaseSessionKey: 'jdr_supabase_session_v1',

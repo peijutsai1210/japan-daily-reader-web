@@ -302,3 +302,26 @@ drop trigger if exists trg_review_logs_updated_at on public.user_review_logs;
 create trigger trg_review_logs_updated_at
   before update on public.user_review_logs
   for each row execute function public.set_updated_at();
+
+-- ----------------------------------------------------------------------------
+-- 7. 角色權限最小化（僅允許已登入使用者經 RLS 存取，撤銷未登入 anon 存取）
+-- ----------------------------------------------------------------------------
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on table
+  public.user_learning_profiles,
+  public.user_article_states,
+  public.user_vocabulary,
+  public.user_grammar,
+  public.user_notes,
+  public.user_review_logs
+to authenticated;
+
+revoke all on table
+  public.user_learning_profiles,
+  public.user_article_states,
+  public.user_vocabulary,
+  public.user_grammar,
+  public.user_notes,
+  public.user_review_logs
+from anon;
+

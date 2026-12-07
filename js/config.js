@@ -13,8 +13,8 @@ export const APP_CONFIG = {
 // 若希望所有裝置免手動輸入 Supabase URL / Anon Key，可於建立專案後填入這兩個「公開」欄位
 // （注意：只填 Publishable / Anon Key，絕不可將 Service Role Secret Key 放入前端！）
 export const DEFAULT_SUPABASE_CONFIG = {
-  url: '',
-  anonKey: '',
+  url: 'https://blepsajslqzdpwrmniwu.supabase.co',
+  anonKey: 'sb_publishable_oI-E9bzn8IZe_1xrj9YIzg_ph1JVnmq',
 };
 
 export const MASTERY_LEVELS = [

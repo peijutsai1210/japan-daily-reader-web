@@ -1,14 +1,277 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-06T07:30:00+08:00",
+  "updatedAt": "2026-12-08T05:11:08.292Z",
   "editions": [
+    {
+      "id": "2026-12-08",
+      "date": "2026-12-08",
+      "displayDate": "2026年12月8日（二）",
+      "category": "経済・商業",
+      "tags": [
+        "NHK受信料",
+        "行政手続",
+        "法令遵守"
+      ],
+      "source": {
+        "name": "読売新聞",
+        "url": "https://www.yomiuri.co.jp",
+        "publishedAt": "2026-12-08T03:00:00.000Z",
+        "publishedLabel": "2026年12月8日 12:00 JST",
+        "country": "JP"
+      },
+      "titleJa": "市がNHKに３６６万円未払い、議会中継用ディスプレーなど４４台で受信契約結んでおらず…支払い手続きへ - 読売新聞",
+      "titleJaRuby": "<ruby>市<rt>し</rt></ruby>がNHKに３６６<ruby>万<rt>まん</rt></ruby><ruby>円<rt>えん</rt></ruby><ruby>未<rt>み</rt></ruby><ruby>払<rt>ばら</rt></ruby>い、<ruby>議<rt>ぎ</rt></ruby><ruby>会<rt>かい</rt></ruby><ruby>中<rt>ちゅう</rt></ruby><ruby>継<rt>けい</rt></ruby><ruby>用<rt>よう</rt></ruby>ディスプレーなど４４<ruby>台<rt>だい</rt></ruby>で<ruby>受<rt>じゅ</rt></ruby><ruby>信<rt>しん</rt></ruby><ruby>契<rt>けい</rt></ruby><ruby>約<rt>やく</rt></ruby><ruby>結<rt>むす</rt></ruby>んでおらず…<ruby>支<rt>し</rt></ruby><ruby>払<rt>はら</rt></ruby>い<ruby>手<rt>て</rt></ruby><ruby>続<rt>つづ</rt></ruby>きへ - <ruby>読<rt>よみ</rt></ruby><ruby>売<rt>うり</rt></ruby><ruby>新<rt>しん</rt></ruby><ruby>聞<rt>ぶん</rt></ruby>",
+      "titleZh": "市政府未向NHK支付366萬日圓，44台市議會轉播顯示器等未簽署收視契約…現已展開支付程序 - 讀賣新聞",
+      "originalExcerpt": {
+        "text": "市が議会中継用ディスプレーなど４４台でNHKとの受信契約を結んでおらず、計３６６万円の未払いが発生していたことが判明した。市は今後、必要な契約を締結し、過去の未払い分を含む支払い手続きを進める方針である。",
+        "attribution": "出典：読売新聞｜依法合理引用原文導言摘錄"
+      },
+      "article": {
+        "isAdapted": true,
+        "adaptationNotice": "編寫精讀文章｜JLPT N1・商務日文教材（依據読売新聞原報導事實改寫，非原文全文轉載）",
+        "level": "JLPT N1・商務日文",
+        "paragraphs": [
+          {
+            "id": "p1",
+            "ja": "ある自治体において、市役所および議会施設内に設置されていた議会中継用ディスプレーを含む合計４４台の受信機器について、日本放送協会（NHK）との受信契約が長期間にわたり締結されていなかった事実が明らかとなった。これに伴い、本来支払われるべきであった受信料の未払いが発生しており、その総額は約３６６万円に上るに至った。自治体側の管理態勢の不備が指摘される中、行政機関としての説明責任が問われる事態となっている。",
+            "jaRuby": "ある<ruby>自<rt>じ</rt></ruby><ruby>治<rt>ち</rt></ruby><ruby>体<rt>たい</rt></ruby>において、<ruby>市<rt>し</rt></ruby><ruby>役<rt>やく</rt></ruby><ruby>所<rt>しょ</rt></ruby>および<ruby>議<rt>ぎ</rt></ruby><ruby>会<rt>かい</rt></ruby><ruby>施<rt>し</rt></ruby><ruby>設<rt>せつ</rt></ruby><ruby>内<rt>ない</rt></ruby>に<ruby>設<rt>せっ</rt></ruby><ruby>置<rt>ち</rt></ruby>されていた<ruby>議<rt>ぎ</rt></ruby><ruby>会<rt>かい</rt></ruby><ruby>中<rt>ちゅう</rt></ruby><ruby>継<rt>けい</rt></ruby><ruby>用<rt>よう</rt></ruby>ディスプレーを<ruby>含<rt>ふく</rt></ruby>む<ruby>合<rt>ごう</rt></ruby><ruby>計<rt>けい</rt></ruby>４４<ruby>台<rt>だい</rt></ruby>の<ruby>受<rt>じゅ</rt></ruby><ruby>信<rt>しん</rt></ruby><ruby>機<rt>き</rt></ruby><ruby>器<rt>き</rt></ruby>について、<ruby>日<rt>に</rt></ruby><ruby>本<rt>ほん</rt></ruby><ruby>放<rt>ほう</rt></ruby><ruby>送<rt>そう</rt></ruby><ruby>協<rt>きょう</rt></ruby><ruby>会<rt>かい</rt></ruby>（NHK）との<ruby>受<rt>じゅ</rt></ruby><ruby>信<rt>しん</rt></ruby><ruby>契<rt>けい</rt></ruby><ruby>約<rt>やく</rt></ruby>が<ruby>長<rt>ちょう</rt></ruby><ruby>期<rt>き</rt></ruby><ruby>間<rt>かん</rt></ruby>にわたり<ruby>締<rt>てい</rt></ruby><ruby>結<rt>けつ</rt></ruby>されていなかった<ruby>事<rt>じ</rt></ruby><ruby>実<rt>じつ</rt></ruby>が<ruby>明<rt>あき</rt></ruby>らかとなった。これに<ruby>伴<rt>ともな</rt></ruby>い、<ruby>本<rt>ほん</rt></ruby><ruby>来<rt>らい</rt></ruby><ruby>支<rt>し</rt></ruby><ruby>払<rt>はら</rt></ruby>われるべきであった<ruby>受<rt>じゅ</rt></ruby><ruby>信<rt>しん</rt></ruby><ruby>料<rt>りょう</rt></ruby>の<ruby>未<rt>み</rt></ruby><ruby>払<rt>ばら</rt></ruby>いが発生しており、その<ruby>総<rt>そう</rt></ruby><ruby>額<rt>がく</rt></ruby>は約３６６<ruby>万<rt>まん</rt></ruby><ruby>円<rt>えん</rt></ruby>に<ruby>上<rt>のぼ</rt></ruby>るに<ruby>至<rt>いた</rt></ruby>った。<ruby>自<rt>じ</rt></ruby><ruby>治<rt>ち</rt></ruby><ruby>体<rt>たい</rt></ruby><ruby>側<rt>がわ</rt></ruby>の<ruby>管<rt>かん</rt></ruby><ruby>理<rt>り</rt></ruby><ruby>態<rt>たい</rt></ruby><ruby>勢<rt>せい</rt></ruby>の<ruby>不<rt>ふ</rt></ruby><ruby>備<rt>び</rt></ruby>が<ruby>指<rt>し</rt></ruby><ruby>摘<rt>てき</rt></ruby>される<ruby>中<rt>なか</rt></ruby>、<ruby>行<rt>ぎょう</rt></ruby><ruby>政<rt>せい</rt></ruby><ruby>機<rt>き</rt></ruby><ruby>関<rt>かん</rt></ruby>としての<ruby>説<rt>せつ</rt></ruby><ruby>明<rt>めい</rt></ruby><ruby>責<rt>せき</rt></ruby><ruby>任<rt>にん</rt></ruby>が<ruby>問<rt>と</rt></ruby>われる<ruby>事<rt>じ</rt></ruby><ruby>態<rt>たい</rt></ruby>となっている。",
+            "zh": "在某地方政府中，證實包含設置於市政廳及議會設施內的議會轉播顯示器等共計44台接收設備，長期以來未與日本放送協會（NHK）簽署收視契約。隨之而來的是產生了原本應繳納的收視費欠繳情況，其總金額已達到了約366萬日圓。在地方政府方面的管理體制瑕疵被指出的同時，其作為行政機關的說明責任也面臨嚴肅拷問。"
+          },
+          {
+            "id": "p2",
+            "ja": "今回の事態が露呈した経緯としては、庁内における固定資産および各種設備の管理状況に関する総点検を実施した際、放送受信機能を有する機器の一部で契約手続きが漏れていたことが発見されたためである。議会中継の視聴を目的として導入されたモニター機器などは、受信契約の対象外であると担当部門が誤解していた可能性が指摘されている。行政現場における法的な遵守事項の確認漏れや内部チェック体制の形骸化が、長年にわたる契約不履行を招く原因となった。",
+            "jaRuby": "「<ruby>今<rt>こん</rt></ruby><ruby>回<rt>かい</rt></ruby>の<ruby>事<rt>じ</rt></ruby><ruby>態<rt>たい</rt></ruby>が<ruby>露<rt>ろ</rt></ruby><ruby>呈<rt>てい</rt></ruby>した<ruby>経<rt>けい</rt></ruby><ruby>緯<rt>い</rt></ruby>としては、<ruby>庁<rt>ちょう</rt></ruby><ruby>内<rt>ない</rt></ruby>における<ruby>固<rt>こ</rt></ruby><ruby>定<rt>てい</rt></ruby><ruby>資<rt>し</rt></ruby><ruby>産<rt>さん</rt></ruby>および<ruby>各<rt>かく</rt></ruby><ruby>種<rt>しゅ</rt></ruby><ruby>設<rt>せつ</rt></ruby><ruby>備<rt>び</rt></ruby>の<ruby>管<rt>かん</rt></ruby><ruby>理<rt>り</rt></ruby><ruby>状<rt>じょう</rt></ruby><ruby>況<rt>きょう</rt></ruby>に<ruby>関<rt>かん</rt></ruby>する<ruby>総<rt>そう</rt></ruby><ruby>点<rt>てん</rt></ruby><ruby>検<rt>けん</rt></ruby>を<ruby>実<rt>じっ</rt></ruby><ruby>施<rt>し</rt></ruby>した<ruby>際<rt>さい</rt></ruby>、<ruby>放<rt>ほう</rt></ruby><ruby>送<rt>そう</rt></ruby><ruby>受<rt>じゅ</rt></ruby><ruby>信<rt>しん</rt></ruby><ruby>機<rt>き</rt></ruby><ruby>能<rt>のう</rt></ruby>を<ruby>有<rt>ゆう</rt></ruby>する<ruby>機<rt>き</rt></ruby><ruby>器<rt>き</rt></ruby>の<ruby>一<rt>いち</rt></ruby><ruby>部<rt>ぶ</rt></ruby>で<ruby>契<rt>けい</rt></ruby><ruby>約<rt>やく</rt></ruby><ruby>手<rt>て</rt></ruby><ruby>続<rt>つづ</rt></ruby>きが<ruby>漏<rt>も</rt></ruby>れていたことが<ruby>発<rt>はっ</rt></ruby><ruby>見<rt>けん</rt></ruby>されたためである。<ruby>議<rt>ぎ</rt></ruby><ruby>会<rt>かい</rt></ruby><ruby>中<rt>ちゅう</rt></ruby><ruby>継<rt>けい</rt></ruby>の<ruby>視<rt>し</rt></ruby><ruby>聴<rt>ちょう</rt></ruby>を<ruby>目<rt>もく</rt></ruby><ruby>的<rt>てき</rt></ruby>として<ruby>導<rt>どう</rt></ruby><ruby>入<rt>にゅう</rt></ruby>されたモニター<ruby>機<rt>き</rt></ruby><ruby>器<rt>き</rt></ruby>などは、<ruby>受<rt>じゅ</rt></ruby><ruby>信<rt>しん</rt></ruby><ruby>契<rt>けい</rt></ruby><ruby>約<rt>やく</rt></ruby>の<ruby>対<rt>たい</rt></ruby><ruby>象<rt>しょう</rt></ruby><ruby>外<rt>がい</rt></ruby>であると<ruby>担<rt>たん</rt></ruby><ruby>当<rt>とう</rt></ruby><ruby>部<rt>ぶ</rt></ruby><ruby>門<rt>もん</rt></ruby>が<ruby>誤<rt>ご</rt></ruby><ruby>解<rt>かい</rt></ruby>していた<ruby>可<rt>か</rt></ruby><ruby>能<rt>のう</rt></ruby><ruby>性<rt>せい</rt></ruby>が<ruby>指<rt>し</rt></ruby><ruby>摘<rt>てき</rt></ruby>されている。<ruby>行<rt>ぎょう</rt></ruby><ruby>政<rt>せい</rt></ruby><ruby>現<rt>げん</rt></ruby><ruby>場<rt>ば</rt></ruby>における<ruby>法<rt>ほう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>遵<rt>じゅん</rt></ruby><ruby>守<rt>しゅ</rt></ruby><ruby>事<rt>じ</rt></ruby><ruby>項<rt>こう</rt></ruby>の<ruby>確<rt>かく</rt></ruby><ruby>認<rt>にん</rt></ruby><ruby>漏<rt>も</rt></ruby>れや<ruby>内<rt>ない</rt></ruby><ruby>部<rt>ぶ</rt></ruby>チェック<ruby>体<rt>たい</rt></ruby><ruby>制<rt>せい</rt></ruby>の<ruby>形<rt>けい</rt></ruby><ruby>骸<rt>がい</rt></ruby><ruby>化<rt>か</rt></ruby>が、<ruby>長<rt>なが</rt></ruby>年にわたる<ruby>契<rt>けい</rt></ruby><ruby>約<rt>やく</rt></ruby><ruby>不<rt>ふ</rt></ruby><ruby>履<rt>り</rt></ruby><ruby>行<rt>こう</rt></ruby>を<ruby>招<rt>まね</rt></ruby>く<ruby>原<rt>げん</rt></ruby><ruby>因<rt>いん</rt></ruby>となった。",
+            "zh": "這次事件暴露的經過，是在針對市政廳內固定資產及各項設備的管理狀況進行全面盤點時，發現了部分具備廣播接收功能的設備遺漏了簽約程序。專家指出，負責部門可能誤以為專為觀看議會轉播而引進的螢幕設備不屬於收視契約範圍。行政現場對法律合規事項的確認疏漏以及內部稽核體制的流於形式，成了導致多年來未履行契約的原因。"
+          },
+          {
+            "id": "p3",
+            "ja": "市はこの深刻な事態を重く受け止め、未払いとなっていた約３６６万円について、速やかに過去に遡って契約を補正し、必要な支払い手続きを進める方針を確定させた。また、再発防止に向けた全庁的なガイドラインの改定と契約状況の定期点検を義務付ける措置を講じることを決定した。公金を取り扱う行政組織として、法令遵守の推進と管理体制の抜本的な見直しにより、市民からの信頼回復を図ることが強く求められている。契約の適正化に向けた今後の迅速な対応と決算処理の進展が注視されている。",
+            "jaRuby": "<ruby>市<rt>し</rt></ruby>はこの<ruby>深<rt>しん</rt></ruby><ruby>刻<rt>こく</rt></ruby>な<ruby>事<rt>じ</rt></ruby><ruby>態<rt>たい</rt></ruby>を<ruby>重<rt>おも</rt></ruby>く<ruby>受<rt>う</rt></ruby>け<ruby>止<rt>と</rt></ruby>め、<ruby>未<rt>み</rt></ruby><ruby>払<rt>ばら</rt></ruby>いとなっていた<ruby>約<rt>やく</rt></ruby>３６６<ruby>万<rt>まん</rt></ruby><ruby>円<rt>えん</rt></ruby>について、<ruby>速<rt>すみや</rt></ruby>かに<ruby>過<rt>か</rt></ruby><ruby>去<rt>こ</rt></ruby>に<ruby>遡<rt>さかのぼ</rt></ruby>って<ruby>契<rt>けい</rt></ruby><ruby>約<rt>やく</rt></ruby>を<ruby>補<rt>ほ</rt></ruby><ruby>正<rt>せい</rt></ruby>し、<ruby>必<rt>ひつ</rt></ruby><ruby>要<rt>よう</rt></ruby>な<ruby>支<rt>し</rt></ruby><ruby>払<rt>はら</rt></ruby>い<ruby>手<rt>て</rt></ruby><ruby>続<rt>つづ</rt></ruby>きを<ruby>進<rt>すく</rt></ruby>める<ruby>方<rt>ほう</rt></ruby><ruby>針<rt>しん</rt></ruby>を<ruby>確<rt>かく</rt></ruby><ruby>定<rt>てい</rt></ruby>させた。また、<ruby>再<rt>さい</rt></ruby><ruby>発<rt>はつ</rt></ruby><ruby>防<rt>ぼう</rt></ruby><ruby>止<rt>し</rt></ruby>に<ruby>向<rt>む</rt></ruby>けた<ruby>全<rt>ぜん</rt></ruby><ruby>庁<rt>ちょう</rt></ruby><ruby>的<rt>てき</rt></ruby>なガイドラインの<ruby>改<rt>かい</rt></ruby><ruby>定<rt>てい</rt></ruby><ruby>と<ruby>契<rt>けい</rt></ruby><ruby>約<rt>やく</rt></ruby><ruby>状<rt>じょう</rt></ruby><ruby>況<rt>きょう</rt></ruby>の<ruby>定<rt>てい</rt></ruby><ruby>期<rt>き</rt></ruby><ruby>点<rt>てん</rt></ruby><ruby>検<rt>けん</rt></ruby>を<ruby>義<rt>ぎ</rt></ruby><ruby>務<rt>む</rt></ruby><ruby>付<rt>づ</rt></ruby>ける<ruby>措<rt>そ</rt></ruby><ruby>置<rt>ち</rt></ruby>を<ruby>講<rt>こう</rt></ruby>じることを<ruby>決<rt>けっ</rt></ruby><ruby>定<rt>てい</rt></ruby>した。<ruby>公<rt>こう</rt></ruby><ruby>金<rt>きん</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>扱<rt>あつか</rt></ruby>う<ruby>行<rt>ぎょう</rt></ruby><ruby>政<rt>せい</rt></ruby><ruby>組<rt>そ</rt></ruby><ruby>織<rt>しき</rt></ruby>として、<ruby>法<rt>ほう</rt></ruby><ruby>令<rt>れい</rt></ruby><ruby>遵<rt>じゅん</rt></ruby><ruby>守<rt>しゅ</rt></ruby>の<ruby>推<rt>すい</rt></ruby><ruby>進<rt>しん</rt></ruby>と<ruby>管<rt>かん</rt></ruby><ruby>理<rt>り</rt></ruby><ruby>体<rt>たい</rt></ruby><ruby>制<rt>せい</rt></ruby>の<ruby>抜<rt>ばっ</rt></ruby><ruby>本<rt>ぽん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>見<rt>み</rt></ruby><ruby>直<rt>なお</rt></ruby>しにより、<ruby>市<rt>し</rt></ruby><ruby>民<rt>みん</rt></ruby>からの<ruby>信<rt>しん</rt></ruby><ruby>頼<rt>らい</rt></ruby><ruby>回<rt>かい</rt></ruby><ruby>復<rt>ふく</rt></ruby>を<ruby>図<rt>はか</rt></ruby>ることが<ruby>強<rt>つよ</rt></ruby><ruby>く<ruby>求<rt>もと</rt></ruby>められている。<ruby>契<rt>けい</rt></ruby><ruby>約<rt>やく</rt></ruby>の<ruby>適<rt>てき</rt></ruby><ruby>正<rt>せい</rt></ruby><ruby>化<rt>か</rt></ruby>に<ruby>向<rt>む</rt></ruby>けた<ruby>今<rt>こん</rt></ruby><ruby>後<rt>ご</rt></ruby>の<ruby>迅<rt>じん</rt></ruby><ruby>速<rt>そく</rt></ruby>な<ruby>対<rt>たい</rt></ruby><ruby>応<rt>おう</rt></ruby>と<ruby>決<rt>けっ</rt></ruby><ruby>算<rt>さん</rt></ruby><ruby>処<rt>しょ</rt></ruby><ruby>理<rt>り</rt></ruby>の<ruby>進<rt>しん</rt></ruby><ruby>展<rt>てん</rt></ruby>が<ruby>注<rt>ちゅう</rt></ruby><ruby>視<rt>し</rt></ruby>されている。",
+            "zh": "市政府極為重視此一嚴肅事態，方針已定將針對欠繳的約366萬日圓迅速追溯修正契約，並推動必要的支付程序。此外，也決定採取強制執行全廳指引修訂與定期盤點契約狀況等應對措施，以防止再次發生。作為管理公款的行政組織，極需透過推動法令遵循與徹底檢討管理體制來重塑市民信心。未來致力於契約合規化的迅速應對與決算處理進展正受到密切關注。"
+          }
+        ]
+      },
+      "keyPoints": [
+        {
+          "title": "議会中継機器など44台の契約漏れ",
+          "detail": "市府內部盤點發現，包含議會轉播顯示器在內共44台具收視功能的設備長期未與NHK締結收視契約。"
+        },
+        {
+          "title": "未払い総額366万円の支払いへ",
+          "detail": "市府決定追溯補正契約，並依法進展相關預算與支付手續，補繳總計約366萬日圓的收視費欠款。"
+        },
+        {
+          "title": "行政体制の再発防止と管理見直し",
+          "detail": "為修復市民信任，市府將修訂全廳公共設備管理指引，並建立定期核查設備合規契約狀況的機制。"
+        }
+      ],
+      "impactAnalysis": {
+        "disclaimer": "以下是整理者的分析，不是新聞內容。",
+        "facts": [
+          "市政府共有44台議會轉播顯示器等設備未與NHK簽署廣播收視契約。",
+          "累計未支付金額為366萬日圓，市政府已啟動補簽契約與相關補繳程序的辦理。"
+        ],
+        "inferences": [
+          "地方政府內部的固定資產清查與法令遵循（Compliance）稽核可能長期存在死角。",
+          "追溯補繳費用將涉及公款決算與內部管理責任的後續追究。"
+        ]
+      },
+      "vocabulary": [
+        {
+          "id": "v-20261208-1",
+          "word": "締結",
+          "reading": "ていけつ",
+          "pos": "名詞・サ變動詞",
+          "jlpt": "N1",
+          "colorKey": "teal",
+          "meaningZh": "締結、簽署（契約等）",
+          "newsExample": {
+            "ja": "日本放送協会（NHK）との受信契約が長期間にわたり締結されていなかった事実が明らかとなった。",
+            "zh": "與日本放送協會（NHK）之間的收視契約長期未曾簽署的事實已被證實。",
+            "sourceLabel": "出自本篇精讀文章（依據読売新聞報導改寫）"
+          },
+          "collocations": [
+            "契約を締結する（簽訂契約）",
+            "条約の締結（條約的締結）",
+            "協定を締結する（簽署協定）"
+          ],
+          "context": "常用於法律、商業與行政領域，表示正式簽署具有法律效力的契約或協定。",
+          "extensionExample": {
+            "ja": "両社は業務提携に関する正式な契約を締結した。",
+            "zh": "兩家公司簽署了關於業務合作的正式契約。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        },
+        {
+          "id": "v-20261208-2",
+          "word": "未払い",
+          "reading": "みばらい",
+          "pos": "名詞・ノ形容詞",
+          "jlpt": "N1",
+          "colorKey": "coral",
+          "meaningZh": "未付、欠繳",
+          "newsExample": {
+            "ja": "本来支払われるべきであった受信料の未払いが発生しており、その総額は約３６６万円に上るに至った。",
+            "zh": "產生了原本應繳納的收視費欠繳情況，其總金額已達到約366萬日圓。",
+            "sourceLabel": "出自本篇精讀文章（依據読売新聞報導改寫）"
+          },
+          "collocations": [
+            "未払い金（未付金、應付款項）",
+            "未払いを解消する（消除欠繳）",
+            "未払い残高（未付餘額）"
+          ],
+          "context": "常用於會計、法務與商業談判，指尚未完成支付的款項或帳單。",
+          "extensionExample": {
+            "ja": "未払いとなっている代金の請求書を再発行した。",
+            "zh": "重新開立了尚未支付款項的帳單。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        },
+        {
+          "id": "v-20261208-3",
+          "word": "露呈",
+          "reading": "ろてい",
+          "pos": "名詞・サ變動詞",
+          "jlpt": "N1",
+          "colorKey": "indigo",
+          "meaningZh": "暴露、顯露（缺陷或問題）",
+          "newsExample": {
+            "ja": "今回の事態が露呈した経緯としては、庁内における固定資産の管理状況に関する総点検を実施した際、契約手続きの漏れを発見したためである。",
+            "zh": "這次事件被揭露的經過，是在針對市政廳內部固定資產管理狀況進行全面盤點時，發現了契約程序疏漏所致。",
+            "sourceLabel": "出自本篇精讀文章（依據読売新聞報導改寫）"
+          },
+          "collocations": [
+            "問題点が露呈する（問題點暴露無遺）",
+            "弱点が露呈する（弱點顯露）",
+            "管理体制の欠陥が露呈する（管理體制的缺陷顯露）"
+          ],
+          "context": "多用於新聞報導與檢討報告中，指隱藏的問題、漏洞或缺點顯露出來。",
+          "extensionExample": {
+            "ja": "システム障害により、セキュリティ体制の脆弱性が露呈した。",
+            "zh": "因系統故障，安全體制的脆弱性暴露無遺。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        },
+        {
+          "id": "v-20261208-4",
+          "word": "経緯",
+          "reading": "けいい",
+          "pos": "名詞",
+          "jlpt": "N1",
+          "colorKey": "amber",
+          "meaningZh": "來龍去脈、經過",
+          "newsExample": {
+            "ja": "今回の事態が露呈した経緯としては、庁内における固定資産および各種設備の管理状況に関する総点検を実施した際、契約手続きの漏れが発見されたためである。",
+            "zh": "這次事件被揭露的來龍去脈，是在針對市政廳內部固定資產及各項設備管理狀況進行全面盤點時，發現了契約程序的遺漏。",
+            "sourceLabel": "出自本篇精讀文章（依據読売新聞報導改寫）"
+          },
+          "collocations": [
+            "事態の経緯（事件的經過）",
+            "経緯を報告する（報告來龍去脈）",
+            "経緯を説明する（說明事情經過）"
+          ],
+          "context": "商務報告與公文書中必備詞彙，用於向主管、客戶或大眾說明事件演變過程。",
+          "extensionExample": {
+            "ja": "トラブルが発生した経緯について詳細な報告書を作成した。",
+            "zh": "針對異常發生的來龍去脈製作了詳細報告書。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        },
+        {
+          "id": "v-20261208-5",
+          "word": "措置",
+          "reading": "そち",
+          "pos": "名詞・サ變動詞",
+          "jlpt": "N1",
+          "colorKey": "sage",
+          "meaningZh": "處置、措施",
+          "newsExample": {
+            "ja": "再発防止に向けた全庁的なガイドラインの改定と契約状況の定期点検を義務付ける措置を講じることを決定した。",
+            "zh": "決定採取修訂全廳指引並強制規定定期盤點契約狀況等應對措施，以防止再次發生。",
+            "sourceLabel": "出自本篇精讀文章（依據読売新聞報導改寫）"
+          },
+          "collocations": [
+            "措置を講じる（採取措施）",
+            "緊急措置（緊急措施）",
+            "適切な措置（妥善處置）"
+          ],
+          "context": "常用於行政機關或企業發布政策、檢討改善方案時，表示針對特定問題發揮約束力或解決問題的具體行動。",
+          "extensionExample": {
+            "ja": "個人情報漏洩への対応として、適切な保護措置が講じられた。",
+            "zh": "作為個人資料外洩的應對措施，已採取適當的保護措施。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        }
+      ],
+      "grammar": {
+        "id": "g-20261208-1",
+        "pattern": "〜に至る",
+        "reading": "〜にいたる",
+        "jlpt": "N1",
+        "meaningZh": "演變成～結果／達到～程度",
+        "nuance": "用於描述某種事態經過一定的時間發展或過程後，最終到達某種極端、重大或嚴重的狀態與結果。語氣極為正式，常出現在新聞報導、檢討報告與商業書面語中。",
+        "connection": "動詞連體形 / 名詞 ＋ に至る",
+        "articleExample": {
+          "ja": "これに伴い、本来支払われるべきであった受信料の未払いが発生しており、その総額は約３６６万円に上るに至った。",
+          "zh": "隨之而來的是產生了原本應繳納的收視費欠繳情況，其總金額已達到了約366萬日圓。",
+          "sourceLabel": "出自本篇精讀文章"
+        },
+        "extensionExamples": [
+          {
+            "ja": "十分な見直しが行われないまま改修が進められ、予算の超過に至った。",
+            "zh": "在未進行充分檢討的情況下推進整修，最終演變成預算超支的情況。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          },
+          {
+            "ja": "長年の管理不足が原因で問題が巨大化し、法的措置に至る可能性もある。",
+            "zh": "因長年管理不足導致問題擴大，最終甚至有可能演變成採取法律行動的局面。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        ],
+        "comparisons": [
+          {
+            "pattern": "〜に至る",
+            "difference": "強調事態經過累積或發展後，到達了最終的結果或階段（多用於客觀報導或重大轉折）。"
+          },
+          {
+            "pattern": "〜に及ぶ",
+            "difference": "強調影響範圍之廣、金額數量之大或時間時間之長（如：數年間に及ぶ／被害が全国に及ぶ）。"
+          }
+        ],
+        "commonMistakes": [
+          {
+            "wrong": "× 未払いの総額は約３６６万円に上るに至りましたです。",
+            "right": "○ 未払いの総額は約３６６万円に上るに至りました。",
+            "explanation": "「に至る」接續在動詞原形「上る」之後，結尾不應重複疊加敬語助動詞形態。"
+          },
+          {
+            "wrong": "× 管理不足に至って契約を忘れた。",
+            "right": "○ 管理不足により契約手続きが漏れるに至った。",
+            "explanation": "「〜に至る」表示過程發展的終點與結果，而非單純原因；表示原因應使用「〜により」或「〜によって」。"
+          }
+        ]
+      },
+      "issueNumber": 2
+    },
     {
       "id": "2026-12-06",
       "date": "2026-12-06",
       "displayDate": "2026年12月6日（日）",
       "issueNumber": 1,
       "category": "政策・科技",
-      "tags": ["AI導入", "人手不足", "成長戦略", "日本政策"],
+      "tags": [
+        "AI導入",
+        "人手不足",
+        "成長戦略",
+        "日本政策"
+      ],
       "source": {
         "name": "読売新聞",
         "url": "https://www.yomiuri.co.jp/politics/20261205-GYT1T00375/",

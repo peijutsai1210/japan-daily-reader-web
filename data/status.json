@@ -1,14 +1,21 @@
 {
   "status": "ok",
-  "lastRunAt": "2026-12-06T07:30:00+08:00",
-  "lastSuccessAt": "2026-12-06T07:30:00+08:00",
-  "latestEditionDate": "2026-12-06",
+  "lastRunAt": "2026-12-08T13:09:48.177+08:00",
+  "lastSuccessAt": "2026-12-08T13:09:48.177+08:00",
+  "latestEditionDate": "2026-12-08",
   "latestSource": "読売新聞",
-  "latestSourceUrl": "https://www.yomiuri.co.jp/politics/20261205-GYT1T00375/",
-  "totalEditions": 1,
+  "latestSourceUrl": "https://www.yomiuri.co.jp",
+  "totalEditions": 2,
   "lastError": null,
   "schedule": "每日台灣時間 07:30（UTC 23:30，含週末假日）",
   "history": [
+    {
+      "runAt": "2026-12-08T13:09:48.177+08:00",
+      "status": "ok",
+      "editionDate": "2026-12-08",
+      "source": "読売新聞",
+      "message": "成功生成 2026-12-08 晨報（來源：読売新聞）"
+    },
     {
       "runAt": "2026-12-06T07:30:00+08:00",
       "status": "ok",

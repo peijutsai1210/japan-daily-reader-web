@@ -15,19 +15,14 @@ const EDITIONS_PATH = path.join(ROOT_DIR, 'data', 'editions.json');
 const STATUS_PATH = path.join(ROOT_DIR, 'data', 'status.json');
 
 const RSS_FEEDS = [
-  { name: 'NHK', url: 'https://www3.nhk.or.jp/rss/news/cat0.xml', categoryHint: '社会・総合', priority: 10 },
+  { name: '日本経済新聞', url: 'https://assets.wor.jp/rss/rdf/nikkei/news.rdf', categoryHint: '経済・商業', priority: 13 },
+  { name: '読売新聞', url: 'https://assets.wor.jp/rss/rdf/yomiuri/latestnews.rdf', categoryHint: '社会・総合', priority: 12 },
+  { name: '朝日新聞', url: 'https://www.asahi.com/rss/asahi/business.rdf', categoryHint: '経済・商業', priority: 12 },
+  { name: '産経新聞', url: 'https://assets.wor.jp/rss/rdf/sankei/economy.rdf', categoryHint: '経済・商業', priority: 11 },
+  { name: '毎日新聞', url: 'https://mainichi.jp/rss/etc/mainichi-flash.rss', categoryHint: '社会・総合', priority: 10 },
+  { name: '朝日新聞', url: 'https://www.asahi.com/rss/asahi/newsheadlines.rdf', categoryHint: '社会・総合', priority: 10 },
   { name: 'NHK', url: 'https://www3.nhk.or.jp/rss/news/cat5.xml', categoryHint: '経済・商業', priority: 12 },
-  { name: 'NHK', url: 'https://www3.nhk.or.jp/rss/news/cat4.xml', categoryHint: '政策・政治', priority: 11 },
-  { name: 'NHK', url: 'https://www3.nhk.or.jp/rss/news/cat3.xml', categoryHint: '科技・文化', priority: 10 },
-  { name: '朝日新聞', url: 'https://www.asahi.com/rss/asahi/business.rdf', categoryHint: '経済・商業', priority: 9 },
-  { name: '毎日新聞', url: 'https://mainichi.jp/rss/etc/mainichi-flash.rss', categoryHint: '社会・総合', priority: 8 },
-  { name: '産経新聞', url: 'https://assets.wor.jp/rss/rdf/sankei/economy.rdf', categoryHint: '経済・商業', priority: 8 },
-  {
-    name: '日本主流媒體(Google News JP)',
-    url: 'https://news.google.com/rss/search?q=(site:nhk.or.jp+OR+site:nikkei.com+OR+site:yomiuri.co.jp+OR+site:asahi.com+OR+site:mainichi.jp+OR+site:sankei.com+OR+site:47news.jp+OR+site:jiji.com)+when:1d&hl=ja&gl=JP&ceid=JP:ja',
-    categoryHint: '経済・社会',
-    priority: 7,
-  },
+  { name: 'NHK', url: 'https://www3.nhk.or.jp/rss/news/cat0.xml', categoryHint: '社会・総合', priority: 10 },
 ];
 
 const WEEKDAYS_ZH = ['日', '一', '二', '三', '四', '五', '六'];
@@ -61,33 +56,41 @@ function decodeXmlEntities(str = '') {
     .trim();
 }
 
+function normalizeArticleUrl(rawUrl) {
+  try {
+    const parsed = new URL(rawUrl);
+    if (!parsed.pathname || parsed.pathname === '/') return '';
+    parsed.searchParams.delete('ref');
+    parsed.searchParams.delete('iref');
+    return parsed.toString();
+  } catch {
+    return '';
+  }
+}
+
 function parseRssItems(xml, feedMeta) {
   const items = [];
   const itemRegex = /<item[\s>]([\s\S]*?)<\/item>/gi;
   let match;
   while ((match = itemRegex.exec(xml)) !== null) {
     const block = match[1];
-    const title = decodeXmlEntities((block.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '');
-    const link = decodeXmlEntities((block.match(/<link>([\s\S]*?)<\/link>/i) || [])[1] || '');
+    const title = decodeXmlEntities((block.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '')
+      .replace(/\s*[-｜|：]\s*(読売新聞|朝日新聞|毎日新聞|産経新聞|日本経済新聞|NHK).*$/i, '')
+      .trim();
+    const rawLink = decodeXmlEntities((block.match(/<link>([\s\S]*?)<\/link>/i) || [])[1] || '');
     const desc = decodeXmlEntities((block.match(/<description>([\s\S]*?)<\/description>/i) || [])[1] || '');
     const pubRaw = decodeXmlEntities(
       (block.match(/<pubDate>([\s\S]*?)<\/pubDate>/i) ||
         block.match(/<dc:date>([\s\S]*?)<\/dc:date>/i) ||
         [])[1] || '',
     );
-    const sourceTag = decodeXmlEntities((block.match(/<source[^>]*>([\s\S]*?)<\/source>/i) || [])[1] || '');
-    const sourceUrlAttr = (block.match(/<source[^>]*url="([^"]+)"/i) || [])[1] || '';
 
     const publishedMs = Date.parse(pubRaw);
-    if (!title || !link || Number.isNaN(publishedMs)) continue;
+    if (!title || !rawLink || Number.isNaN(publishedMs)) continue;
+    if (!isAllowedJapaneseMediaUrl(rawLink)) continue;
 
-    // Resolve actual canonical URL if direct allowlisted domain
-    const effectiveUrl = isAllowedJapaneseMediaUrl(link)
-      ? link
-      : isAllowedJapaneseMediaUrl(sourceUrlAttr)
-        ? sourceUrlAttr
-        : '';
-
+    // Reject bare domain homepages; require an actual article URL path
+    const effectiveUrl = normalizeArticleUrl(rawLink);
     if (!effectiveUrl) continue;
 
     items.push({
@@ -96,7 +99,7 @@ function parseRssItems(xml, feedMeta) {
       description: desc,
       publishedAt: new Date(publishedMs).toISOString(),
       publishedMs,
-      sourceName: inferMediaName(effectiveUrl, sourceTag || feedMeta.name),
+      sourceName: inferMediaName(effectiveUrl, feedMeta.name),
       categoryHint: feedMeta.categoryHint,
       priority: feedMeta.priority,
     });
@@ -127,7 +130,7 @@ async function fetchRecentJapaneseNews(existingArchive, preferredCategory = '') 
   for (const feed of RSS_FEEDS) {
     try {
       const res = await fetch(feed.url, {
-        headers: { 'User-Agent': 'JapanDailyReaderBot/1.0 (+https://github.com)' },
+        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; JapanDailyReaderBot/1.0)' },
         signal: AbortSignal.timeout(12000),
       });
       if (!res.ok) continue;
@@ -136,8 +139,8 @@ async function fetchRecentJapaneseNews(existingArchive, preferredCategory = '') 
       for (const item of parsed) {
         if (item.publishedMs < cutoffMs) continue;
         if (usedUrls.has(item.url) || usedTitles.has(item.title)) continue;
-        // Prefer substantial news (skip pure weather advisories / lottery / obituary)
-        if (/気象警報|震度|おくやみ|天気予報|宝くじ/.test(item.title)) continue;
+        // Prefer substantial business/society/policy news over minor weather/obituary/sports
+        if (/気象警報|震度|おくやみ|天気予報|宝くじ|プロ野球|大相撲|高校野球|競馬|PR/.test(item.title)) continue;
         const catBonus = preferredCategory && item.categoryHint.includes(preferredCategory) ? 5 : 0;
         const descBonus = item.description.length >= 60 ? 3 : 0;
         candidates.push({ ...item, score: item.priority + catBonus + descBonus });
@@ -152,25 +155,47 @@ async function fetchRecentJapaneseNews(existingArchive, preferredCategory = '') 
 }
 
 async function fetchLeadParagraph(candidate) {
-  let textSnippet = candidate.description || '';
+  const snippets = [];
+  if (candidate.description && candidate.description.length >= 20) {
+    snippets.push(candidate.description);
+  }
   try {
     const res = await fetch(candidate.url, {
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; JapanDailyReaderBot/1.0)' },
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        'Accept-Language': 'ja,en;q=0.8',
+      },
       signal: AbortSignal.timeout(10000),
     });
     if (res.ok) {
       const html = await res.text();
+      const metaDesc =
+        (html.match(/<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']+)["']/i) ||
+          html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i) ||
+          html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property=["']og:description["']|name=["']description["'])/i) ||
+          [])[1] || '';
+      const cleanMeta = decodeXmlEntities(metaDesc);
+      if (cleanMeta.length >= 30 && !snippets.includes(cleanMeta)) {
+        snippets.push(cleanMeta);
+      }
+
       const paragraphs = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
         .map((m) => decodeXmlEntities(m[1]))
-        .filter((p) => p.length >= 35 && !/Cookie|JavaScript|著作権|会員登録|ログイン/.test(p));
-      if (paragraphs.length > 0) {
-        textSnippet = paragraphs.slice(0, 6).join('\n');
+        .filter(
+          (p) =>
+            p.length >= 35 &&
+            !/Cookie|JavaScript|著作権|会員登録|ログイン|購読|無料登録|有料記事|おすすめ記事|プライバシー/.test(p),
+        );
+      for (const p of paragraphs.slice(0, 6)) {
+        if (!snippets.some((s) => s.includes(p.slice(0, 25)))) {
+          snippets.push(p);
+        }
       }
     }
   } catch {
     // Fall back to RSS description if page blocks direct fetch
   }
-  return textSnippet.slice(0, 2000);
+  return snippets.join('\n').slice(0, 2200);
 }
 
 function buildGeminiPrompt({ candidate, articleContext, dateInfo }) {

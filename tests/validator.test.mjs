@@ -38,19 +38,24 @@ test('Rejects fabricated or non-Japanese-mainstream media URLs and missing discl
 });
 
 test('appendEditionSafely accumulates permanently without overwriting existing dates unless forced', () => {
-  const duplicate = structuredClone(archive.editions[0]);
-  const skippedRes = appendEditionSafely(archive, duplicate, { force: false });
-  assert.equal(skippedRes.skipped, true);
-  assert.equal(skippedRes.archive.editions.length, archive.editions.length);
+  const seed = structuredClone(archive.editions[archive.editions.length - 1]);
+  seed.id = '2099-01-01';
+  seed.date = '2099-01-01';
+  const fixtureArchive = { schemaVersion: '1.0.0', updatedAt: null, editions: [seed] };
 
-  const nextDay = structuredClone(archive.editions[0]);
-  nextDay.id = '2026-12-07';
-  nextDay.date = '2026-12-07';
-  const appendedRes = appendEditionSafely(archive, nextDay, { force: false });
+  const duplicate = structuredClone(seed);
+  const skippedRes = appendEditionSafely(fixtureArchive, duplicate, { force: false });
+  assert.equal(skippedRes.skipped, true);
+  assert.equal(skippedRes.archive.editions.length, 1);
+
+  const nextDay = structuredClone(seed);
+  nextDay.id = '2099-01-02';
+  nextDay.date = '2099-01-02';
+  const appendedRes = appendEditionSafely(fixtureArchive, nextDay, { force: false });
   assert.equal(appendedRes.added, true);
-  assert.equal(appendedRes.archive.editions.length, archive.editions.length + 1);
-  assert.equal(appendedRes.archive.editions[0].date, '2026-12-07');
-  assert.equal(appendedRes.archive.editions[1].date, '2026-12-06');
+  assert.equal(appendedRes.archive.editions.length, 2);
+  assert.equal(appendedRes.archive.editions[0].date, '2099-01-02');
+  assert.equal(appendedRes.archive.editions[1].date, '2099-01-01');
 });
 
 test('recordRunStatus preserves lastSuccessAt and totalEditions when a daily generation fails', () => {

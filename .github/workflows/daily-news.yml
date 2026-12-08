@@ -2,8 +2,10 @@ name: Daily Morning Edition & Deploy
 
 on:
   schedule:
-    # 每日 UTC 23:30 = 台灣時間 (UTC+8) 隔日 07:30，全年無休（含週末假日）
-    - cron: '30 23 * * *'
+    # 主排程：每日 UTC 23:23 = 台灣時間 (UTC+8) 07:23（避開整點／半點 GitHub Cron 尖峰，含週末假日）
+    - cron: '23 23 * * *'
+    # 備援排程：每日 UTC 00:47 = 台灣時間 08:47（若今日晨報已存在會自動跳過，僅於首次排程延遲或失敗時補跑）
+    - cron: '47 0 * * *'
   workflow_dispatch:
     inputs:
       force_regenerate:
@@ -74,6 +76,9 @@ jobs:
             fi
             git push origin HEAD:main
           fi
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3

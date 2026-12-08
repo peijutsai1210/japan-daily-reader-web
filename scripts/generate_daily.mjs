@@ -274,43 +274,114 @@ ${articleContext}
 }`;
 }
 
+const FALLBACK_GEMINI_MODELS = [
+  'gemini-flash-latest',
+  'gemini-3.8-flash',
+  'gemini-3.6-flash',
+  'gemini-3.5-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-flash-lite-latest',
+];
+
+function parseModelVersionScore(name) {
+  const m = name.match(/gemini-(\d+)(?:\.(\d+))?-flash(-lite)?$/i);
+  if (!m) return -1;
+  const major = Number(m[1]) || 0;
+  const minor = Number(m[2]) || 0;
+  const isLite = Boolean(m[3]);
+  // Prefer newer major.minor, and standard flash slightly over flash-lite
+  return major * 1000 + minor * 10 + (isLite ? 0 : 5);
+}
+
+async function discoverActiveFlashModels(apiKey) {
+  try {
+    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
+      headers: { 'x-goog-api-key': apiKey },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) return FALLBACK_GEMINI_MODELS;
+    const data = await res.json();
+    const discovered = (data.models || [])
+      .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+      .map((m) => String(m.name || '').replace(/^models\//, ''))
+      .filter((name) => /^gemini-/i.test(name) && /flash/i.test(name))
+      .filter((name) => !/(tts|image|omni|audio|video|exp|preview|2\.0|2\.5)/i.test(name));
+
+    discovered.sort((a, b) => parseModelVersionScore(b) - parseModelVersionScore(a));
+    return [...new Set([...discovered, ...FALLBACK_GEMINI_MODELS])];
+  } catch {
+    return FALLBACK_GEMINI_MODELS;
+  }
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 async function callGemini(apiKey, prompt) {
-  const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
-  let lastError = null;
+  const models = await discoverActiveFlashModels(apiKey);
+  const errors = [];
 
   for (const model of models) {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature: 0.35,
-          responseMimeType: 'application/json',
-        },
-      }),
-      signal: AbortSignal.timeout(60000),
-    });
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
-    if (!res.ok) {
-      const errText = await res.text().catch(() => '');
-      lastError = new Error(`Gemini ${model} HTTP ${res.status}: ${errText.slice(0, 300)}`);
-      continue;
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey,
+          },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            generationConfig: {
+              temperature: 0.35,
+              responseMimeType: 'application/json',
+            },
+          }),
+          signal: AbortSignal.timeout(90000),
+        });
+
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          errors.push(`${model}(#${attempt}) HTTP ${res.status}: ${errText.slice(0, 160)}`);
+          // Retry once on transient overload/rate-limit; move on immediately for 404/400
+          if ((res.status === 503 || res.status === 429) && attempt === 1) {
+            await sleep(2500);
+            continue;
+          }
+          break;
+        }
+
+        const payload = await res.json();
+        const parts = payload?.candidates?.[0]?.content?.parts || [];
+        const rawText = parts
+          .filter((p) => !p.thought && typeof p.text === 'string')
+          .map((p) => p.text)
+          .join('')
+          .trim();
+
+        if (!rawText) {
+          errors.push(`${model}(#${attempt}) returned empty content`);
+          break;
+        }
+
+        const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+        console.log(`[INFO] Gemini succeeded with model: ${model}`);
+        return JSON.parse(cleaned);
+      } catch (err) {
+        errors.push(`${model}(#${attempt}) ${err.message}`);
+        if (attempt === 1) {
+          await sleep(1500);
+          continue;
+        }
+        break;
+      }
     }
-
-    const payload = await res.json();
-    const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!rawText) {
-      lastError = new Error(`Gemini ${model} returned empty content`);
-      continue;
-    }
-
-    const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
-    return JSON.parse(cleaned);
   }
 
-  throw lastError || new Error('Gemini API invocation failed across all models');
+  throw new Error(`Gemini API 所有可用模型皆呼叫失敗：${errors.slice(0, 4).join(' | ')}`);
 }
 
 function readJsonSafe(filePath, fallback) {

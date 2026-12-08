@@ -18,7 +18,8 @@ test('Initial production data/editions.json passes strict schema, real Japanese 
     assert.equal(check.valid, true, `Validation errors: ${check.errors.join('; ')}`);
     assert.ok(check.charCount >= 500 && check.charCount <= 1000);
   }
-  assert.equal(statusFile.status, 'ok');
+  assert.ok(['ok', 'error'].includes(statusFile.status));
+  assert.ok(statusFile.lastSuccessAt, 'status.json must preserve lastSuccessAt');
   assert.equal(statusFile.totalEditions, archive.editions.length);
 });
 

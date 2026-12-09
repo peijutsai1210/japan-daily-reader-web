@@ -2,10 +2,10 @@ name: Daily Morning Edition & Deploy
 
 on:
   schedule:
-    # 主排程：每日 UTC 23:23 = 台灣時間 (UTC+8) 07:23（避開整點／半點 GitHub Cron 尖峰，含週末假日）
-    - cron: '23 23 * * *'
-    # 備援排程：每日 UTC 00:47 = 台灣時間 08:47（若今日晨報已存在會自動跳過，僅於首次排程延遲或失敗時補跑）
-    - cron: '47 0 * * *'
+    # 避開整點／半點 GitHub Cron 尖峰，設三個早間時段（皆具冪等性：今日已有晨報會自動跳過，絕不覆蓋）
+    - cron: '13 23 * * *'   # 台灣時間 07:13
+    - cron: '19 0 * * *'    # 台灣時間 08:19（備援 1）
+    - cron: '37 1 * * *'    # 台灣時間 09:37（備援 2）
   workflow_dispatch:
     inputs:
       force_regenerate:
@@ -28,7 +28,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: daily-news-and-pages
+  group: pages-deploy
   cancel-in-progress: false
 
 jobs:

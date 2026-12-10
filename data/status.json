@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "lastRunAt": "2026-12-10T22:36:14.476+08:00",
-  "lastSuccessAt": "2026-12-10T22:36:14.476+08:00",
+  "lastRunAt": "2026-12-10T23:57:55.423+08:00",
+  "lastSuccessAt": "2026-12-10T23:57:55.423+08:00",
   "latestEditionDate": "2026-12-10",
   "latestSource": "日本経済新聞",
   "latestSourceUrl": "https://www.nikkei.com/article/DGXZQOFL100990Q6A211C2000000/",
@@ -9,6 +9,13 @@
   "lastError": null,
   "schedule": "每日台灣時間 07:30（UTC 23:30，含週末假日）",
   "history": [
+    {
+      "runAt": "2026-12-10T23:57:55.423+08:00",
+      "status": "ok",
+      "editionDate": "2026-12-10",
+      "source": "日本経済新聞",
+      "message": "今日（2026-12-10）晨報已存在，保留既有內容不覆蓋"
+    },
     {
       "runAt": "2026-12-10T22:36:14.476+08:00",
       "status": "ok",

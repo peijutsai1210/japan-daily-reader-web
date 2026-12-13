@@ -1,7 +1,267 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-12T16:03:23.045Z",
+  "updatedAt": "2026-12-13T23:36:16.326Z",
   "editions": [
+    {
+      "id": "2026-12-14",
+      "date": "2026-12-14",
+      "displayDate": "2026年12月14日（一）",
+      "category": "経済・商業",
+      "tags": [
+        "家電量販",
+        "年末商戦",
+        "池袋"
+      ],
+      "source": {
+        "name": "日本経済新聞",
+        "url": "https://www.nikkei.com/article/DGXZQOUC094S20Z01C26A2000000/",
+        "publishedAt": "2026-12-13T22:49:19.000Z",
+        "publishedLabel": "2026年12月13日 22:49 JST",
+        "country": "JP"
+      },
+      "titleJa": "家電量販4社が池袋冬の陣　ビックカメラ販促、ヨドバシに中古で対抗",
+      "titleJaRuby": "<ruby>家電<rt>かでん</rt></ruby><ruby>量販<rt>りょうはん</rt></ruby>4<ruby>社<rt>しゃ</rt></ruby>が<ruby>池袋<rt>いけぶくろ</rt></ruby><ruby>冬<rt>ふゆ</rt></ruby>の<ruby>陣<rt>じん</rt></ruby>　ビックカメラ<ruby>販促<rt>はんそく</rt></ruby>、ヨドバシに<ruby>中古<rt>ちゅうこ</rt></ruby>で<ruby>対抗<rt>たいこう</rt></ruby>",
+      "titleZh": "家電零售四大巨頭進駐池袋展開冬季大戰 Bic Camera推促銷、二手商品抗衡Yodobashi",
+      "originalExcerpt": {
+        "text": "ヨドバシカメラがJR池袋駅直結の店舗を開業してから初となる年末商戦が始まった。ノジマは東京・池袋の店舗限定でセールを始めたほか、ビックカメラは池袋5店舗で100人に1人の確率で無料になる販促を展開する。「家電の聖地」での年末商戦の成否は業界のシェア争いも左右する。",
+        "attribution": "出典：日本経済新聞｜依法合理引用原文導言摘錄"
+      },
+      "article": {
+        "isAdapted": true,
+        "adaptationNotice": "編寫精讀文章｜JLPT N1・商務日文教材（依據日本経済新聞原報導事實改寫，非原文全文轉載）",
+        "level": "JLPT N1・商務日文",
+        "paragraphs": [
+          {
+            "id": "p1",
+            "ja": "JR池袋駅直結の店舗を開業させたヨドバシカメラに対し、家電量販大手各社が池袋で激しい年末商戦を展開している。かつてない競合環境のなかで迎える今期の冬の陣は、「家電の聖地」における各社のシェア争いの行方を左右する極めて重要な局面となっている。ノジマやビックカメラといった競合他社は、それぞれ独自の販促策やリユース事業（中古品）の強化を通じて、ヨドバシカメラの追撃に対抗する構えを鮮明にしている。",
+            "jaRuby": "JR<ruby>池袋<rt>いけぶくろ</rt></ruby><ruby>駅<rt>えき</rt></ruby><ruby>直結<rt>ちょっけつ</rt></ruby>の<ruby>店舗<rt>てんぽ</rt></ruby>を<ruby>開業<rt>かいぎょう</rt></ruby>させたヨドバシカメラに<ruby>対<rt>たい</rt></ruby>し、<ruby>家電<rt>かでん</rt></ruby><ruby>量販<rt>りょうはん</rt></ruby><ruby>大手<rt>おおて</rt></ruby><ruby>各社<rt>かくしゃ</rt></ruby>が<ruby>池袋<rt>いけぶくろ</rt></ruby>で<ruby>激<rt>はげ</rt></ruby>しい<ruby>年末<rt>ねんまつ</rt></ruby><ruby>商戦<rt>しょうせん</rt></ruby>を<ruby>展開<rt>てんかい</rt></ruby>している。かつてない<ruby>競合<rt>きょうごう</rt></ruby><ruby>環境<rt>かんきょう</rt></ruby>のなかで<ruby>迎<rt>むか</rt></ruby>える<ruby>今期<rt>こんき</rt></ruby>の<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>陣<rt>じん</rt></ruby>は、「<ruby>家電<rt>かでん</rt></ruby>の<ruby>聖地<rt>せいち</rt></ruby>」における<ruby>各社<rt>かくしゃ</rt></ruby>のシェア<ruby>争<rt>あらそ</rt></ruby>いの<ruby>行方<rt>ゆくえ</rt></ruby>を<ruby>左右<rt>さゆう</rt></ruby>する<ruby>極<rt>きわ</rt></ruby>めて<ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>局面<rt>きょくめん</rt></ruby>となっている。ノジマやビックカメラといった<ruby>競合<rt>きょうごう</rt></ruby><ruby>他社<rt>たしゃ</rt></ruby>は、それぞれ<ruby>固有<rt>こゆう</rt></ruby>の<ruby>販促<rt>はんそく</rt></ruby><ruby>策<rt>さく</rt></ruby>やリユース<ruby>事業<rt>じぎょう</rt></ruby>（<ruby>中古<rt>ちゅうこ</rt></ruby><ruby>品<rt>ひん</rt></ruby>）の<ruby>強化<rt>きょうか</rt></ruby>を<ruby>通<rt>つう</rt></ruby>じて、ヨドバシカメラの<ruby>追撃<rt>ついげき</rt></ruby>に<ruby>対抗<rt>たいこう</rt></ruby>する<ruby>構<rt>かま</rt></ruby>えを<ruby>鮮明<rt>せんめい</rt></ruby>にしている。",
+            "zh": "面對在JR池袋站直連開幕新店的Yodobashi Camera，各大家電零售業者正在池袋展開激烈的年末商戰。在前所未見的競爭環境下迎來的今期「冬季大戰」，已成為左右這座「家電聖地」市場占有率走向的關鍵局勢。Nojima與Bic Camera等競爭對手，正透過各自獨特的促銷策略以及強化二手商品業務，明確展現出抗衡Yodobashi Camera追擊的姿態。"
+          },
+          {
+            "id": "p2",
+            "ja": "具体的には、ノジマが東京・池袋の店舗限定で最大で購入額の20パーセントをポイントとして還元する特別セールを開始した。指定されたスマートフォンアクセサリーなどを3000円分購入する施策も含め、来店客の購買意欲を直接的に刺激する戦略である。一方、池袋エリアに5つの店舗を構えるビックカメラは、買上額が100人に1人の確率で実質無料となる大規模な販促キャンペーンを展開し、既存顧客の囲い込みと新規顧客の集客を図っている。",
+            "jaRuby": "<ruby>具体<rt>ぐたい</rt></ruby><ruby>的<rt>てき</rt></ruby>には、ノジマが<ruby>東京<rt>とうきょう</rt></ruby>・<ruby>池袋<rt>いけぶくろ</rt></ruby>の<ruby>店舗<rt>てんぽ</rt></ruby><ruby>限定<rt>げんてい</rt></ruby>で<ruby>最大<rt>さいだい</rt></ruby>で<ruby>購入<rt>こうにゅう</rt></ruby><ruby>額<rt>がく</rt></ruby>の20パーセントをポイントとして<ruby>還元<rt>かんげん</rt></ruby>する<ruby>特別<rt>とくべつ</rt></ruby>セールを<ruby>開始<rt>かいし</rt></ruby>した。<ruby>指定<rt>してい</rt></ruby>されたスマートフォンアクセサリーなどを3000<ruby>円<rt>えん</rt></ruby><ruby>分<rt>ぶん</rt></ruby><ruby>購入<rt>こうにゅう</rt></ruby>する<ruby>施策<rt>しさく</rt></ruby>も含め、<ruby>来店<rt>らいてん</rt></ruby><ruby>客<rt>きゃく</rt></ruby>の<ruby>購買<rt>こうばい</rt></ruby><ruby>意欲<rt>いよく</rt></ruby>を<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>刺激<rt>しげき</rt></ruby>する<ruby>戦略<rt>せんりゃく</rt></ruby>である。一<ruby>方<rt>ほう</rt></ruby>、<ruby>池袋<rt>いけぶくろ</rt></ruby>エリアに5つの<ruby>店舗<rt>てんぽ</rt></ruby>を<ruby>構<rt>かま</rt></ruby>えるビックカメラは、<ruby>買上<rt>かいあげ</rt></ruby><ruby>額<rt>がく</rt></ruby>が100<ruby>人<rt>にん</rt></ruby>に1<ruby>人<rt>にん</rt></ruby>の<ruby>確率<rt>かくりつ</rt></ruby>で<ruby>実質<rt>じっしつ</rt></ruby><ruby>無料<rt>むりょう</rt></ruby>となる<ruby>大規模<rt>だいきぼ</rt></ruby>な<ruby>販促<rt>はんそく</rt></ruby>キャンペーンを<ruby>展開<rt>てんかい</rt></ruby>し、<ruby>既存<rt>きそん</rt></ruby><ruby>顧客<rt>こきゃく</rt></ruby>の<ruby>囲<rt>かこ</rt></ruby>い<ruby>込<rt>こ</rt></ruby>みと<ruby>新規<rt>しんき</rt></ruby><ruby>顧客<rt>こきゃく</rt></ruby>の<ruby>集客<rt>しゅうきゃく</rt></ruby>を<ruby>図<rt>はか</rt></ruby>っている。",
+            "zh": "具體而言，Nojima推出了東京池袋店限定的特別特賣，購買金額最高可享20%的點數回饋。此外還包括購買指定智慧型手機配件滿3000日圓等措施，採取直接刺激顧客購買慾望的策略。另一方面，在池袋地區設有5家門市的Bic Camera則推出了消費金額有百分之一機率全額免費的大規模促銷活動，意在綁定老顧客並吸引新客源。"
+          },
+          {
+            "id": "p3",
+            "ja": "今回の池袋における大激戦は、単なる一地域での価格競争にとどまらず、家電量販業界全体の勢力図や今後の販売戦略を左右する試金石とみなされている。ヨドバシカメラの駅直結店舗のインパクトに対抗すべく、ビックカメラは中古品の扱いを強化するなどの差別化戦略を打ち出しており、年末年始の消費動向を見極めるうえで、各社の販促施策の効果と市場シェアの推移が大きく注目されている。",
+            "jaRuby": "<ruby>今回<rt>こんかい</rt></ruby>の<ruby>池袋<rt>いけぶくろ</rt></ruby>における<ruby>大<rt>だい</rt></ruby><ruby>激戦<rt>げきせん</rt></ruby>は、<ruby>単<rt>たん</rt></ruby>なる<ruby>一<rt>いち</rt></ruby><ruby>地域<rt>ちいき</rt></ruby>での<ruby>価格<rt>かかく</rt></ruby><ruby>競争<rt>きょうそう</rt></ruby>にとどまらず、<ruby>家電<rt>かでん</rt></ruby><ruby>量販<rt>りょうはん</rt></ruby><ruby>業界<rt>ぎょうかい</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>の<ruby>勢力<rt>せいりょく</rt></ruby><ruby>図<rt>ず</rt></ruby>や<ruby>今後<rt>こんご</rt></ruby>の<ruby>販売<rt>はんばい</rt></ruby><ruby>戦略<rt>せんりゃく</rt></ruby>を<ruby>左右<rt>さゆう</rt></ruby>する<ruby>試金石<rt>しきんせき</rt></ruby>とみなされている。ヨドバシカメラの<ruby>駅<rt>えき</rt></ruby><ruby>直結<rt>ちょっけつ</rt></ruby><ruby>店舗<rt>てんぽ</rt></ruby>のインパクトに<ruby>対抗<rt>たいこう</rt></ruby>すべく、ビックカメラは<ruby>中古<rt>ちゅうこ</rt></ruby><ruby>品<rt>ひん</rt></ruby>の<ruby>扱<rt>あつか</rt></ruby>いを<ruby>強化<rt>きょうか</rt></ruby>するなどの<ruby>差別<rt>さべつ</rt></ruby><ruby>化<rt>か</rt></ruby><ruby>戦略<rt>せんりゃく</rt></ruby>を<ruby>打<rt>う</rt></ruby>ち<ruby>出<rt>だ</rt></ruby>しており、<ruby>年末<rt>ねんまつ</rt></ruby><ruby>年始<rt>ねんし</rt></ruby>の<ruby>消費<rt>しょうひ</rt></ruby><ruby>動向<rt>どうこう</rt></ruby>を<ruby>見極<rt>みきわ</rt></ruby>めるうえで、<ruby>各社<rt>かくしゃ</rt></ruby>の<ruby>販促<rt>はんそく</rt></ruby><ruby>施策<rt>しさく</rt></ruby>の<ruby>効果<rt>こうか</rt></ruby>と<ruby>市場<rt>しじょう</rt></ruby>シェアの<ruby>推移<rt>すいい</rt></ruby>が大いに<ruby>注目<rt>ちゅうもく</rt></ruby>されている。",
+            "zh": "此次池袋的大激戰不單是一地的價格競爭，更被視為影響整個家電零售業界勢力版圖與未來銷售策略的試金石。為了抗衡Yodobashi Camera直連車站門市帶來的衝擊，Bic Camera提出了強化二手商品銷售等差異化策略。在觀察年末年始消費動向的過程中，各大業者的促銷效果與市占率變化備受矚目。"
+          }
+        ]
+      },
+      "keyPoints": [
+        {
+          "title": "Yodobashi進駐池袋引爆商戰",
+          "detail": "Yodobashi Camera直連JR池袋站門市開幕後迎來首次年末商戰，使池袋家電市場的競爭全面升級。"
+        },
+        {
+          "title": "Nojima與Bic Camera各自祭出強烈促銷",
+          "detail": "Nojima推出池袋限定最高20%點數回饋；Bic Camera則在池袋5家分店推出百分之一機率免費的抽獎促銷。"
+        },
+        {
+          "title": "中古商品與差異化策略成勝負關鍵",
+          "detail": "面對Yodobashi的地理位置優勢，競合對手如Bic Camera透過強化二手商品（中古品）銷售進行差異化抗衡。"
+        }
+      ],
+      "impactAnalysis": {
+        "disclaimer": "以下是整理者的分析，不是新聞內容。",
+        "facts": [
+          "Yodobashi Camera在JR池袋站直連門市開幕後，迎來首次年末商戰。",
+          "Nojima推出池袋限定特賣，購買指定配件滿3000日圓、點數回饋最高達20%（活動至12月25日）。",
+          "Bic Camera在池袋5門市實施100分之1機率消費金額全額免費的促銷活動。",
+          "Bic Camera採取強化中古（二手）商品銷售等方式對抗Yodobashi。"
+        ],
+        "inferences": [
+          "池袋作為傳統家電熱區，站前據點重組可能引發長期市占率消長，並迫使各家業者調整客群定位。",
+          "二手商品（中古品）成為對抗全新商品價格戰的重要手段，反映出消費者對高CP值商品的需求增加。"
+        ]
+      },
+      "vocabulary": [
+        {
+          "id": "v-20261214-1",
+          "word": "局面",
+          "reading": "きょくめん",
+          "pos": "名詞",
+          "jlpt": "N1",
+          "colorKey": "teal",
+          "meaningZh": "局勢、場面、階段",
+          "newsExample": {
+            "ja": "「家電の聖地」における各社のシェア争いの行方を左右する極めて重要な局面となっている。",
+            "zh": "已成為左右這座「家電聖地」市場占有率走向的關鍵局勢。",
+            "sourceLabel": "出自本篇精讀文章（依據日本経済新聞報導改寫）"
+          },
+          "collocations": [
+            "打開局面（打破僵局）",
+            "局面を迎える（迎來局勢/階段）",
+            "厳しい局面（嚴峻的形勢）"
+          ],
+          "context": "常用於描述政治、經濟、商務談判或比賽中具有決定性影響的關鍵階段或狀態。",
+          "extensionExample": {
+            "ja": "国際市場の変動を受け、我が社の海外事業も新たな局面を迎えている。",
+            "zh": "受到國際市場波動影響，我們公司的海外事業也迎來了新的階段。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        },
+        {
+          "id": "v-20261214-2",
+          "word": "販促",
+          "reading": "はんそく",
+          "pos": "名詞 / サ変動詞",
+          "jlpt": "N1",
+          "colorKey": "coral",
+          "meaningZh": "促銷、銷售促進（「販売促進」的簡稱）",
+          "newsExample": {
+            "ja": "ビックカメラは池袋5店舗で100人に1人の確率で無料になる販促を展開する。",
+            "zh": "Bic Camera則在池袋5家門市推出了百分之一機率免費的促銷活動。",
+            "sourceLabel": "出自本篇精讀文章（依據日本経済新聞報導改寫）"
+          },
+          "collocations": [
+            "販促キャンペーン（促銷活動）",
+            "販促費（促銷費用）",
+            "販促活動（銷售促進活動）"
+          ],
+          "context": "日文商務場合極高頻出現的簡稱，專指為提升銷量所採取的折扣、贈品、抽獎等各種行銷推廣措施。",
+          "extensionExample": {
+            "ja": "新商品の発売に合わせて、SNSを活用した大規模な販促施策を打ち出した。",
+            "zh": "配合新產品上市，推出了利用社群媒體的大規模促銷措施。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        },
+        {
+          "id": "v-20261214-3",
+          "word": "対抗",
+          "reading": "たいこう",
+          "pos": "名詞 / サ変動詞",
+          "jlpt": "N1",
+          "colorKey": "indigo",
+          "meaningZh": "抗衡、對抗、競爭",
+          "newsExample": {
+            "ja": "競合他社は、それぞれ独自の販促策やリユース事業の強化を通じて、ヨドバシカメラの追撃に対抗する構えを鮮明にしている。",
+            "zh": "競爭對手正透過各自獨特的促銷策略以及強化二手商品業務，明確展現出抗衡Yodobashi Camera追擊的姿態。",
+            "sourceLabel": "出自本篇精讀文章（依據日本経済新聞報導改寫）"
+          },
+          "collocations": [
+            "対抗策（對抗策略）",
+            "対抗意識（競爭意識）",
+            "競合に対抗する（與競爭對手抗衡）"
+          ],
+          "context": "常用於商業競爭、運動比賽或戰略回應，指為了不輸給強勁對手而採取相應的措施或態度。",
+          "extensionExample": {
+            "ja": "ライバル企業の値下げに対抗するため、弊社はアフターサービスの充実で差をつける方針だ。",
+            "zh": "為了抗衡競爭對手的降價，本公司的方針是以完善的售後服務拉開差距。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        },
+        {
+          "id": "v-20261214-4",
+          "word": "試金石",
+          "reading": "しきんせき",
+          "pos": "名詞",
+          "jlpt": "N1",
+          "colorKey": "amber",
+          "meaningZh": "試金石、檢驗標準",
+          "newsExample": {
+            "ja": "家電量販業界全体の勢力図や今後の販売戦略を左右する試金石とみなされている。",
+            "zh": "被視為影響整個家電零售業界勢力版圖與未來銷售策略的試金石。",
+            "sourceLabel": "出自本篇精讀文章（依據日本経済新聞報導改寫）"
+          },
+          "collocations": [
+            "成功の試金石（成功的試金石）",
+            "試金石となる（成為試金石）",
+            "将来を占う試金石（預測未來的試金石）"
+          ],
+          "context": "比喻用來試驗或檢驗某項政策、戰略、能力或價值是否有效的關鍵事物或事件。",
+          "extensionExample": {
+            "ja": "この新規プロジェクトの成否は、当社が欧米市場へ本格進出できるかどうかを試す試金石となる。",
+            "zh": "這項新專案的成敗，將成為檢驗本公司能否正式進軍歐美市場的試金石。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        },
+        {
+          "id": "v-20261214-5",
+          "word": "囲い込み",
+          "reading": "かこいこみ",
+          "pos": "名詞",
+          "jlpt": "N1",
+          "colorKey": "sage",
+          "meaningZh": "顧客圈繫、客戶鎖定（防止客戶流失的策略）",
+          "newsExample": {
+            "ja": "既存顧客の囲い込みと新規顧客の集客を図っている。",
+            "zh": "意在綁定老顧客並吸引新客源。",
+            "sourceLabel": "出自本篇精讀文章（依據日本経済新聞報導改寫）"
+          },
+          "collocations": [
+            "顧客の囲い込み（圈繫顧客/鎖定客戶）",
+            "囲い込み戦略（顧客鎖定策略）",
+            "会員制度による囲い込み（透過會員制度綁定顧客）"
+          ],
+          "context": "行銷與商業戰略術語，指企業透過點數制度、獨家服務或會員優惠等手段，防止既存顧客轉向競爭對手。",
+          "extensionExample": {
+            "ja": "各社は自社独自の決済アプリを通じて、利用者の囲い込みを強化している。",
+            "zh": "各大業者正透過自家的支付應用程式，加強對使用者的圈繫與鎖定。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        }
+      ],
+      "grammar": {
+        "id": "g-20261214-1",
+        "pattern": "〜すべく",
+        "reading": "〜すべく",
+        "jlpt": "N1",
+        "meaningZh": "為了…… / 打算……（表示明確強烈的目的）",
+        "nuance": "為書面語與正式商務表達，帶有強烈的決心與積極採取行動的語氣。接在動詞連體形或動詞「する」的未然形「す」之後。主要用於意志性動作。",
+        "connection": "動詞辭書形 ＋ すべく（「する」則使用「すべく」）",
+        "articleExample": {
+          "ja": "ヨドバシカメラの駅直結店舗のインパクトに対抗すべく、ビックカメラは中古品の扱いを強化するなどの差別化戦略を打ち出しており…",
+          "zh": "為了抗衡Yodobashi Camera直連車站門市帶來的衝擊，Bic Camera提出了強化二手商品銷售等差異化策略……",
+          "sourceLabel": "出自本篇精讀文章"
+        },
+        "extensionExamples": [
+          {
+            "ja": "当社はアジア市場でのシェアを拡大すべく、現地法人を設立することを決定いたしました。",
+            "zh": "為了擴大在亞洲市場的占有率，本公司決定成立在地法人。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          },
+          {
+            "ja": "激化する価格競争を生き残るべく、業務プロセスの抜本的な見直しを進めている。",
+            "zh": "為了在日益激烈的價格競爭中生存下來，我們正推進業務流程的根本性檢討。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        ],
+        "comparisons": [
+          {
+            "pattern": "〜すべく vs 〜ために",
+            "difference": "「〜ために」為一般通用口語與書面語，僅客觀表示目的；「〜すべく」為高級硬質書面語，蘊含強烈主觀決心與行動力。"
+          },
+          {
+            "pattern": "〜すべく vs 〜んがため（に）",
+            "difference": "「〜んがため（に）」表達為了達成某個極重大或非常目的而付出一種全力奮鬥的語感，口氣比「〜すべく」更加古風且隆重。"
+          }
+        ],
+        "commonMistakes": [
+          {
+            "wrong": "× ヨドバシに対抗するすべく、新策を打つ。",
+            "right": "○ ヨドバシに対抗すべく、新策を打つ。",
+            "explanation": "「する」接續「〜すべく」時應直接改為「すべく」，不可寫成「するすべく」。"
+          },
+          {
+            "wrong": "× 明日は雨が降るすべく、傘を持っていく。",
+            "right": "○ 明日は雨が降るかもしれないので、傘を持っていく。",
+            "explanation": "「〜すべく」後項必須搭配主觀控制的意志行為，不可用於自然現象或非控制性情況。"
+          }
+        ]
+      },
+      "issueNumber": 8
+    },
     {
       "id": "2026-12-13",
       "date": "2026-12-13",

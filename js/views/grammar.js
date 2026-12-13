@@ -4,12 +4,21 @@ import { daysUntilDue } from '../srs.js';
 export function renderGrammarView({ store, viewState = {} }) {
   const query = (viewState.query || '').trim().toLowerCase();
   const masteryFilter = viewState.masteryFilter || 'all';
-  const onlyBookmarked = Boolean(viewState.onlyBookmarked);
+  const quickFilter = viewState.quickFilter || (viewState.onlyBookmarked ? 'bookmarked' : 'all');
   const showAddForm = Boolean(viewState.showAddForm);
 
   const allGrammar = store.getMergedGrammar();
+  const counts = {
+    all: allGrammar.length,
+    due: allGrammar.filter((g) => daysUntilDue(g.srs) <= 0).length,
+    weak: allGrammar.filter((g) => (g.masteryLevel || 1) <= 2).length,
+    bookmarked: allGrammar.filter((g) => g.isBookmarked).length,
+  };
+
   const filtered = allGrammar.filter((g) => {
-    if (onlyBookmarked && !g.isBookmarked) return false;
+    if (quickFilter === 'bookmarked' && !g.isBookmarked) return false;
+    if (quickFilter === 'due' && daysUntilDue(g.srs) > 0) return false;
+    if (quickFilter === 'weak' && (g.masteryLevel || 1) > 2) return false;
     if (masteryFilter !== 'all' && String(g.masteryLevel) !== String(masteryFilter)) return false;
     if (query) {
       const hay = [
@@ -28,7 +37,7 @@ export function renderGrammarView({ store, viewState = {} }) {
   });
 
   return `
-    <section class="paper-panel page-view-shell">
+    <section class="paper-panel page-view-shell view-enter">
       <header class="view-header">
         <div>
           <span class="view-kicker">MY GRAMMAR ・ 個人文法庫</span>
@@ -43,7 +52,7 @@ export function renderGrammarView({ store, viewState = {} }) {
       ${
         showAddForm
           ? `
-          <form class="add-item-form" id="form-add-grammar">
+          <form class="add-item-form srs-enter" id="form-add-grammar">
             <h3>手動新增文法</h3>
             <div class="form-grid">
               <label>文法句型 *<input type="text" name="pattern" required placeholder="例：〜を踏まえて" /></label>
@@ -70,6 +79,13 @@ export function renderGrammarView({ store, viewState = {} }) {
           : ''
       }
 
+      <div class="quick-filter-pills" role="group" aria-label="文法快速篩選">
+        <button type="button" class="tag-pill-btn ${quickFilter === 'all' ? 'is-active' : ''}" data-action="grammar-quick-filter" data-filter="all">全部 (${counts.all})</button>
+        <button type="button" class="tag-pill-btn ${quickFilter === 'due' ? 'is-active' : ''}" data-action="grammar-quick-filter" data-filter="due">今日待複習 (${counts.due})</button>
+        <button type="button" class="tag-pill-btn ${quickFilter === 'weak' ? 'is-active' : ''}" data-action="grammar-quick-filter" data-filter="weak">不熟悉 Lv.1-2 (${counts.weak})</button>
+        <button type="button" class="tag-pill-btn ${quickFilter === 'bookmarked' ? 'is-active' : ''}" data-action="grammar-quick-filter" data-filter="bookmarked">★ 已收藏 (${counts.bookmarked})</button>
+      </div>
+
       <div class="filter-bar">
         <input type="search" id="grammar-search" class="search-input" value="${escapeHtml(viewState.query || '')}" placeholder="搜尋文法句型、意思、語感、接續或筆記..." />
         <select id="grammar-mastery-filter" class="filter-select" aria-label="熟悉度篩選">
@@ -78,9 +94,6 @@ export function renderGrammarView({ store, viewState = {} }) {
             (m) => `<option value="${m.level}" ${String(masteryFilter) === String(m.level) ? 'selected' : ''}>${escapeHtml(m.label)}</option>`,
           ).join('')}
         </select>
-        <button type="button" class="tool-toggle-btn ${onlyBookmarked ? 'is-on' : ''}" data-action="toggle-grammar-bm-filter">
-          ${onlyBookmarked ? '★ 僅顯示已收藏' : '☆ 僅顯示已收藏'}
-        </button>
       </div>
 
       <div class="bank-list">
@@ -95,7 +108,7 @@ export function renderGrammarView({ store, viewState = {} }) {
                       ? `<span class="due-pill is-due">今日待複習</span>`
                       : `<span class="due-pill">${dueDays} 天後複習（間隔 ${g.srs?.intervalDays || 1} 天）</span>`;
                   return `
-                    <article class="grammar-card bank-card">
+                    <article class="grammar-card bank-card reveal-item">
                       <div class="grammar-card-header">
                         <div>
                           <div class="grammar-title-row">
@@ -275,6 +288,10 @@ export function bindGrammarViewEvents({ container, store, tts, viewState, naviga
     const action = btn.dataset.action;
     if (action === 'toggle-add-grammar') {
       viewState.showAddForm = !viewState.showAddForm;
+      rerender();
+    } else if (action === 'grammar-quick-filter') {
+      viewState.quickFilter = btn.dataset.filter;
+      viewState.onlyBookmarked = btn.dataset.filter === 'bookmarked';
       rerender();
     } else if (action === 'toggle-grammar-bm-filter') {
       viewState.onlyBookmarked = !viewState.onlyBookmarked;

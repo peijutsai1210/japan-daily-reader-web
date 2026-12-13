@@ -1,6 +1,8 @@
 import { escapeHtml } from '../config.js';
 import { previewIntervals, SRS_INTERVALS, SRS_RATINGS } from '../srs.js';
 import { buildReviewQueue, REVIEW_MODES } from '../review.js';
+import { renderAccuracyRingSvg } from '../charts.js';
+import { triggerCelebrationBurst } from '../motion.js';
 
 export function renderReviewView({ store, viewState = {} }) {
   const stats = store.computeDashboardStats();
@@ -9,7 +11,7 @@ export function renderReviewView({ store, viewState = {} }) {
   // Lobby: choose from the 8 SRS review modes
   if (!session) {
     return `
-      <section class="paper-panel page-view-shell">
+      <section class="paper-panel page-view-shell view-enter">
         <header class="view-header">
           <div>
             <span class="view-kicker">SRS REVIEW ・ 間隔重複智能複習</span>
@@ -21,11 +23,11 @@ export function renderReviewView({ store, viewState = {} }) {
           <div class="review-lobby-badges">
             <div class="due-counter-box">
               <span class="summary-label">今日到期項目</span>
-              <strong class="text-coral">${stats.dueReviewCount}</strong>
+              <strong class="text-coral" data-count-to="${stats.dueReviewCount}">${stats.dueReviewCount}</strong>
             </div>
             <div class="due-counter-box">
               <span class="summary-label">不熟悉單字 (Lv.1-2)</span>
-              <strong class="text-teal">${stats.weakVocabCount}</strong>
+              <strong class="text-teal" data-count-to="${stats.weakVocabCount}">${stats.weakVocabCount}</strong>
             </div>
           </div>
         </header>
@@ -40,14 +42,14 @@ export function renderReviewView({ store, viewState = {} }) {
         <div class="review-mode-grid" id="review-mode-grid">
           ${REVIEW_MODES.map(
             (m) => `
-            <button type="button" class="review-mode-card" data-action="start-review-mode" data-mode="${escapeHtml(m.id)}" id="mode-${escapeHtml(m.id)}">
+            <button type="button" class="review-mode-card reveal-item" data-action="start-review-mode" data-mode="${escapeHtml(m.id)}" id="mode-${escapeHtml(m.id)}">
               <div class="mode-card-top">
                 <span class="mode-icon-badge">${escapeHtml(m.icon)}</span>
                 <span class="mode-tag">${escapeHtml(m.badge)}</span>
               </div>
               <h3 class="mode-title">${escapeHtml(m.title)}</h3>
               <p class="mode-desc">${escapeHtml(m.subtitle)}</p>
-              <span class="mode-cta">開始測驗 →</span>
+              <span class="mode-cta">開始測驗 <span class="cta-arrow">→</span></span>
             </button>
           `,
           ).join('')}
@@ -56,7 +58,7 @@ export function renderReviewView({ store, viewState = {} }) {
     `;
   }
 
-  // Session Finished Summary
+  // Session Finished Summary with animated accuracy ring
   if (session.index >= session.queue.length) {
     const modeInfo = REVIEW_MODES.find((m) => m.id === session.modeId);
     const total = session.results.length;
@@ -64,14 +66,17 @@ export function renderReviewView({ store, viewState = {} }) {
     const accuracy = total > 0 ? Math.round((goodCount / total) * 100) : 0;
 
     return `
-      <section class="paper-panel page-view-shell review-session-shell">
+      <section class="paper-panel page-view-shell review-session-shell view-enter">
         <div class="session-complete-card">
           <span class="view-kicker">SESSION COMPLETE ・ 複習完成</span>
           <h2>🎉 完成「${escapeHtml(modeInfo?.title || '今日複習')}」！</h2>
-          <div class="complete-stats-row">
-            <div class="complete-stat"><span>複習題數</span><strong>${total} 題</strong></div>
-            <div class="complete-stat"><span>掌握率（想起來＋輕鬆）</span><strong class="text-teal">${accuracy}%</strong></div>
-            <div class="complete-stat"><span>今日剩餘待複習</span><strong class="text-coral">${stats.dueReviewCount} 項</strong></div>
+          <div class="complete-hero-row">
+            ${renderAccuracyRingSvg(accuracy)}
+            <div class="complete-stats-row">
+              <div class="complete-stat"><span>複習題數</span><strong>${total} 題</strong></div>
+              <div class="complete-stat"><span>最高連勝</span><strong class="text-teal">🔥 ${session.bestCombo || 0} 連擊</strong></div>
+              <div class="complete-stat"><span>今日剩餘待複習</span><strong class="text-coral">${stats.dueReviewCount} 項</strong></div>
+            </div>
           </div>
           <div class="session-result-list">
             ${session.results
@@ -85,7 +90,7 @@ export function renderReviewView({ store, viewState = {} }) {
               )
               .join('')}
           </div>
-          <div class="form-actions">
+          <div class="form-actions is-centered">
             <button type="button" class="primary-btn" data-action="exit-review">返回 8 種複習模式</button>
             <button type="button" class="secondary-btn" data-action="start-review-mode" data-mode="${escapeHtml(session.modeId)}">再練一次</button>
             <a href="#dashboard" class="secondary-btn">查看學習 Dashboard →</a>
@@ -102,8 +107,8 @@ export function renderReviewView({ store, viewState = {} }) {
   const intervals = previewIntervals(q.item?.srs);
 
   const ratingButtonsHtml = `
-    <div class="srs-rating-panel" id="srs-rating-panel">
-      <p class="rating-prompt">請誠實評估記憶程度（系統將依 1 / 3 / 7 / 14 / 30 / 60 天動態排程）：</p>
+    <div class="srs-rating-panel srs-enter" id="srs-rating-panel">
+      <p class="rating-prompt">請誠實評估記憶程度（支援鍵盤 <kbd>1</kbd>～<kbd>4</kbd> 快速評分）：</p>
       <div class="srs-rating-grid">
         ${SRS_RATINGS.map(
           (r) => `
@@ -127,7 +132,7 @@ export function renderReviewView({ store, viewState = {} }) {
           <div class="flashcard-face flashcard-front">
             <span class="mode-tag">${escapeHtml(q.frontSub)}</span>
             <h2 class="flashcard-word">${escapeHtml(q.frontMain)}</h2>
-            <p class="flashcard-hint">點擊卡片或按 Space 翻看解答</p>
+            <p class="flashcard-hint">點擊卡片或按 <kbd>Space</kbd> 翻看解答</p>
             <button type="button" class="mini-pill-btn" data-action="speak-text" data-text="${escapeHtml(q.frontMain)}">🔊 發音</button>
           </div>
           <div class="flashcard-face flashcard-back">
@@ -161,7 +166,7 @@ export function renderReviewView({ store, viewState = {} }) {
       (q.acceptedAnswers && q.acceptedAnswers.includes((session.typedAnswer || '').trim()));
 
     bodyHtml = `
-      <div class="quiz-question-card">
+      <div class="quiz-question-card quiz-card-enter">
         <div class="quiz-question-head">
           <span class="mode-tag">${escapeHtml(modeInfo?.title || '')}</span>
           ${q.speakText && q.subType !== 'kanji-reading' ? `<button type="button" class="mini-pill-btn" data-action="speak-text" data-text="${escapeHtml(q.speakText)}">🔊 聽發音</button>` : ''}
@@ -186,7 +191,7 @@ export function renderReviewView({ store, viewState = {} }) {
               let stateClass = '';
               if (isAnswered) {
                 if (opt === q.answer) stateClass = 'is-correct';
-                else if (opt === session.selectedOption) stateClass = 'is-wrong';
+                else if (opt === session.selectedOption) stateClass = 'is-wrong animate-shake';
               }
               return `
                 <button type="button" class="quiz-option-btn ${stateClass}" data-action="pick-option" data-option="${escapeHtml(opt)}" ${isAnswered ? 'disabled' : ''}>
@@ -201,7 +206,7 @@ export function renderReviewView({ store, viewState = {} }) {
         ${
           isAnswered
             ? `
-            <div class="quiz-feedback-box ${isCorrect ? 'is-correct' : 'is-wrong'}">
+            <div class="quiz-feedback-box srs-enter ${isCorrect ? 'is-correct' : 'is-wrong'}">
               <div class="feedback-head">
                 <strong>${isCorrect ? '⭕ 答對了！' : `❌ 正確答案是：${escapeHtml(q.answer)}`}</strong>
                 ${q.speakText ? `<button type="button" class="mini-pill-btn" data-action="speak-text" data-text="${escapeHtml(q.speakText)}">🔊 朗讀</button>` : ''}
@@ -218,11 +223,14 @@ export function renderReviewView({ store, viewState = {} }) {
   }
 
   return `
-    <section class="paper-panel page-view-shell review-session-shell">
+    <section class="paper-panel page-view-shell review-session-shell view-enter">
       <div class="session-top-bar">
         <button type="button" class="mini-pill-btn" data-action="exit-review">← 返回模式清單</button>
         <div class="session-progress-wrap">
-          <span class="session-counter">${escapeHtml(modeInfo?.title || '')}｜第 ${session.index + 1} / ${session.queue.length} 題</span>
+          <div class="session-counter-row">
+            <span class="session-counter">${escapeHtml(modeInfo?.title || '')}｜第 ${session.index + 1} / ${session.queue.length} 題</span>
+            ${(session.combo || 0) >= 2 ? `<span class="combo-pill">🔥 連續記住 x${session.combo}</span>` : ''}
+          </div>
           <div class="session-progress-track"><div class="session-progress-fill" style="width:${pct}%"></div></div>
         </div>
       </div>
@@ -265,6 +273,8 @@ export function bindReviewViewEvents({ container, store, tts, viewState, toast, 
         revealed: false,
         selectedOption: null,
         typedAnswer: '',
+        combo: 0,
+        bestCombo: 0,
         results: [],
       };
       rerender();
@@ -295,6 +305,14 @@ export function bindReviewViewEvents({ container, store, tts, viewState, toast, 
       const rating = btn.dataset.rating;
       const ratingObj = SRS_RATINGS.find((r) => r.key === rating);
       const outcome = store.recordSrsReview(q.itemType, q.itemKey, rating);
+
+      if (rating === 'good' || rating === 'easy') {
+        session.combo = (session.combo || 0) + 1;
+        session.bestCombo = Math.max(session.bestCombo || 0, session.combo);
+      } else {
+        session.combo = 0;
+      }
+
       session.results.push({
         label: q.itemType === 'grammar' ? q.item.pattern : q.item.word,
         rating,
@@ -306,6 +324,9 @@ export function bindReviewViewEvents({ container, store, tts, viewState, toast, 
       session.revealed = false;
       session.selectedOption = null;
       session.typedAnswer = '';
+      if (session.index >= session.queue.length) {
+        triggerCelebrationBurst(btn);
+      }
       rerender();
     } else if (action === 'speak-text') {
       e.stopPropagation();

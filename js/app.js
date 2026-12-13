@@ -2,13 +2,20 @@ import { APP_CONFIG, escapeHtml } from './config.js';
 import { ReaderStore } from './store.js';
 import { JapaneseTTS } from './tts.js';
 import { SupabaseSyncClient } from './sync.js';
+import { CommandPalette } from './commandPalette.js';
+import {
+  animateCountUps,
+  bindScrollProgressUI,
+  initScrollReveals,
+  updateNavIndicator,
+} from './motion.js';
 import { renderReaderView, bindReaderViewEvents } from './views/reader.js';
 import { renderArchiveView, bindArchiveViewEvents } from './views/archive.js';
 import { renderVocabularyView, bindVocabularyViewEvents } from './views/vocabulary.js';
 import { renderGrammarView, bindGrammarViewEvents } from './views/grammar.js';
 import { renderNotesView, bindNotesViewEvents } from './views/notes.js';
 import { renderReviewView, bindReviewViewEvents } from './views/reviewView.js';
-import { renderDashboardView } from './views/dashboard.js';
+import { renderDashboardView, bindDashboardViewEvents } from './views/dashboard.js';
 import { renderSettingsView, bindSettingsViewEvents } from './views/settings.js';
 
 const NAV_ITEMS = [
@@ -27,13 +34,14 @@ class JapanDailyReaderApp {
     this.store = new ReaderStore();
     this.tts = new JapaneseTTS();
     this.syncClient = new SupabaseSyncClient();
+    this.commandPalette = null;
     this.currentRoute = 'today';
     this.currentEditionId = null;
     this.mobileMenuOpen = false;
     this.viewStates = {
       archive: { mode: 'timeline', query: '', category: 'all', statusFilter: 'all' },
-      vocabulary: { query: '', masteryFilter: 'all', onlyBookmarked: false, showAddForm: false },
-      grammar: { query: '', masteryFilter: 'all', onlyBookmarked: false, showAddForm: false },
+      vocabulary: { query: '', masteryFilter: 'all', quickFilter: 'all', onlyBookmarked: false, showAddForm: false },
+      grammar: { query: '', masteryFilter: 'all', quickFilter: 'all', onlyBookmarked: false, showAddForm: false },
       notes: { query: '', typeFilter: 'all', tagFilter: 'all', showAddForm: false, editingId: null },
       review: { onlyDue: false, session: null },
     };
@@ -42,9 +50,17 @@ class JapanDailyReaderApp {
   }
 
   async init() {
+    this.commandPalette = new CommandPalette({
+      store: this.store,
+      navigate: (r, opts) => this.navigate(r, opts),
+      toast: (msg, tone) => this.toast(msg, tone),
+      rerender: () => this.render(),
+    });
+
     this._bindGlobalListeners();
     this._parseHash();
     this._renderChrome();
+    bindScrollProgressUI();
 
     // Load live editions.json & status.json (with cache-busting query so daily updates show immediately)
     try {
@@ -83,14 +99,22 @@ class JapanDailyReaderApp {
     this.syncClient.subscribe(() => this._updateSyncIndicator());
     this.tts.subscribe(() => {
       if (this.currentRoute === 'today') {
+        const isPlaying = this.tts.state === 'playing';
         const playBtn = document.querySelector('#btn-tts-play');
         if (playBtn) {
-          playBtn.textContent =
-            this.tts.state === 'playing'
-              ? '⏸ 暫停朗讀'
+          playBtn.classList.toggle('is-playing', isPlaying);
+          const eq = isPlaying ? '<span class="tts-eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>' : '';
+          playBtn.innerHTML =
+            isPlaying
+              ? `${eq}⏸ 暫停朗讀`
               : this.tts.state === 'paused'
                 ? '▶ 繼續朗讀'
                 : '🔊 朗讀全文';
+        }
+        const dockTts = document.querySelector('#floating-dock [data-action="tts-play-article"]');
+        dockTts?.classList.toggle('is-on', isPlaying);
+        if (this.tts.state === 'idle') {
+          document.querySelectorAll('.article-paragraph.is-speaking').forEach((el) => el.classList.remove('is-speaking'));
         }
       }
     });
@@ -113,9 +137,24 @@ class JapanDailyReaderApp {
       this.render();
     });
 
-    // Keyboard shortcuts for Review Flashcards & SRS rating
+    window.addEventListener('resize', () => {
+      updateNavIndicator(document.querySelector('#primary-nav'));
+    });
+
+    // Global shortcuts: Ctrl/Cmd+K Command Palette & Review Flashcard / SRS hotkeys
     window.addEventListener('keydown', (e) => {
-      if (this.currentRoute !== 'review') return;
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        this.commandPalette?.toggle();
+        return;
+      }
+      if (e.key === 'Escape' && this.commandPalette?.isOpen) {
+        e.preventDefault();
+        this.commandPalette.close();
+        return;
+      }
+
+      if (this.currentRoute !== 'review' || this.commandPalette?.isOpen) return;
       const tag = e.target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       const session = this.viewStates.review.session;
@@ -179,6 +218,7 @@ class JapanDailyReaderApp {
         </a>
 
         <nav class="primary-nav" id="primary-nav" aria-label="主導覽列">
+          <span class="nav-sliding-pill" aria-hidden="true"></span>
           ${NAV_ITEMS.map(
             (item) => `
             <a href="#${item.route}" class="nav-link" data-route="${item.route}" id="nav-${item.route}">
@@ -190,6 +230,11 @@ class JapanDailyReaderApp {
         </nav>
 
         <div class="header-right">
+          <button type="button" class="cmd-trigger-btn" id="btn-open-cmd" title="全域快速搜尋與指令面板 (Ctrl/Cmd+K)" aria-label="開啟全域快速搜尋">
+            <span aria-hidden="true">🔍</span>
+            <span class="cmd-trigger-text">快速搜尋</span>
+            <kbd>⌘K</kbd>
+          </button>
           <a href="#settings" class="sync-header-pill" id="header-sync-pill" title="查看跨裝置同步狀態">
             <span class="sync-dot"></span>
             <span class="sync-label">本機模式</span>
@@ -199,7 +244,14 @@ class JapanDailyReaderApp {
           </button>
         </div>
       </div>
+      <div class="reading-progress-bar no-print" id="reading-progress-bar" aria-hidden="true">
+        <div class="reading-progress-fill" id="reading-progress-fill"></div>
+      </div>
     `;
+
+    header.querySelector('#btn-open-cmd')?.addEventListener('click', () => {
+      this.commandPalette?.open();
+    });
 
     header.querySelector('#btn-mobile-menu')?.addEventListener('click', () => {
       this.mobileMenuOpen = !this.mobileMenuOpen;
@@ -240,6 +292,17 @@ class JapanDailyReaderApp {
   render() {
     const main = document.querySelector('#app-main');
     if (!main) return;
+
+    // Preserve focused search/input caret across live-filter rerenders
+    const active = document.activeElement;
+    let focusSnapshot = null;
+    if (active && main.contains(active) && active.id && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) {
+      focusSnapshot = {
+        id: active.id,
+        start: typeof active.selectionStart === 'number' ? active.selectionStart : null,
+        end: typeof active.selectionEnd === 'number' ? active.selectionEnd : null,
+      };
+    }
 
     // Toggle focus mode class on body
     const isFocus = this.currentRoute === 'today' && this.store.getPreferences().layoutMode === 'focus';
@@ -338,6 +401,7 @@ class JapanDailyReaderApp {
       });
     } else if (this.currentRoute === 'dashboard') {
       fresh.innerHTML = renderDashboardView({ store: this.store });
+      bindDashboardViewEvents({ container: fresh });
     } else if (this.currentRoute === 'settings') {
       fresh.innerHTML = renderSettingsView({
         store: this.store,
@@ -353,6 +417,44 @@ class JapanDailyReaderApp {
         rerender,
       });
     }
+
+    // Determine whether this is a route/edition transition vs. an in-place interaction rerender
+    const routeKey = `${this.currentRoute}:${this.currentEditionId || 'latest'}`;
+    const isRouteTransition = routeKey !== this._lastRouteKey;
+    this._lastRouteKey = routeKey;
+
+    if (isRouteTransition) {
+      animateCountUps(fresh);
+      initScrollReveals(fresh);
+    } else {
+      // Avoid flickering page shell or hiding cards during in-place live search / bookmark toggles
+      fresh.querySelectorAll('.view-enter').forEach((el) => el.classList.remove('view-enter'));
+      fresh.querySelectorAll('.reveal-item').forEach((el) => el.classList.add('is-revealed'));
+      // Still animate accuracy ring count-up when review session completes
+      if (fresh.querySelector('.accuracy-ring-wrap')) {
+        animateCountUps(fresh);
+      }
+    }
+
+    // Restore focused input & caret seamlessly after live search rerender
+    if (focusSnapshot) {
+      const restored = fresh.querySelector(`#${CSS.escape(focusSnapshot.id)}`);
+      if (restored) {
+        restored.focus({ preventScroll: true });
+        if (focusSnapshot.start !== null && typeof restored.setSelectionRange === 'function') {
+          try {
+            restored.setSelectionRange(focusSnapshot.start, focusSnapshot.end ?? focusSnapshot.start);
+          } catch {
+            // Some input types (e.g., search in older engines) may not support setSelectionRange
+          }
+        }
+      }
+    }
+
+    requestAnimationFrame(() => {
+      updateNavIndicator(document.querySelector('#primary-nav'));
+      window.dispatchEvent(new Event('scroll'));
+    });
   }
 }
 

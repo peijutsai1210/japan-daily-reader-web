@@ -5,6 +5,7 @@ import {
   VOCAB_BADGE_COLORS,
 } from '../config.js';
 import { normalizeKey } from '../store.js';
+import { triggerCelebrationBurst } from '../motion.js';
 
 /**
  * Wraps the 5 featured vocabulary words inside ruby-annotated HTML safely
@@ -13,13 +14,11 @@ import { normalizeKey } from '../store.js';
 export function annotateVocabInRubyHtml(jaRubyHtml = '', vocabulary = []) {
   if (!jaRubyHtml || !Array.isArray(vocabulary) || vocabulary.length === 0) return jaRubyHtml;
 
-  // Tokenize HTML into atomic chunks: whole <ruby>...</ruby> blocks vs plain text characters
   const tokenRegex = /(<ruby>[\s\S]*?<\/ruby>)|([\s\S])/g;
   const tokens = [];
   let m;
   while ((m = tokenRegex.exec(jaRubyHtml)) !== null) {
     if (m[1]) {
-      // Extract base kanji text (strip <rt>...</rt> and tags)
       const baseText = m[1].replace(/<rt>[\s\S]*?<\/rt>/g, '').replace(/<[^>]+>/g, '');
       tokens.push({ raw: m[1], base: baseText });
     } else {
@@ -27,7 +26,6 @@ export function annotateVocabInRubyHtml(jaRubyHtml = '', vocabulary = []) {
     }
   }
 
-  // Build plain base text and map each base-char index -> token index
   let plain = '';
   const charToToken = [];
   tokens.forEach((tok, idx) => {
@@ -37,16 +35,14 @@ export function annotateVocabInRubyHtml(jaRubyHtml = '', vocabulary = []) {
     }
   });
 
-  // Find non-overlapping matches for each vocab word (exact match first, then verb stem match)
   const usedTokenRanges = [];
-  const tokenWraps = new Map(); // startTokenIdx -> { endTokenIdx, vocab }
+  const tokenWraps = new Map();
 
   const isRangeFree = (s, e) =>
     !usedTokenRanges.some(([us, ue]) => Math.max(s, us) <= Math.min(e, ue));
 
   for (const v of vocabulary) {
     const candidates = [v.word];
-    // Handle godan/ichidan verb inflection (e.g. 担う -> 担わせる, 取りまとめる -> 取りまとめ)
     if (v.word && v.word.length >= 2 && /[うくぐすつぬぶむる]$/.test(v.word)) {
       candidates.push(v.word.slice(0, -1));
     }
@@ -56,7 +52,6 @@ export function annotateVocabInRubyHtml(jaRubyHtml = '', vocabulary = []) {
       const pos = plain.indexOf(needle);
       if (pos === -1) continue;
       let endChar = pos + needle.length - 1;
-      // Extend across kana conjugation suffix if stem matched (e.g. 担 + わせる)
       if (needle !== v.word) {
         while (
           endChar + 1 < plain.length &&
@@ -77,7 +72,6 @@ export function annotateVocabInRubyHtml(jaRubyHtml = '', vocabulary = []) {
     }
   }
 
-  // Reconstruct HTML with colored clickable buttons
   let out = '';
   for (let i = 0; i < tokens.length; i++) {
     const wrap = tokenWraps.get(i);
@@ -96,16 +90,12 @@ export function annotateVocabInRubyHtml(jaRubyHtml = '', vocabulary = []) {
   return out;
 }
 
-/**
- * Applies saved user text highlights onto rendered paragraph HTML cleanly (text-node safe).
- */
 function applyUserHighlightsToParagraph(html, highlights = []) {
   if (!highlights.length) return html;
   let result = html;
   for (const hl of highlights) {
     if (!hl.text || hl.text.length < 2) continue;
     const escaped = hl.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    // Only wrap plain text segments outside tags
     const regex = new RegExp(`(?![^<]*>)(${escaped})`);
     result = result.replace(
       regex,
@@ -115,16 +105,21 @@ function applyUserHighlightsToParagraph(html, highlights = []) {
   return result;
 }
 
-function renderVocabCardHtml(vocab, idx, store, { compactAnchor = false } = {}) {
+function stripCollocationChinese(colloc = '') {
+  return String(colloc).replace(/[（(][^）)]*[）)]/g, '').trim();
+}
+
+function renderVocabCardHtml(vocab, idx, store) {
   const key = normalizeKey(vocab.word);
   const merged = store.getMergedVocabulary().find((v) => v.key === key);
   const isBookmarked = merged ? merged.isBookmarked : false;
   const mastery = merged ? merged.masteryLevel : 1;
   const note = merged ? merged.note : '';
   const colorMeta = VOCAB_BADGE_COLORS[vocab.colorKey] || VOCAB_BADGE_COLORS.teal;
+  const masteryInfo = MASTERY_LEVELS.find((m) => m.level === mastery) || MASTERY_LEVELS[0];
 
   return `
-    <article class="vocab-card" id="vocab-card-${idx + 1}" data-vocab-word="${escapeHtml(vocab.word)}">
+    <article class="vocab-card reveal-item" id="vocab-card-${idx + 1}" data-vocab-word="${escapeHtml(vocab.word)}">
       <div class="vocab-card-header">
         <div class="vocab-word-group">
           <span class="vocab-index-pill" style="background:${colorMeta.bg};color:${colorMeta.text};border-color:${colorMeta.border}">
@@ -139,7 +134,7 @@ function renderVocabCardHtml(vocab, idx, store, { compactAnchor = false } = {}) 
           <button type="button" class="icon-btn" data-action="speak-text" data-text="${escapeHtml(vocab.word)}" title="朗讀單字">
             🔊 發音
           </button>
-          <button type="button" class="icon-btn ${isBookmarked ? 'is-active' : ''}" data-action="toggle-vocab-bookmark" data-word="${escapeHtml(vocab.word)}" aria-pressed="${isBookmarked}">
+          <button type="button" class="icon-btn btn-bookmark-pop ${isBookmarked ? 'is-active' : ''}" data-action="toggle-vocab-bookmark" data-word="${escapeHtml(vocab.word)}" aria-pressed="${isBookmarked}">
             ${isBookmarked ? '★ 已收藏' : '☆ 收藏'}
           </button>
         </div>
@@ -159,9 +154,14 @@ function renderVocabCardHtml(vocab, idx, store, { compactAnchor = false } = {}) 
 
       <div class="vocab-meta-grid">
         <div>
-          <span class="meta-micro-label">常見搭配</span>
+          <span class="meta-micro-label">常見搭配 <small class="micro-tip no-print">（點擊朗讀）</small></span>
           <div class="collocation-list">
-            ${(vocab.collocations || []).map((c) => `<span class="collocation-chip">${escapeHtml(c)}</span>`).join('')}
+            ${(vocab.collocations || [])
+              .map(
+                (c) =>
+                  `<button type="button" class="collocation-chip is-interactive" data-action="speak-text" data-text="${escapeHtml(stripCollocationChinese(c))}" title="點擊聆聽日文搭配發音">${escapeHtml(c)}</button>`,
+              )
+              .join('')}
           </div>
         </div>
         <div>
@@ -185,11 +185,12 @@ function renderVocabCardHtml(vocab, idx, store, { compactAnchor = false } = {}) 
           <span class="meta-micro-label">熟悉度：</span>
           ${MASTERY_LEVELS.map(
             (m) => `
-            <button type="button" class="mastery-dot ${mastery === m.level ? 'is-selected' : ''}"
+            <button type="button" class="mastery-dot ${mastery >= m.level ? 'is-filled' : ''} ${mastery === m.level ? 'is-selected' : ''}"
               data-action="set-vocab-mastery" data-word="${escapeHtml(vocab.word)}" data-level="${m.level}"
               title="${escapeHtml(m.label)}">${m.level}</button>
           `,
           ).join('')}
+          <span class="mastery-level-pill" style="color:${masteryInfo.color}">${escapeHtml(masteryInfo.short)}</span>
         </div>
         <div class="inline-note-wrap">
           <label class="sr-only" for="vocab-note-${idx + 1}">${escapeHtml(vocab.word)} 個人筆記</label>
@@ -210,9 +211,10 @@ function renderGrammarCardHtml(grammar, store) {
   const isBookmarked = merged ? merged.isBookmarked : false;
   const mastery = merged ? merged.masteryLevel : 1;
   const note = merged ? merged.note : '';
+  const masteryInfo = MASTERY_LEVELS.find((m) => m.level === mastery) || MASTERY_LEVELS[0];
 
   return `
-    <section class="grammar-card" id="today-grammar-card" data-grammar-pattern="${escapeHtml(grammar.pattern)}">
+    <section class="grammar-card reveal-item" id="today-grammar-card" data-grammar-pattern="${escapeHtml(grammar.pattern)}">
       <div class="grammar-card-header">
         <div>
           <span class="grammar-kicker">TODAY'S KEY GRAMMAR ・ 今日重點文法</span>
@@ -225,7 +227,7 @@ function renderGrammarCardHtml(grammar, store) {
           <button type="button" class="icon-btn" data-action="speak-text" data-text="${escapeHtml(grammar.articleExample?.ja || grammar.pattern)}" title="朗讀本文文法例句">
             🔊 朗讀
           </button>
-          <button type="button" class="icon-btn ${isBookmarked ? 'is-active' : ''}" data-action="toggle-grammar-bookmark" data-pattern="${escapeHtml(grammar.pattern)}" aria-pressed="${isBookmarked}">
+          <button type="button" class="icon-btn btn-bookmark-pop ${isBookmarked ? 'is-active' : ''}" data-action="toggle-grammar-bookmark" data-pattern="${escapeHtml(grammar.pattern)}" aria-pressed="${isBookmarked}">
             ${isBookmarked ? '★ 已收藏' : '☆ 收藏'}
           </button>
         </div>
@@ -313,11 +315,12 @@ function renderGrammarCardHtml(grammar, store) {
           <span class="meta-micro-label">熟悉度：</span>
           ${MASTERY_LEVELS.map(
             (m) => `
-            <button type="button" class="mastery-dot ${mastery === m.level ? 'is-selected' : ''}"
+            <button type="button" class="mastery-dot ${mastery >= m.level ? 'is-filled' : ''} ${mastery === m.level ? 'is-selected' : ''}"
               data-action="set-grammar-mastery" data-pattern="${escapeHtml(grammar.pattern)}" data-level="${m.level}"
               title="${escapeHtml(m.label)}">${m.level}</button>
           `,
           ).join('')}
+          <span class="mastery-level-pill" style="color:${masteryInfo.color}">${escapeHtml(masteryInfo.short)}</span>
         </div>
         <div class="inline-note-wrap">
           <label class="sr-only" for="grammar-note-input">文法個人筆記</label>
@@ -347,10 +350,7 @@ export function renderReaderView({ store, editionId = null, tts }) {
   const stats = store.computeDashboardStats();
   const status = store.status;
 
-  const editionIndex = store.editions.findIndex((e) => e.id === edition.id);
-  const prevEdition = store.editions[editionIndex + 1] || null;
-  const nextEdition = editionIndex > 0 ? store.editions[editionIndex - 1] : null;
-
+  const recentEditions = store.editions.slice(0, 7);
   const plainArticleText = (edition.article?.paragraphs || []).map((p) => p.ja).join(' ');
   const charCount = [...plainArticleText.replace(/\s+/g, '')].length;
 
@@ -358,16 +358,26 @@ export function renderReaderView({ store, editionId = null, tts }) {
   const remainingVocab = (edition.vocabulary || []).slice(1);
 
   const paragraphsHtml = (edition.article?.paragraphs || [])
-    .map((p) => {
+    .map((p, idx) => {
       const pHighlights = (artState.highlights || []).filter((h) => h.paragraphId === p.id);
       const annotated = annotateVocabInRubyHtml(p.jaRuby || escapeHtml(p.ja), edition.vocabulary || []);
       const withHighlights = applyUserHighlightsToParagraph(annotated, pHighlights);
       return `
         <div class="article-paragraph" data-paragraph-id="${escapeHtml(p.id)}">
-          <p class="ja-paragraph">${withHighlights}</p>
-          <p class="zh-translation ${prefs.showTranslation ? '' : 'is-hidden'}">
-            <span class="zh-trans-tag">繁中</span>${escapeHtml(p.zh)}
-          </p>
+          <div class="para-row">
+            <p class="ja-paragraph">${withHighlights}</p>
+            <div class="para-micro-actions no-print" aria-label="第 ${idx + 1} 段互動工具">
+              <button type="button" class="para-action-btn" data-action="speak-paragraph" data-paragraph-id="${escapeHtml(p.id)}" data-text="${escapeHtml(p.ja)}" title="朗讀本段日文">🔊</button>
+              <button type="button" class="para-action-btn ${prefs.showTranslation ? 'is-on' : ''}" data-action="peek-paragraph-zh" data-paragraph-id="${escapeHtml(p.id)}" title="單獨切換本段繁中翻譯">譯</button>
+            </div>
+          </div>
+          <div class="zh-trans-collapse ${prefs.showTranslation ? 'is-open' : ''}" data-trans-wrap="${escapeHtml(p.id)}">
+            <div class="zh-trans-inner">
+              <p class="zh-translation ${prefs.showTranslation ? '' : 'is-hidden'}">
+                <span class="zh-trans-tag">繁中</span>${escapeHtml(p.zh)}
+              </p>
+            </div>
+          </div>
         </div>
       `;
     })
@@ -375,9 +385,14 @@ export function renderReaderView({ store, editionId = null, tts }) {
 
   const statusPill = status
     ? status.status === 'ok'
-      ? `<span class="status-pill is-ok" title="最後成功更新：${escapeHtml(status.lastSuccessAt || '')}">● 晨報系統正常・最新 ${escapeHtml(status.latestEditionDate || edition.date)}</span>`
-      : `<span class="status-pill is-warn" title="${escapeHtml(status.lastError || '')}">▲ 昨日排程異常（已保留既有晨報）</span>`
+      ? `<span class="status-pill is-ok" title="最後成功更新：${escapeHtml(status.lastSuccessAt || '')}"><span class="live-pulse-dot"></span> 晨報系統正常・最新 ${escapeHtml(status.latestEditionDate || edition.date)}</span>`
+      : `<span class="status-pill is-warn" title="${escapeHtml(status.lastError || '')}">▲ 排程異常（已保留既有晨報）</span>`
     : '';
+
+  const eqWaveHtml =
+    tts.state === 'playing'
+      ? `<span class="tts-eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>`
+      : '';
 
   return `
     <!-- 首頁學習進度摘要 -->
@@ -391,11 +406,11 @@ export function renderReaderView({ store, editionId = null, tts }) {
         </div>
         <div class="summary-metric">
           <span class="summary-label">連續學習</span>
-          <strong class="summary-value">${stats.streakCurrent} <small>天</small></strong>
+          <strong class="summary-value"><span data-count-to="${stats.streakCurrent}">${stats.streakCurrent}</span> <small>天</small></strong>
         </div>
         <div class="summary-metric">
           <span class="summary-label">累積閱讀</span>
-          <strong class="summary-value">${stats.totalRead} <small>/ ${stats.totalEditions} 篇</small></strong>
+          <strong class="summary-value"><span data-count-to="${stats.totalRead}">${stats.totalRead}</span> <small>/ ${stats.totalEditions} 篇</small></strong>
         </div>
         <div class="summary-metric">
           <span class="summary-label">單字／文法</span>
@@ -408,16 +423,36 @@ export function renderReaderView({ store, editionId = null, tts }) {
       </div>
       <div class="progress-summary-meta">
         ${statusPill}
-        ${
-          prevEdition || nextEdition
-            ? `<div class="edition-nav-mini">
-                ${prevEdition ? `<button type="button" class="mini-pill-btn" data-action="open-edition" data-edition-id="${escapeHtml(prevEdition.id)}">← 前一期</button>` : ''}
-                ${nextEdition ? `<button type="button" class="mini-pill-btn" data-action="open-edition" data-edition-id="${escapeHtml(nextEdition.id)}">下一期 →</button>` : ''}
-               </div>`
-            : ''
-        }
       </div>
     </section>
+
+    <!-- 期數快速切換膠囊列 -->
+    ${
+      recentEditions.length > 1
+        ? `<nav class="edition-ribbon no-print" id="edition-ribbon" aria-label="近期晨報快速切換">
+            <span class="ribbon-label">近期晨報</span>
+            <div class="ribbon-scroll">
+              ${recentEditions
+                .map((ed) => {
+                  const isCurrent = ed.id === edition.id;
+                  const edState = store.getArticleState(ed.id);
+                  const shortDate = String(ed.date || '').slice(5).replace('-', '/');
+                  return `
+                    <button type="button" class="edition-pill ${isCurrent ? 'is-current' : ''} ${edState.isRead ? 'is-read' : ''}"
+                      data-action="open-edition" data-edition-id="${escapeHtml(ed.id)}"
+                      title="${escapeHtml(ed.date)}｜${escapeHtml(ed.titleZh || ed.titleJa)}">
+                      <span class="ed-pill-no">NO.${String(ed.issueNumber || 1).padStart(2, '0')}</span>
+                      <span class="ed-pill-date">${escapeHtml(shortDate)}</span>
+                      ${edState.isRead ? `<span class="ed-pill-check" aria-label="已讀">✓</span>` : ''}
+                    </button>
+                  `;
+                })
+                .join('')}
+              <a href="#archive" class="edition-pill is-more">全部 ${store.editions.length} 期 →</a>
+            </div>
+           </nav>`
+        : ''
+    }
 
     <!-- 閱讀控制工具列 -->
     <section class="reader-toolbar no-print" aria-label="閱讀模式與工具控制">
@@ -460,8 +495,8 @@ export function renderReaderView({ store, editionId = null, tts }) {
       </div>
 
       <div class="toolbar-group">
-        <button type="button" class="tool-toggle-btn is-tts" data-action="tts-play-article" id="btn-tts-play">
-          ${tts.state === 'playing' ? '⏸ 暫停朗讀' : tts.state === 'paused' ? '▶ 繼續朗讀' : '🔊 朗讀全文'}
+        <button type="button" class="tool-toggle-btn is-tts ${tts.state === 'playing' ? 'is-playing' : ''}" data-action="tts-play-article" id="btn-tts-play">
+          ${eqWaveHtml}${tts.state === 'playing' ? '⏸ 暫停朗讀' : tts.state === 'paused' ? '▶ 繼續朗讀' : '🔊 朗讀全文'}
         </button>
         ${tts.state !== 'idle' ? `<button type="button" class="tool-toggle-btn" data-action="tts-stop" id="btn-tts-stop">⏹ 停止</button>` : ''}
         <label class="sr-only" for="tts-rate-select">朗讀語速</label>
@@ -486,7 +521,7 @@ export function renderReaderView({ store, editionId = null, tts }) {
     }
 
     <!-- 雙頁雜誌展開容器（桌面雙頁 / 單頁 / 手機上下連續 / A4 雙頁列印） -->
-    <div class="magazine-spread layout-${escapeHtml(prefs.layoutMode)} font-${escapeHtml(prefs.fontSize)} ${prefs.showFurigana ? '' : 'hide-furigana'}"
+    <div class="magazine-spread view-enter layout-${escapeHtml(prefs.layoutMode)} font-${escapeHtml(prefs.fontSize)} ${prefs.showFurigana ? '' : 'hide-furigana'}"
       id="magazine-spread" data-edition-id="${escapeHtml(edition.id)}">
 
       <!-- ==================== 第 1 頁：新聞精讀 ==================== -->
@@ -509,7 +544,7 @@ export function renderReaderView({ store, editionId = null, tts }) {
             <button type="button" class="status-btn ${artState.isRead ? 'is-read' : ''}" data-action="toggle-article-read" id="btn-mark-read" aria-pressed="${artState.isRead}">
               ${artState.isRead ? '✓ 已讀' : '○ 標記已讀'}
             </button>
-            <button type="button" class="status-btn ${artState.isBookmarked ? 'is-bookmarked' : ''}" data-action="toggle-article-bookmark" id="btn-bookmark-article" aria-pressed="${artState.isBookmarked}">
+            <button type="button" class="status-btn btn-bookmark-pop ${artState.isBookmarked ? 'is-bookmarked' : ''}" data-action="toggle-article-bookmark" id="btn-bookmark-article" aria-pressed="${artState.isBookmarked}">
               ${artState.isBookmarked ? '★ 已收藏' : '☆ 收藏本篇'}
             </button>
           </div>
@@ -538,7 +573,7 @@ export function renderReaderView({ store, editionId = null, tts }) {
           </div>
 
           <div class="article-interact-hint no-print">
-            <span>💡 點擊彩色標記單字可即時查詞；拖曳反白文章任一段落即可畫重點或加入筆記</span>
+            <span>💡 點擊彩色單字即時查詞・點擊各段右側「🔊 / 譯」可單段朗讀或偷看翻譯・反白拖曳可畫重點加入筆記</span>
           </div>
 
           <div class="article-body" id="article-body" data-plain-text="${escapeHtml(plainArticleText)}">
@@ -572,7 +607,7 @@ export function renderReaderView({ store, editionId = null, tts }) {
         </div>
 
         <!-- 這則新聞的三個重點 -->
-        <section class="editorial-box key-points-box" aria-label="這則新聞的三個重點">
+        <section class="editorial-box key-points-box reveal-item" aria-label="這則新聞的三個重點">
           <h2 class="section-heading">這則新聞的三個重點</h2>
           <ol class="key-points-list">
             ${(edition.keyPoints || [])
@@ -592,7 +627,7 @@ export function renderReaderView({ store, editionId = null, tts }) {
         </section>
 
         <!-- 這則新聞對你的影響 -->
-        <section class="editorial-box impact-box" aria-label="這則新聞對你的影響">
+        <section class="editorial-box impact-box reveal-item" aria-label="這則新聞對你的影響">
           <h2 class="section-heading">這則新聞對你的影響</h2>
           <div class="impact-disclaimer" role="note">
             <strong>※ ${escapeHtml(edition.impactAnalysis?.disclaimer || '以下是整理者的分析，不是新聞內容。')}</strong>
@@ -624,7 +659,7 @@ export function renderReaderView({ store, editionId = null, tts }) {
         }
 
         <!-- 本篇閱讀筆記 -->
-        <section class="reading-note-section" aria-label="本篇閱讀筆記">
+        <section class="reading-note-section reveal-item" aria-label="本篇閱讀筆記">
           <div class="note-section-head">
             <h2 class="section-heading">本篇閱讀筆記</h2>
             <span class="autosave-hint" id="article-note-save-status"></span>
@@ -677,10 +712,24 @@ export function renderReaderView({ store, editionId = null, tts }) {
 
     <!-- 點擊彩色單字即時查詞彈窗 -->
     <div class="lookup-popover no-print is-hidden" id="vocab-lookup-popover" role="dialog" aria-label="即時查詞"></div>
+
+    <!-- 捲動浮動閱讀捷徑列 + 圓形進度回頂端按鈕 -->
+    <div class="floating-dock no-print" id="floating-dock" aria-label="快速閱讀控制列">
+      <button type="button" class="dock-btn ${prefs.showFurigana ? 'is-on' : ''}" data-action="toggle-furigana" title="快速切換假名標註">あ</button>
+      <button type="button" class="dock-btn ${prefs.showTranslation ? 'is-on' : ''}" data-action="toggle-translation" title="快速切換繁中翻譯">譯</button>
+      <button type="button" class="dock-btn ${tts.state === 'playing' ? 'is-on' : ''}" data-action="tts-play-article" title="朗讀或暫停全文">🔊</button>
+      <button type="button" class="dock-top-btn" data-action="scroll-top" title="回到頂端" aria-label="回到頂端">
+        <svg viewBox="0 0 38 38" class="dock-ring-svg" aria-hidden="true">
+          <circle cx="19" cy="19" r="16" fill="none" stroke="rgba(250,250,246,0.22)" stroke-width="2.5"/>
+          <circle id="back-top-ring-circle" cx="19" cy="19" r="16" fill="none" stroke="#E77959" stroke-width="2.5" stroke-linecap="round" transform="rotate(-90 19 19)"/>
+        </svg>
+        <span class="dock-top-arrow">↑</span>
+      </button>
+    </div>
   `;
 }
 
-export function bindReaderViewEvents({ container, store, tts, syncClient, navigate, toast, rerender }) {
+export function bindReaderViewEvents({ container, store, tts, navigate, toast, rerender }) {
   const spread = container.querySelector('#magazine-spread');
   if (!spread) return;
   const editionId = spread.dataset.editionId;
@@ -693,10 +742,23 @@ export function bindReaderViewEvents({ container, store, tts, syncClient, naviga
 
   const hidePopovers = () => {
     selPopover?.classList.add('is-hidden');
+    lookupPopover?.classList.remove('is-pop-open');
     lookupPopover?.classList.add('is-hidden');
   };
 
-  // Text selection inside #article-body for highlighting & adding to notes
+  // Interactive hover spotlight linking inline vocab chips <-> vocab cards
+  container.querySelectorAll('[data-action="lookup-vocab"]').forEach((chip) => {
+    chip.addEventListener('mouseenter', () => {
+      const card = container.querySelector(`.vocab-card[data-vocab-word="${CSS.escape(chip.dataset.word)}"]`);
+      card?.classList.add('is-spotlight');
+    });
+    chip.addEventListener('mouseleave', () => {
+      const card = container.querySelector(`.vocab-card[data-vocab-word="${CSS.escape(chip.dataset.word)}"]`);
+      card?.classList.remove('is-spotlight');
+    });
+  });
+
+  // Text selection inside #article-body
   const articleBody = container.querySelector('#article-body');
   if (articleBody && selPopover) {
     const handleSelection = () => {
@@ -749,29 +811,36 @@ export function bindReaderViewEvents({ container, store, tts, syncClient, naviga
       store.saveArticleReadingNote(edition.id, noteArea?.value || '', tags);
       if (saveStatusEl) {
         saveStatusEl.textContent = `✓ 已自動儲存 ${new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+        saveStatusEl.classList.remove('save-pulse');
+        void saveStatusEl.offsetWidth;
+        saveStatusEl.classList.add('save-pulse');
       }
     }, 350);
   };
   noteArea?.addEventListener('input', triggerArticleNoteSave);
   tagsInput?.addEventListener('input', triggerArticleNoteSave);
 
-  // Auto-save inline Vocab & Grammar notes
   container.addEventListener('input', (e) => {
     const target = e.target;
     if (target.matches('[data-action="autosave-vocab-note"]')) {
       const word = target.dataset.word;
       store.saveVocabNote(word, target.value);
       const hint = container.querySelector(`[data-save-hint="vocab-${CSS.escape(word)}"]`);
-      if (hint) hint.textContent = '✓ 已自動儲存';
+      if (hint) {
+        hint.textContent = '✓ 已自動儲存';
+        hint.classList.add('save-pulse');
+      }
     } else if (target.matches('[data-action="autosave-grammar-note"]')) {
       const pattern = target.dataset.pattern;
       store.saveGrammarNote(pattern, target.value);
       const hint = container.querySelector(`[data-save-hint="grammar-${CSS.escape(pattern)}"]`);
-      if (hint) hint.textContent = '✓ 已自動儲存';
+      if (hint) {
+        hint.textContent = '✓ 已自動儲存';
+        hint.classList.add('save-pulse');
+      }
     }
   });
 
-  // TTS rate change
   container.querySelector('#tts-rate-select')?.addEventListener('change', (e) => {
     const rate = Number(e.target.value) || 1.0;
     tts.setRate(rate);
@@ -779,11 +848,11 @@ export function bindReaderViewEvents({ container, store, tts, syncClient, naviga
     toast(`朗讀語速已調整為 ${rate}x`);
   });
 
-  // Click delegation across reader view
   container.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-action]');
     if (!btn) {
       if (!e.target.closest('#vocab-lookup-popover') && !e.target.closest('#selection-popover')) {
+        lookupPopover?.classList.remove('is-pop-open');
         lookupPopover?.classList.add('is-hidden');
       }
       return;
@@ -795,17 +864,65 @@ export function bindReaderViewEvents({ container, store, tts, syncClient, naviga
       store.updatePreferences({ layoutMode: btn.dataset.mode });
       rerender();
     } else if (action === 'toggle-furigana') {
-      const cur = store.getPreferences().showFurigana;
-      store.updatePreferences({ showFurigana: !cur });
-      rerender();
+      const next = !store.getPreferences().showFurigana;
+      store.updatePreferences({ showFurigana: next });
+      spread.classList.toggle('hide-furigana', !next);
+      container.querySelectorAll('[data-action="toggle-furigana"]').forEach((el) => {
+        el.classList.toggle('is-on', next);
+        if (el.hasAttribute('aria-pressed')) el.setAttribute('aria-pressed', String(next));
+      });
     } else if (action === 'toggle-translation') {
-      const cur = store.getPreferences().showTranslation;
-      store.updatePreferences({ showTranslation: !cur });
-      rerender();
+      const next = !store.getPreferences().showTranslation;
+      store.updatePreferences({ showTranslation: next });
+      container.querySelectorAll('[data-trans-wrap]').forEach((wrap) => {
+        wrap.classList.toggle('is-open', next);
+        wrap.querySelector('.zh-translation')?.classList.toggle('is-hidden', !next);
+      });
+      container.querySelectorAll('[data-action="peek-paragraph-zh"]').forEach((el) => {
+        el.classList.toggle('is-on', next);
+      });
+      container.querySelectorAll('[data-action="toggle-translation"]').forEach((el) => {
+        el.classList.toggle('is-on', next);
+        if (el.id === 'btn-toggle-translation') {
+          el.setAttribute('aria-pressed', String(next));
+          el.textContent = `譯 ${next ? '隱藏繁中翻譯' : '顯示繁中翻譯'}`;
+        }
+      });
+    } else if (action === 'peek-paragraph-zh') {
+      const pid = btn.dataset.paragraphId;
+      const wrap = container.querySelector(`[data-trans-wrap="${CSS.escape(pid)}"]`);
+      const pEl = wrap?.querySelector('.zh-translation');
+      if (wrap && pEl) {
+        const willOpen = !wrap.classList.contains('is-open');
+        wrap.classList.toggle('is-open', willOpen);
+        pEl.classList.toggle('is-hidden', !willOpen);
+        btn.classList.toggle('is-on', willOpen);
+      }
+    } else if (action === 'speak-paragraph') {
+      const pid = btn.dataset.paragraphId;
+      container.querySelectorAll('.article-paragraph.is-speaking').forEach((el) => el.classList.remove('is-speaking'));
+      const paraEl = container.querySelector(`.article-paragraph[data-paragraph-id="${CSS.escape(pid)}"]`);
+      try {
+        paraEl?.classList.add('is-speaking');
+        tts.speak(btn.dataset.text || '', {
+          onEnd: () => paraEl?.classList.remove('is-speaking'),
+        });
+      } catch (err) {
+        paraEl?.classList.remove('is-speaking');
+        toast(err.message, 'warn');
+      }
+    } else if (action === 'scroll-top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (action === 'toggle-title-zh') {
-      const cur = store.getPreferences().showTitleZh;
-      store.updatePreferences({ showTitleZh: !cur });
-      rerender();
+      const next = !store.getPreferences().showTitleZh;
+      store.updatePreferences({ showTitleZh: next });
+      container.querySelector('#headline-zh')?.classList.toggle('is-hidden', !next);
+      const titleBtn = container.querySelector('#btn-toggle-title-zh');
+      if (titleBtn) {
+        titleBtn.classList.toggle('is-on', next);
+        titleBtn.setAttribute('aria-pressed', String(next));
+        titleBtn.textContent = `標 ${next ? '隱藏中文標題' : '顯示中文標題'}`;
+      }
     } else if (action === 'set-font-size') {
       store.updatePreferences({ fontSize: btn.dataset.size });
       rerender();
@@ -815,16 +932,25 @@ export function bindReaderViewEvents({ container, store, tts, syncClient, naviga
       navigate('today', { editionId: btn.dataset.editionId });
     } else if (action === 'toggle-article-read') {
       const isRead = store.toggleArticleRead(edition.id);
-      toast(isRead ? '已標記為「已讀」，學習紀錄已更新！' : '已取消已讀標記');
+      if (isRead) {
+        triggerCelebrationBurst(btn);
+        toast('🎉 太棒了！已標記為「已讀」，連續學習紀錄已更新！');
+      } else {
+        toast('已取消已讀標記');
+      }
       rerender();
     } else if (action === 'toggle-article-bookmark') {
       const bm = store.toggleArticleBookmark(edition.id);
-      toast(bm ? '已收藏本篇晨報' : '已取消收藏');
+      toast(bm ? '★ 已收藏本篇晨報' : '已取消收藏');
       rerender();
     } else if (action === 'speak-text') {
       try {
-        tts.speak(btn.dataset.text || '');
+        btn.classList.add('is-speaking-chip');
+        tts.speak(btn.dataset.text || '', {
+          onEnd: () => btn.classList.remove('is-speaking-chip'),
+        });
       } catch (err) {
+        btn.classList.remove('is-speaking-chip');
         toast(err.message, 'warn');
       }
     } else if (action === 'tts-play-article') {
@@ -842,11 +968,12 @@ export function bindReaderViewEvents({ container, store, tts, syncClient, naviga
         toast(err.message, 'warn');
       }
     } else if (action === 'tts-stop') {
+      container.querySelectorAll('.article-paragraph.is-speaking').forEach((el) => el.classList.remove('is-speaking'));
       tts.stop();
       rerender();
     } else if (action === 'toggle-vocab-bookmark') {
       const bm = store.toggleVocabBookmark(btn.dataset.word);
-      toast(bm ? `已收藏「${btn.dataset.word}」至我的單字` : `已取消收藏「${btn.dataset.word}」`);
+      toast(bm ? `★ 已收藏「${btn.dataset.word}」至我的單字` : `已取消收藏「${btn.dataset.word}」`);
       rerender();
     } else if (action === 'set-vocab-mastery') {
       store.setVocabMastery(btn.dataset.word, Number(btn.dataset.level));
@@ -854,7 +981,7 @@ export function bindReaderViewEvents({ container, store, tts, syncClient, naviga
       rerender();
     } else if (action === 'toggle-grammar-bookmark') {
       const bm = store.toggleGrammarBookmark(btn.dataset.pattern);
-      toast(bm ? `已收藏「${btn.dataset.pattern}」至我的文法` : `已取消收藏「${btn.dataset.pattern}」`);
+      toast(bm ? `★ 已收藏「${btn.dataset.pattern}」至我的文法` : `已取消收藏「${btn.dataset.pattern}」`);
       rerender();
     } else if (action === 'set-grammar-mastery') {
       store.setGrammarMastery(btn.dataset.pattern, Number(btn.dataset.level));
@@ -867,6 +994,7 @@ export function bindReaderViewEvents({ container, store, tts, syncClient, naviga
       if (!vocab || !lookupPopover) return;
       const merged = store.getMergedVocabulary().find((v) => v.key === normalizeKey(word));
       const isBm = merged?.isBookmarked;
+      const curMastery = merged?.masteryLevel || 1;
       lookupPopover.innerHTML = `
         <div class="lookup-head">
           <div>
@@ -878,6 +1006,12 @@ export function bindReaderViewEvents({ container, store, tts, syncClient, naviga
         </div>
         <p class="lookup-meaning">${escapeHtml(vocab.meaningZh)}</p>
         <p class="lookup-colloc">搭配：${escapeHtml((vocab.collocations || []).slice(0, 2).join(' ／ '))}</p>
+        <div class="lookup-mastery-row">
+          <span class="meta-micro-label">熟悉度：</span>
+          ${MASTERY_LEVELS.map(
+            (m) => `<button type="button" class="mastery-dot ${curMastery >= m.level ? 'is-filled' : ''} ${curMastery === m.level ? 'is-selected' : ''}" data-action="set-vocab-mastery" data-word="${escapeHtml(vocab.word)}" data-level="${m.level}" title="${escapeHtml(m.label)}">${m.level}</button>`,
+          ).join('')}
+        </div>
         <div class="lookup-actions">
           <button type="button" class="mini-pill-btn" data-action="speak-text" data-text="${escapeHtml(vocab.word)}">🔊 發音</button>
           <button type="button" class="mini-pill-btn ${isBm ? 'is-active' : ''}" data-action="toggle-vocab-bookmark" data-word="${escapeHtml(vocab.word)}">${isBm ? '★ 已收藏' : '☆ 收藏'}</button>
@@ -893,14 +1027,17 @@ export function bindReaderViewEvents({ container, store, tts, syncClient, naviga
       );
       lookupPopover.style.top = `${top}px`;
       lookupPopover.style.left = `${left}px`;
+      requestAnimationFrame(() => lookupPopover.classList.add('is-pop-open'));
     } else if (action === 'close-lookup') {
+      lookupPopover?.classList.remove('is-pop-open');
       lookupPopover?.classList.add('is-hidden');
     } else if (action === 'jump-vocab-card') {
+      lookupPopover?.classList.remove('is-pop-open');
       lookupPopover?.classList.add('is-hidden');
       const card = container.querySelector(`#vocab-card-${btn.dataset.idx}`);
       card?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       card?.classList.add('flash-focus');
-      setTimeout(() => card?.classList.remove('flash-focus'), 1400);
+      setTimeout(() => card?.classList.remove('flash-focus'), 1500);
     } else if (action === 'apply-highlight' && pendingSelection) {
       store.addHighlight(edition.id, {
         paragraphId: pendingSelection.paragraphId,
@@ -909,7 +1046,7 @@ export function bindReaderViewEvents({ container, store, tts, syncClient, naviga
       });
       window.getSelection()?.removeAllRanges();
       hidePopovers();
-      toast('已儲存重點標記！');
+      toast('🖊 已儲存重點標記！');
       rerender();
     } else if (action === 'selection-add-note' && pendingSelection) {
       store.saveNote({
@@ -922,7 +1059,7 @@ export function bindReaderViewEvents({ container, store, tts, syncClient, naviga
       });
       window.getSelection()?.removeAllRanges();
       hidePopovers();
-      toast('已加入「我的筆記」，可隨時整理與搜尋！');
+      toast('📝 已加入「我的筆記」，可隨時整理與搜尋！');
       rerender();
     } else if (action === 'selection-speak' && pendingSelection) {
       try {

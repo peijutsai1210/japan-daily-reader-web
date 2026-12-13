@@ -47,7 +47,7 @@ export function renderNotesView({ store, viewState = {} }) {
   const editingNote = editingId ? store.userState.notes?.[editingId] : null;
 
   return `
-    <section class="paper-panel page-view-shell">
+    <section class="paper-panel page-view-shell view-enter">
       <header class="view-header">
         <div>
           <span class="view-kicker">MY NOTES ・ 學習筆記本</span>
@@ -62,7 +62,7 @@ export function renderNotesView({ store, viewState = {} }) {
       ${
         showAddForm || editingNote
           ? `
-          <form class="add-item-form" id="form-save-note">
+          <form class="add-item-form srs-enter" id="form-save-note">
             <h3>${editingNote ? '編輯筆記' : '新增學習筆記'}</h3>
             <input type="hidden" name="id" value="${escapeHtml(editingNote?.id || '')}" />
             <div class="form-grid">
@@ -121,7 +121,7 @@ export function renderNotesView({ store, viewState = {} }) {
             : filtered
                 .map(
                   (n) => `
-                <article class="note-card type-${escapeHtml(n.sourceType)}">
+                <article class="note-card reveal-item type-${escapeHtml(n.sourceType)}">
                   <div class="note-card-head">
                     <span class="note-type-badge">${escapeHtml(TYPE_LABELS[n.sourceType] || '筆記')}</span>
                     <time class="note-timestamp">${escapeHtml(formatTimestamp(n.updatedAt))}</time>
@@ -141,6 +141,7 @@ export function renderNotesView({ store, viewState = {} }) {
                         : `<span class="muted-small">獨立學習筆記</span>`
                     }
                     <div class="note-card-actions">
+                      <button type="button" class="mini-text-btn" data-action="copy-note-text" data-copy="${escapeHtml(n.quoteText ? `${n.quoteText}\n${n.content}` : n.content)}">📋 複製</button>
                       ${
                         n.editableId
                           ? `<button type="button" class="mini-text-btn" data-action="edit-note" data-note-id="${escapeHtml(n.editableId)}">編輯</button>
@@ -202,6 +203,11 @@ export function bindNotesViewEvents({ container, store, viewState, navigate, toa
     } else if (action === 'filter-tag') {
       viewState.tagFilter = btn.dataset.tag;
       rerender();
+    } else if (action === 'copy-note-text') {
+      const txt = btn.dataset.copy || '';
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast('✓ 已複製筆記內容至剪貼簿！')).catch(() => {});
+      }
     } else if (action === 'edit-note') {
       viewState.editingId = btn.dataset.noteId;
       viewState.showAddForm = false;

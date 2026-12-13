@@ -25,11 +25,33 @@ body {
 .app-footer,
 .app-toast,
 .home-progress-strip,
+.edition-ribbon,
 .reader-toolbar,
 .focus-exit-bar,
 .selection-popover,
-.lookup-popover {
+.lookup-popover,
+.reading-progress-bar,
+.para-micro-actions,
+.floating-dock,
+.cmd-palette-backdrop,
+.confetti-layer,
+.micro-tip {
   display: none !important;
+}
+
+.zh-trans-collapse:not(.is-open) {
+  display: none !important;
+}
+
+.zh-trans-collapse.is-open {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.reveal-item {
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 .app-main {

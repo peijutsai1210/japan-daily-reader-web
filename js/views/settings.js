@@ -8,7 +8,7 @@ export function renderSettingsView({ store, tts, syncClient }) {
   const jaVoices = tts.getJapaneseVoices();
 
   return `
-    <section class="paper-panel page-view-shell">
+    <section class="paper-panel page-view-shell view-enter">
       <header class="view-header">
         <div>
           <span class="view-kicker">SYSTEM SETTINGS ・ 系統與跨裝置雲端設定</span>

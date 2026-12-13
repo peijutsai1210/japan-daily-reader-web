@@ -71,7 +71,7 @@ export function renderArchiveView({ store, viewState = {} }) {
   }
 
   return `
-    <section class="paper-panel page-view-shell">
+    <section class="paper-panel page-view-shell view-enter">
       <header class="view-header">
         <div>
           <span class="view-kicker">ARCHIVE ・ 歷史晨報典藏庫</span>
@@ -104,7 +104,7 @@ export function renderArchiveView({ store, viewState = {} }) {
       ${
         mode === 'calendar'
           ? `
-          <div class="calendar-panel">
+          <div class="calendar-panel srs-enter">
             <div class="calendar-header">
               <button type="button" class="mini-pill-btn" data-action="cal-prev">← 上個月</button>
               <h2>${calYear} 年 ${calMonth} 月</h2>
@@ -125,7 +125,7 @@ export function renderArchiveView({ store, viewState = {} }) {
                     .map((ed) => {
                       const st = store.getArticleState(ed.id);
                       return `
-                        <article class="timeline-card">
+                        <article class="timeline-card reveal-item">
                           <div class="timeline-date-col">
                             <span class="tl-issue">NO.${String(ed.issueNumber || 1).padStart(3, '0')}</span>
                             <time class="tl-date">${escapeHtml(ed.date)}</time>

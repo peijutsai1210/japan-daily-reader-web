@@ -4,12 +4,21 @@ import { daysUntilDue } from '../srs.js';
 export function renderVocabularyView({ store, viewState = {} }) {
   const query = (viewState.query || '').trim().toLowerCase();
   const masteryFilter = viewState.masteryFilter || 'all';
-  const onlyBookmarked = Boolean(viewState.onlyBookmarked);
+  const quickFilter = viewState.quickFilter || (viewState.onlyBookmarked ? 'bookmarked' : 'all');
   const showAddForm = Boolean(viewState.showAddForm);
 
   const allVocab = store.getMergedVocabulary();
+  const counts = {
+    all: allVocab.length,
+    due: allVocab.filter((v) => daysUntilDue(v.srs) <= 0).length,
+    weak: allVocab.filter((v) => (v.masteryLevel || 1) <= 2).length,
+    bookmarked: allVocab.filter((v) => v.isBookmarked).length,
+  };
+
   const filtered = allVocab.filter((v) => {
-    if (onlyBookmarked && !v.isBookmarked) return false;
+    if (quickFilter === 'bookmarked' && !v.isBookmarked) return false;
+    if (quickFilter === 'due' && daysUntilDue(v.srs) > 0) return false;
+    if (quickFilter === 'weak' && (v.masteryLevel || 1) > 2) return false;
     if (masteryFilter !== 'all' && String(v.masteryLevel) !== String(masteryFilter)) return false;
     if (query) {
       const hay = [
@@ -29,7 +38,7 @@ export function renderVocabularyView({ store, viewState = {} }) {
   });
 
   return `
-    <section class="paper-panel page-view-shell">
+    <section class="paper-panel page-view-shell view-enter">
       <header class="view-header">
         <div>
           <span class="view-kicker">MY VOCABULARY ・ 個人單字庫</span>
@@ -44,7 +53,7 @@ export function renderVocabularyView({ store, viewState = {} }) {
       ${
         showAddForm
           ? `
-          <form class="add-item-form" id="form-add-vocab">
+          <form class="add-item-form srs-enter" id="form-add-vocab">
             <h3>手動新增單字</h3>
             <div class="form-grid">
               <label>日文單字 *<input type="text" name="word" required placeholder="例：抜本的" /></label>
@@ -70,6 +79,13 @@ export function renderVocabularyView({ store, viewState = {} }) {
           : ''
       }
 
+      <div class="quick-filter-pills" role="group" aria-label="單字快速篩選">
+        <button type="button" class="tag-pill-btn ${quickFilter === 'all' ? 'is-active' : ''}" data-action="vocab-quick-filter" data-filter="all">全部 (${counts.all})</button>
+        <button type="button" class="tag-pill-btn ${quickFilter === 'due' ? 'is-active' : ''}" data-action="vocab-quick-filter" data-filter="due">今日待複習 (${counts.due})</button>
+        <button type="button" class="tag-pill-btn ${quickFilter === 'weak' ? 'is-active' : ''}" data-action="vocab-quick-filter" data-filter="weak">不熟悉 Lv.1-2 (${counts.weak})</button>
+        <button type="button" class="tag-pill-btn ${quickFilter === 'bookmarked' ? 'is-active' : ''}" data-action="vocab-quick-filter" data-filter="bookmarked">★ 已收藏 (${counts.bookmarked})</button>
+      </div>
+
       <div class="filter-bar">
         <input type="search" id="vocab-search" class="search-input" value="${escapeHtml(viewState.query || '')}" placeholder="搜尋單字、讀音、繁中意思、搭配詞或筆記..." />
         <select id="vocab-mastery-filter" class="filter-select" aria-label="熟悉度篩選">
@@ -78,9 +94,6 @@ export function renderVocabularyView({ store, viewState = {} }) {
             (m) => `<option value="${m.level}" ${String(masteryFilter) === String(m.level) ? 'selected' : ''}>${escapeHtml(m.label)}</option>`,
           ).join('')}
         </select>
-        <button type="button" class="tool-toggle-btn ${onlyBookmarked ? 'is-on' : ''}" data-action="toggle-vocab-bm-filter">
-          ${onlyBookmarked ? '★ 僅顯示已收藏' : '☆ 僅顯示已收藏'}
-        </button>
       </div>
 
       <div class="bank-list">
@@ -95,7 +108,7 @@ export function renderVocabularyView({ store, viewState = {} }) {
                       ? `<span class="due-pill is-due">今日待複習</span>`
                       : `<span class="due-pill">${dueDays} 天後複習（間隔 ${v.srs?.intervalDays || 1} 天）</span>`;
                   return `
-                    <article class="vocab-card bank-card">
+                    <article class="vocab-card bank-card reveal-item">
                       <div class="vocab-card-header">
                         <div class="vocab-word-group">
                           <h3 class="vocab-word">${escapeHtml(v.word)}</h3>
@@ -108,7 +121,7 @@ export function renderVocabularyView({ store, viewState = {} }) {
                         <div class="vocab-card-actions">
                           ${dueBadge}
                           <button type="button" class="icon-btn" data-action="speak-text" data-text="${escapeHtml(v.word)}">🔊 發音</button>
-                          <button type="button" class="icon-btn ${v.isBookmarked ? 'is-active' : ''}" data-action="toggle-vocab-bm" data-word="${escapeHtml(v.word)}">
+                          <button type="button" class="icon-btn btn-bookmark-pop ${v.isBookmarked ? 'is-active' : ''}" data-action="toggle-vocab-bm" data-word="${escapeHtml(v.word)}">
                             ${v.isBookmarked ? '★ 已收藏' : '☆ 收藏'}
                           </button>
                           ${v.isCustom ? `<button type="button" class="icon-btn is-danger" data-action="delete-custom-vocab" data-word="${escapeHtml(v.word)}">刪除</button>` : ''}
@@ -119,7 +132,7 @@ export function renderVocabularyView({ store, viewState = {} }) {
 
                       ${
                         v.collocations?.length
-                          ? `<div class="collocation-list">${v.collocations.map((c) => `<span class="collocation-chip">${escapeHtml(c)}</span>`).join('')}</div>`
+                          ? `<div class="collocation-list">${v.collocations.map((c) => `<button type="button" class="collocation-chip is-interactive" data-action="speak-text" data-text="${escapeHtml(String(c).replace(/[（(][^）)]*[）)]/g, '').trim())}" title="點擊朗讀日文搭配">${escapeHtml(c)}</button>`).join('')}</div>`
                           : ''
                       }
 
@@ -228,6 +241,10 @@ export function bindVocabularyViewEvents({ container, store, tts, viewState, nav
     const action = btn.dataset.action;
     if (action === 'toggle-add-vocab') {
       viewState.showAddForm = !viewState.showAddForm;
+      rerender();
+    } else if (action === 'vocab-quick-filter') {
+      viewState.quickFilter = btn.dataset.filter;
+      viewState.onlyBookmarked = btn.dataset.filter === 'bookmarked';
       rerender();
     } else if (action === 'toggle-vocab-bm-filter') {
       viewState.onlyBookmarked = !viewState.onlyBookmarked;

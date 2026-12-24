@@ -1,7 +1,263 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-23T23:34:02.947Z",
+  "updatedAt": "2026-12-24T23:33:29.541Z",
   "editions": [
+    {
+      "id": "2026-12-25",
+      "date": "2026-12-25",
+      "displayDate": "2026年12月25日（五）",
+      "category": "経済・商業",
+      "tags": [
+        "日経平均先物",
+        "CME",
+        "米中貿易交渉"
+      ],
+      "source": {
+        "name": "日本経済新聞",
+        "url": "https://www.nikkei.com/article/DGXZQOFL250280V21C26A2000000/",
+        "publishedAt": "2026-12-24T22:42:21.000Z",
+        "publishedLabel": "2026年12月24日 22:42 JST",
+        "country": "JP"
+      },
+      "titleJa": "シカゴ日本株先物概況・24日　日経平均先物は140円安の6万955円",
+      "titleJaRuby": "<ruby>シカゴ<rt>しかご</rt></ruby><ruby>日<rt>に</rt></ruby><ruby>本<rt>ほん</rt></ruby><ruby>株<rt>かぶ</rt></ruby><ruby>先<rt>さき</rt></ruby><ruby>物<rt>もの</rt></ruby><ruby>概<rt>がい</rt></ruby><ruby>況<rt>きょう</rt></ruby>・24<ruby>日<rt>にち</rt></ruby>　<ruby>日<rt>にっ</rt></ruby><ruby>経<rt>けい</rt></ruby><ruby>平<rt>へい</rt></ruby><ruby>均<rt>きん</rt></ruby><ruby>先<rt>さき</rt></ruby><ruby>物<rt>もの</rt></ruby>は140<ruby>円<rt>えん</rt></ruby><ruby>安<rt>やす</rt></ruby>の6<ruby>万<rt>まん</rt></ruby>955<ruby>円<rt>えん</rt></ruby>",
+      "titleZh": "芝加哥日股期貨概況・24日 日經平均期貨下跌140日圓收於60,955日圓",
+      "originalExcerpt": {
+        "text": "24日のシカゴ・マーカンタイル取引所（CME）で日経平均先物は下落した。2027年3月物は前日比140円安の6万955円で終えた。この日は米中両政府による貿易戦争の休戦延長を受けて米株式相場が上昇したものの、日経平均先物は売りが優勢となった。",
+        "attribution": "出典：日本経済新聞｜依法合理引用原文導言摘錄"
+      },
+      "article": {
+        "isAdapted": true,
+        "adaptationNotice": "編寫精讀文章｜JLPT N1・商務日文教材（依據日本経済新聞原報導事實改寫，非原文全文轉載）",
+        "level": "JLPT N1・商務日文",
+        "paragraphs": [
+          {
+            "id": "p1",
+            "ja": "24日のシカゴ・マーカンタイル取引所（CME）における日経平均先物は、下落傾向を示して取引を終了した。主要な取引対象である2027年3月物の終値は、前日比140円安となる6万955円となった。当日の市場概況を振り返ると、取引開始直後こそ前日までの市場の流れを引き継ぐ形で方向感を模索する慎重な動きが見られたが、時間の経過とともに売り注文が徐々に優勢となる展開をたどった。海外市場での動きや各種経済指標を注視する投資家が多い中、積極的な買い進みは限定的であった。",
+            "jaRuby": "24<ruby>日<rt>にち</rt></ruby>のシカゴ・マーカンタイル<ruby>取<rt>とり</rt></ruby><ruby>引<rt>ひき</rt></ruby><ruby>所<rt>じょ</rt></ruby>（CME）における<ruby>日<rt>にっ</rt></ruby><ruby>経<rt>けい</rt></ruby><ruby>平<rt>へい</rt></ruby><ruby>均<rt>きん</rt></ruby><ruby>先<rt>さき</rt></ruby><ruby>物<rt>もの</rt></ruby>は、<ruby>下<rt>げ</rt></ruby><ruby>落<rt>らく</rt></ruby><ruby>傾<rt>けい</rt></ruby><ruby>向<rt>こう</rt></ruby>を<ruby>示<rt>した</rt></ruby>して<ruby>取<rt>とり</rt></ruby><ruby>引<rt>ひき</rt></ruby>を<ruby>終<rt>しゅう</rt></ruby><ruby>了<rt>りょう</rt></ruby>した。<ruby>主<rt>しゅ</rt></ruby><ruby>要<rt>よう</rt></ruby>な<ruby>取<rt>とり</rt></ruby><ruby>引<rt>ひき</rt></ruby><ruby>対<rt>たい</rt></ruby><ruby>象<rt>しょう</rt></ruby>である2027<ruby>年<rt>ねん</rt></ruby>3<ruby>月<rt>がつ</rt></ruby><ruby>物<rt>もの</rt></ruby>の<ruby>終<rt>おわ</rt></ruby><ruby>り<rt>り</rt></ruby><ruby>値<rt>ね</rt></ruby>は、<ruby>前<rt>ぜん</rt></ruby><ruby>日<rt>じつ</rt></ruby><ruby>比<rt>ひ</rt></ruby>140<ruby>円<rt>えん</rt></ruby><ruby>安<rt>やす</rt></ruby>となる6<ruby>万<rt>まん</rt></ruby>955<ruby>円<rt>えん</rt></ruby>となった。<ruby>当<rt>とう</rt></ruby><ruby>日<rt>じつ</rt></ruby>の<ruby>市<rt>し</rt></ruby><ruby>場<rt>じょう</rt></ruby><ruby>概<rt>がい</rt></ruby><ruby>況<rt>きょう</rt></ruby>を<ruby>振<rt>ふ</rt></ruby>り返ると、<ruby>取<rt>とり</rt></ruby><ruby>引<rt>ひき</rt></ruby><ruby>開<rt>かい</rt></ruby><ruby>始<rt>し</rt></ruby><ruby>直<rt>ちょく</rt></ruby><ruby>後<rt>ご</rt></ruby>こそ<ruby>前<rt>ぜん</rt></ruby><ruby>日<rt>じつ</rt></ruby>までの<ruby>市<rt>し</rt></ruby><ruby>場<rt>じょう</rt></ruby>の<ruby>流<rt>なが</rt></ruby>れを<ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>ぐ<ruby>形<rt>かたち</rt></ruby>で<ruby>方<rt>ほう</rt></ruby><ruby>向<rt>こう</rt></ruby><ruby>感<rt>かん</rt></ruby>を<ruby>模<rt>も</rt></ruby><ruby>索<rt>さく</rt></ruby>する<ruby>慎<rt>しん</rt></ruby><ruby>重<rt>ちょう</rt></ruby>な<ruby>動<rt>うご</rt></ruby>きが<ruby>見<rt>み</rt></ruby>られたが、<ruby>時<rt>じ</rt></ruby><ruby>間<rt>かん</rt></ruby>の<ruby>経<rt>けい</rt></ruby><ruby>過<rt>か</rt></ruby>とともに<ruby>売<rt>う</rt></ruby>り<ruby>注<rt>ちゅう</rt></ruby><ruby>文<rt>もん</rt></ruby>が<ruby>徐<rt>じょ</rt></ruby><ruby>々<rt>じょ</rt></ruby>に<ruby>優<rt>ゆう</rt></ruby><ruby>勢<rt>せい</rt></ruby>となる<ruby>展<rt>てん</rt></ruby><ruby>開<rt>かい</rt></ruby>をたどった。<ruby>海<rt>かい</rt></ruby><ruby>外<rt>がい</rt></ruby><ruby>市<rt>し</rt></ruby><ruby>場<rt>じょう</rt></ruby>での<ruby>動<rt>うご</rt></ruby>きや<ruby>各<rt>かく</rt></ruby><ruby>種<rt>しゅ</rt></ruby><ruby>経<rt>けい</rt></ruby><ruby>済<rt>ざい</rt></ruby><ruby>指<rt>し</rt></ruby><ruby>標<rt>ひょう</rt></ruby>を<ruby>注<rt>ちゅう</rt></ruby><ruby>視<rt>し</rt></ruby>する<ruby>投<rt>とう</rt></ruby><ruby>資<rt>し</rt></ruby><ruby>家<rt>か</rt></ruby>が<ruby>多<rt>おお</rt></ruby>い<ruby>中<rt>なか</rt></ruby>、<ruby>積<rt>せっ</rt></ruby><ruby>極<rt>きょく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>買<rt>か</rt></ruby>い<ruby>進<rt>すす</rt></ruby>みは<ruby>限<rt>げん</rt></ruby><ruby>定<rt>てい</rt></ruby><ruby>的<rt>てき</rt></ruby>であった。",
+            "zh": "24日芝加哥商品交易所（CME）的日經平均期貨呈現下跌趨勢並結束交易。作為主要交易對象的2027年3月合約收盤價較前一交易日下跌140日圓，收在60,955日圓。回顧當天的市場概況，開盤初期雖然可以看到延續前日市場走勢、尋求方向感的觀望與審慎舉動，但隨著時間推移，賣單逐漸轉占優勢。在許多投資人密切關注海外市場走勢及各項經濟指標的情況下，積極加碼買進的力道相當有限。"
+          },
+          {
+            "id": "p2",
+            "ja": "当日は米中両政府による貿易戦争の休戦延長合意が報じられ、この発表を受けて米国株式市場では主要指数が上昇基調を強める場面が見られた。しかしながら、日経平均先物市場においては、米株高の手掛かり材料があったにもかかわらず、利益確定の売りやポジション調整の売りが上値を抑える結果となった。その結果、先物価格は軟調な推移を余儀なくされた。米国市場の活況がそのまま日本株先物の買い戻しに結びつかなかった背景には、世界経済の先行きの不透明感に対する投資家の警戒感が背景にあると考えられる。",
+            "jaRuby": "<ruby>当<rt>とう</rt></ruby><ruby>日<rt>じつ</rt></ruby>は<ruby>米<rt>べい</rt></ruby><ruby>中<rt>ちゅう</rt></ruby><ruby>両<rt>りょう</rt></ruby><ruby>政<rt>せい</rt></ruby><ruby>府<rt>ふ</rt></ruby>による<ruby>貿<rt>ぼう</rt></ruby><ruby>易<rt>えき</rt></ruby><ruby>戦<rt>せん</rt></ruby><ruby>争<rt>そう</rt></ruby>の<ruby>休<rt>きゅう</rt></ruby><ruby>戦<rt>せん</rt></ruby><ruby>延<rt>えん</rt></ruby><ruby>長<rt>ちょう</rt></ruby><ruby>合<rt>ごう</rt></ruby><ruby>意<rt>い</rt></ruby>が<ruby>報<rt>ほう</rt></ruby>じられ、この<ruby>発<rt>はっ</rt></ruby><ruby>表<rt>ひょう</rt></ruby>を<ruby>受<rt>う</rt></ruby>けて<ruby>米<rt>べい</rt></ruby><ruby>国<rt>こく</rt></ruby><ruby>株<rt>かぶ</rt></ruby><ruby>式<rt>しき</rt></ruby><ruby>市<rt>し</rt></ruby><ruby>場<rt>じょう</rt></ruby>では<ruby>主<rt>しゅ</rt></ruby><ruby>要<rt>よう</rt></ruby><ruby>指<rt>し</rt></ruby><ruby>数<rt>すう</rt></ruby>が<ruby>上<rt>じょう</rt></ruby><ruby>昇<rt>しょう</rt></ruby><ruby>基<rt>き</rt></ruby><ruby>調<rt>ちょう</rt></ruby>を<ruby>強<rt>つよ</rt></ruby>める<ruby>場<rt>ば</rt></ruby><ruby>面<rt>めん</rt></ruby>が<ruby>見<rt>み</rt></ruby>られた。しかしながら、<ruby>日<rt>にっ</rt></ruby><ruby>経<rt>けい</rt></ruby><ruby>平<rt>へい</rt></ruby><ruby>均<rt>きん</rt></ruby><ruby>先<rt>さき</rt></ruby><ruby>物<rt>もの</rt></ruby><ruby>市<rt>し</rt></ruby><ruby>場<rt>じょう</rt></ruby>においては、<ruby>米<rt>べい</rt></ruby><ruby>株<rt>かぶ</rt></ruby><ruby>高<rt>だか</rt></ruby>の<ruby>手<rt>て</rt></ruby><ruby>掛<rt>が</rt></ruby>かり<ruby>材<rt>ざい</rt></ruby><ruby>料<rt>りょう</rt></ruby>があったにもかかわらず、<ruby>利<rt>り</rt></ruby><ruby>益<rt>えき</rt></ruby><ruby>確<rt>かく</rt></ruby><ruby>定<rt>てい</rt></ruby>の<ruby>売<rt>う</rt></ruby>りやポジション<ruby>調<rt>ちょう</rt></ruby><ruby>整<rt>せい</rt></ruby>の<ruby>売<rt>う</rt></ruby>りが<ruby>上<rt>うわ</rt></ruby><ruby>値<rt>ね</rt></ruby>を<ruby>抑<rt>おさ</rt></ruby>える<ruby>結<rt>けっ</rt></ruby><ruby>果<rt>か</rt></ruby>となった。その<ruby>結<rt>けっ</rt></ruby><ruby>果<rt>か</rt></ruby>、<ruby>先<rt>さき</rt></ruby><ruby>物<rt>もの</rt></ruby><ruby>価<rt>か</rt></ruby><ruby>格<rt>かく</rt></ruby>は<ruby>軟<rt>なん</rt></ruby><ruby>調<rt>ちょう</rt></ruby>な<ruby>推<rt>すい</rt></ruby><ruby>移<rt>い</rt></ruby>を<ruby>余<rt>よ</rt></ruby><ruby>儀<rt>ぎ</rt></ruby>なくされた。<ruby>米<rt>べい</rt></ruby><ruby>国<rt>こく</rt></ruby><ruby>市<rt>し</rt></ruby><ruby>場<rt>じょう</rt></ruby>の<ruby>活<rt>かっ</rt></ruby><ruby>況<rt>きょう</rt></ruby>がそのまま<ruby>日<rt>にっ</rt></ruby><ruby>本<rt>ほん</rt></ruby><ruby>株<rt>かぶ</rt></ruby><ruby>先<rt>さき</rt></ruby><ruby>物<rt>もの</rt></ruby>の<ruby>買<rt>か</rt></ruby>い<ruby>戻<rt>もど</rt></ruby>しに<ruby>結<rt>むす</rt></ruby>びつかなかった<ruby>背<rt>はい</rt></ruby><ruby>景<rt>けい</rt></ruby>には、<ruby>世<rt>せ</rt></ruby><ruby>界<rt>かい</rt></ruby><ruby>経<rt>けい</rt></ruby><ruby>済<rt>ざい</rt></ruby>の<ruby>先<rt>さき</rt></ruby><ruby>行<rt>ゆ</rt></ruby>きの<ruby>不<rt>ふ</rt></ruby><ruby>透<rt>とう</rt></ruby><ruby>明<rt>めい</rt></ruby><ruby>感<rt>かん</rt></ruby>に対する<ruby>投<rt>とう</rt></ruby><ruby>資<rt>し</rt></ruby><ruby>家<rt>か</rt></ruby>の<ruby>警<rt>けい</rt></ruby><ruby>戒<rt>かい</rt></ruby><ruby>感<rt>かん</rt></ruby>が<ruby>背<rt>はい</rt></ruby><ruby>景<rt>けい</rt></ruby>にあると<ruby>考<rt>かんが</rt></ruby>えられる。",
+            "zh": "當日據報導美中兩國政府達成了延長貿易戰停火的合意，受此消息鼓舞，美國股市主要指數一度表現出強勁的上升基調。然而，在日經平均期貨市場中，儘管有美股上揚這一利多題材，獲利結算賣壓與倉位調整的賣單仍壓制了股價上漲空間。結果導致期貨價格不得不呈現疲軟走勢。美國市場的活絡並未直接轉化為日股期貨的空頭回補，其背後原因被認為是投資人對全球經濟未來前景的不確定感抱持警戒所致。"
+          },
+          {
+            "id": "p3",
+            "ja": "米中対立の激化を回避するための休戦延長は、一時的な安心感を市場にもたらしたものの、今後の貿易交渉の具体的な行方や政策の着地点については依然として慎重な見極めが必要な局面にある。市場関係者の間では、短期的な材料に過剰に反応することなく、中長期的な世界経済の動向や企業業績への影響に対する懸念も根強く残っている。今後も米国市場の株価動向と国内市場固有の要因が複雑に絡み合う中で、投資家による慎重な取引姿勢が当面続くものと予想されている。",
+            "jaRuby": "<ruby>米<rt>べい</rt></ruby><ruby>中<rt>ちゅう</rt></ruby><ruby>対<rt>たい</rt></ruby><ruby>立<rt>りつ</rt></ruby>の<ruby>激<rt>げき</rt></ruby><ruby>化<rt>か</rt></ruby>を<ruby>回<rt>かい</rt></ruby><ruby>避<rt>ひ</rt></ruby>するための<ruby>休<rt>きゅう</rt></ruby><ruby>戦<rt>せん</rt></ruby><ruby>延<rt>えん</rt></ruby><ruby>長<rt>ちょう</rt></ruby>は、<ruby>一<rt>いち</rt></ruby><ruby>時<rt>じ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>安<rt>あん</rt></ruby><ruby>心<rt>しん</rt></ruby><ruby>感<rt>かん</rt></ruby>を<ruby>市<rt>し</rt></ruby><ruby>場<rt>じょう</rt></ruby>にもたらしたものの、<ruby>今<rt>こん</rt></ruby><ruby>後<rt>ご</rt></ruby>の<ruby>貿<rt>ぼう</rt></ruby><ruby>易<rt>えき</rt></ruby><ruby>交<rt>こう</rt></ruby><ruby>渉<rt>しょう</rt></ruby>の<ruby>具<rt>ぐ</rt></ruby><ruby>体<rt>たい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>行<rt>ゆく</rt></ruby><ruby>方<rt>え</rt></ruby>や<ruby>政<rt>せい</rt></ruby><ruby>策<rt>さく</rt></ruby>の<ruby>着<rt>ちゃく</rt></ruby><ruby>地<rt>ち</rt></ruby><ruby>点<rt>てん</rt></ruby>については<ruby>依<rt>い</rt></ruby><ruby>然<rt>ぜん</rt></ruby>として<ruby>慎<rt>しん</rt></ruby><ruby>重<rt>ちょう</rt></ruby>な<ruby>見<rt>み</rt></ruby><ruby>極<rt>きわ</rt></ruby>めが<ruby>必<rt>ひつ</rt></ruby><ruby>要<rt>よう</rt></ruby>な<ruby>局<rt>きょく</rt></ruby><ruby>面<rt>めん</rt></ruby>にある。<ruby>市<rt>し</rt></ruby><ruby>場<rt>じょう</rt></ruby><ruby>関<rt>かん</rt></ruby><ruby>係<rt>けい</rt></ruby><ruby>者<rt>しゃ</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>では、<ruby>短<rt>たん</rt></ruby><ruby>期<rt>き</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>材<rt>ざい</rt></ruby><ruby>料<rt>りょう</rt></ruby>に<ruby>過<rt>か</rt></ruby><ruby>剰<rt>じょう</rt></ruby>に<ruby>反<rt>はん</rt></ruby><ruby>応<rt>のう</rt></ruby>することなく、<ruby>中<rt>ちゅう</rt></ruby><ruby>長<rt>ちょう</rt></ruby><ruby>期<rt>き</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>世<rt>せ</rt></ruby><ruby>界<rt>かい</rt></ruby><ruby>経<rt>けい</rt></ruby><ruby>済<rt>ざい</rt></ruby>の<ruby>動<rt>どう</rt></ruby><ruby>向<rt>こう</rt></ruby>や<ruby>企<rt>き</rt></ruby><ruby>業<rt>ぎょう</rt></ruby><ruby>業<rt>ぎょう</rt></ruby><ruby>績<rt>せき</rt></ruby>への<ruby>影<rt>えい</rt></ruby><ruby>響<rt>きょう</rt></ruby>に対する<ruby>懸<rt>け</rt></ruby><ruby>念<rt>ねん</rt></ruby>も<ruby>根<rt>ね</rt></ruby><ruby>強<rt>つよ</rt></ruby>く<ruby>残<rt>のこ</rt></ruby>っている。<ruby>今<rt>こん</rt></ruby><ruby>後<rt>ご</rt></ruby>も<ruby>米<rt>べい</rt></ruby><ruby>国<rt>こく</rt></ruby><ruby>市<rt>し</rt></ruby><ruby>場<rt>じょう</rt></ruby>の<ruby>株<rt>か</rt></ruby><ruby>価<rt>か</rt></ruby><ruby>動<rt>どう</rt></ruby><ruby>向<rt>こう</rt></ruby>と<ruby>国<rt>こく</rt></ruby><ruby>内<rt>ない</rt></ruby><ruby>市<rt>し</rt></ruby><ruby>場<rt>じょう</rt></ruby><ruby>固<rt>こ</rt></ruby><ruby>有<rt>ゆう</rt></ruby>の<ruby>要<rt>よう</rt></ruby><ruby>因<rt>いん</rt></ruby>が<ruby>複<rt>ふく</rt></ruby><ruby>雑<rt>ざつ</rt></ruby>に<ruby>絡<rt>から</rt></ruby>み<ruby>合<rt>あ</rt></ruby>う<ruby>中<rt>なか</rt></ruby>で、<ruby>投<rt>とう</rt></ruby><ruby>資<rt>し</rt></ruby><ruby>家<rt>か</rt></ruby>による<ruby>慎<rt>しん</rt></ruby><ruby>重<rt>ちょう</rt></ruby>な<ruby>取<rt>とり</rt></ruby><ruby>引<rt>ひき</rt></ruby><ruby>姿<rt>し</rt></ruby><ruby>勢<rt>せい</rt></ruby>が<ruby>当<rt>とう</rt></ruby><ruby>面<rt>めん</rt></ruby><ruby>続<rt>つづ</rt></ruby>くものと<ruby>予<rt>よ</rt></ruby><ruby>想<rt>そう</rt></ruby>されている。",
+            "zh": "雖然旨在避免米中對立激化的延長停火為市場帶來了暫時的安心感，但關於未來貿易談判的具體走向及政策落腳點，目前依然處於需要審慎觀察的局面。市場相關人士之間，並沒有對短期利多過度反應，對中長期全球經濟動向與企業獲利影響的疑慮依然根深蒂固。預計未來在美國股市走勢與日本國內市場固有因素相互交織的情況下，投資人的審慎交易態度短期內仍將持續。"
+          }
+        ]
+      },
+      "keyPoints": [
+        {
+          "title": "CME日經期貨收跌140日圓",
+          "detail": "2026年12月24日芝加哥商品交易所（CME）日經平均期貨2027年3月合約收在60,955日圓，較前一交易日下跌140日圓。"
+        },
+        {
+          "title": "美中延長停火助長美股但未惠及日股期貨",
+          "detail": "美中政府達成貿易戰延長停火協議激勵美股走揚，但日經期貨因獲利結算與結算倉位賣壓而走勢偏軟。"
+        },
+        {
+          "title": "市場維持審慎觀望態度",
+          "detail": "投資人對美中談判細節及中長期全球經濟動向仍持謹慎態度，導致積極買進的意願受到壓制。"
+        }
+      ],
+      "impactAnalysis": {
+        "disclaimer": "以下是整理者的分析，不是新聞內容。",
+        "facts": [
+          "24日芝加哥商品交易所（CME）日經平均期貨2027年3月合約收盤下跌140日圓至60,955日圓。",
+          "美中兩國政府達成延長貿易戰停火的合意，促使美國股市主要指數上升。"
+        ],
+        "inferences": [
+          "日股期貨並未跟隨美股大漲，顯示投資人對於美中談判的實質內容與落實細節仍抱持保留態度。",
+          "年底前市場獲利結算賣壓與投資組合調整需求強勁，短期內期貨走勢可能繼續維持區間震盪。"
+        ]
+      },
+      "vocabulary": [
+        {
+          "id": "v-20261225-1",
+          "word": "概況",
+          "reading": "がいきょう",
+          "pos": "名詞",
+          "jlpt": "N1",
+          "colorKey": "teal",
+          "meaningZh": "概況、整體狀況",
+          "newsExample": {
+            "ja": "当日の市場概況を振り返ると、取引開始直後こそ前日までの市場の流れを引き継ぐ形となった。",
+            "zh": "回顧當天的市場概況，開盤初期呈現延續前日市場走勢的型態。",
+            "sourceLabel": "出自本篇精讀文章（依據日本経済新聞報導改寫）"
+          },
+          "collocations": [
+            "市場概況（市場概況）",
+            "業界概況（產業概況）",
+            "概況を説明する（說明概況）"
+          ],
+          "context": "用於簡述或總結金融市場、產業、經濟或特定計畫的總體概況，語義正式，常見於商務報告與新聞頭條。",
+          "extensionExample": {
+            "ja": "本日の取締役会にて、当期の事業概況と今後の見通しについて報告いたしました。",
+            "zh": "在今天的董事會上，我們報告了本期的事業概況與未來展望。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        },
+        {
+          "id": "v-20261225-2",
+          "word": "延長",
+          "reading": "えんちょう",
+          "pos": "名詞 / サ変名詞",
+          "jlpt": "N1",
+          "colorKey": "coral",
+          "meaningZh": "延長、延期",
+          "newsExample": {
+            "ja": "当日は米中両政府による貿易戦争の休戦延長合意が報じられた。",
+            "zh": "當天報導了美中兩國政府達成延長貿易戰停火合意的新聞。",
+            "sourceLabel": "出自本篇精讀文章（依據日本経済新聞報導改寫）"
+          },
+          "collocations": [
+            "休戦延長（休戰延長）",
+            "期限を延長する（延長期限）",
+            "契約の延長（合約延長）"
+          ],
+          "context": "表示時間、期限或空間的延伸。在商務談判、法令期限或市場休戰協議中為高頻使用詞彙。",
+          "extensionExample": {
+            "ja": "両社は協議の末、ライセンス契約の有効期限をさらに1年間延長することで合意した。",
+            "zh": "兩家公司經過協商後，同意將授權合約的有效期限再延長一年。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        },
+        {
+          "id": "v-20261225-3",
+          "word": "軟調",
+          "reading": "なんちょう",
+          "pos": "名詞 / な形容詞",
+          "jlpt": "N1",
+          "colorKey": "indigo",
+          "meaningZh": "（行情）疲軟、低迷",
+          "newsExample": {
+            "ja": "その結果、先物価格は軟調な推移を余儀なくされた。",
+            "zh": "結果導致期貨價格不得不呈現疲軟走勢。",
+            "sourceLabel": "出自本篇精讀文章（依據日本経済新聞報導改寫）"
+          },
+          "collocations": [
+            "軟調な推移（疲軟的走勢）",
+            "相場が軟調に推移する（行情走勢疲軟）",
+            "軟調な展開（低迷的局勢）"
+          ],
+          "context": "金融與財經新聞專用術語，用來形容股票、外匯或商品市場價格缺乏支撐、呈現緩慢下跌或低迷的狀況。",
+          "extensionExample": {
+            "ja": "為替市場での円高進行を受けて、輸出関連株を中心に株式市場は軟調な展開が続いている。",
+            "zh": "受外匯市場日圓升值影響，以出口相關類股為主的股票市場持續呈現低迷走勢。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        },
+        {
+          "id": "v-20261225-4",
+          "word": "局面",
+          "reading": "きょくめん",
+          "pos": "名詞",
+          "jlpt": "N1",
+          "colorKey": "amber",
+          "meaningZh": "局面、情勢階段",
+          "newsExample": {
+            "ja": "今後の貿易交渉の具体的な行方や政策の着地点については依然として慎重な見極めが必要な局面にある。",
+            "zh": "關於未來貿易談判的具體走向及政策落腳點，目前依然處於需要審慎觀察的局面。",
+            "sourceLabel": "出自本篇精讀文章（依據日本経済新聞報導改寫）"
+          },
+          "collocations": [
+            "新しい局面に入る（進入新局面）",
+            "慎重な見極めが必要な局面（需要審慎觀察的階段）",
+            "打開する局面（打破局面的階段）"
+          ],
+          "context": "指形勢發展過程中的某個特定階段或狀況，常搭配「局面を迎える」、「局面に直面する」等動詞使用。",
+          "extensionExample": {
+            "ja": "新製品の市場投入により、我が社の事業展開は新たな局面を迎えることとなった。",
+            "zh": "隨著新產品推向市場，本公司的事業發展進入了一個全新的局面。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        },
+        {
+          "id": "v-20261225-5",
+          "word": "懸念",
+          "reading": "けねん",
+          "pos": "名詞 / サ変名詞",
+          "jlpt": "N1",
+          "colorKey": "sage",
+          "meaningZh": "疑慮、擔憂",
+          "newsExample": {
+            "ja": "中長期的な世界経済の動向や企業業績への影響に対する懸念も根強く残っている。",
+            "zh": "對中長期全球經濟動向與企業獲利影響的疑慮依然根深蒂固。",
+            "sourceLabel": "出自本篇精讀文章（依據日本経済新聞報導改寫）"
+          },
+          "collocations": [
+            "懸念が残る（疑慮尚存）",
+            "懸念が高まる（疑慮加劇）",
+            "懸念を払拭する（消除疑慮）"
+          ],
+          "context": "常用於表達對未來不確定事件的關切與不安，是商務會議、經濟分析與政策討論中的核心詞彙。",
+          "extensionExample": {
+            "ja": "原材料価格の高騰が長期化すれば、企業の収益性を圧迫するとの懸念が広がっている。",
+            "zh": "人們普遍擔憂，若原物料價格持續高漲，將會壓迫企業的獲利能力。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        }
+      ],
+      "grammar": {
+        "id": "g-20261225-1",
+        "pattern": "〜を受けて",
+        "reading": "〜をうけて",
+        "jlpt": "N1",
+        "meaningZh": "受到……；鑑於……；回應……",
+        "nuance": "表示前述的事件、報導、要求、政策或市場材料引發了後續的行動、反應、決定或市場走勢。語氣正式，廣泛應用於商務與財經報導。",
+        "connection": "名詞 ＋ を受けて",
+        "articleExample": {
+          "ja": "この発表を受けて米国株式市場では主要指数が上昇基調を強める場面が見られた。",
+          "zh": "受此消息（合意發布）鼓舞，美國股市主要指數一度表現出強勁的上升基調。",
+          "sourceLabel": "出自本篇精讀文章"
+        },
+        "extensionExamples": [
+          {
+            "ja": "中央銀行による利下げ発表を受けて、株式市場では買い注文が殺到した。",
+            "zh": "受到央行宣布降息的激勵，股票市場湧入了大量的買單。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          },
+          {
+            "ja": "顧客からの厳しい指摘を受けて、製品設計の抜本的な見直しを実施した。",
+            "zh": "回應顧客嚴厲的指教，我們對產品設計進行了徹底的檢討與修改。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        ],
+        "comparisons": [
+          {
+            "pattern": "〜を受けて",
+            "difference": "強調因應前述外在事件、消息或要求而採取的具體反應或市場行動。"
+          },
+          {
+            "pattern": "〜に伴い（〜にともない）",
+            "difference": "強調兩件事物隨著時間或規模的變化而同步發生改變（伴隨關係）。"
+          }
+        ],
+        "commonMistakes": [
+          {
+            "wrong": "× 米中休戦延長合意を受けてから、株価が上がった。",
+            "explanation": "「〜を受けて」本身已具備「回應/繼...之後」的意思，接續動詞時無需後接「から」。"
+          },
+          {
+            "wrong": "× 発表に受けて市場が反応した。",
+            "explanation": "「〜を受けて」前面必須接續助詞「を」（即名詞＋を受けて），不可錯用為「に受けて」。"
+          }
+        ]
+      },
+      "issueNumber": 19
+    },
     {
       "id": "2026-12-24",
       "date": "2026-12-24",

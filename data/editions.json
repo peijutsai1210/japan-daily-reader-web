@@ -1,7 +1,275 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-25T23:32:02.605Z",
+  "updatedAt": "2026-12-26T23:34:09.224Z",
   "editions": [
+    {
+      "id": "2026-12-27",
+      "date": "2026-12-27",
+      "displayDate": "2026年12月27日（日）",
+      "category": "経済・商業",
+      "tags": [
+        "関西交通網",
+        "なにわ筋線",
+        "鉄道サービス"
+      ],
+      "source": {
+        "name": "日本経済新聞",
+        "url": "https://www.nikkei.com/article/DGXZQOJE23COP0T21C26A2000000/",
+        "publishedAt": "2026-12-26T20:00:00.000Z",
+        "publishedLabel": "2026年12月27日 05:00 JST",
+        "country": "JP"
+      },
+      "titleJa": "消えるフェリー・中づり広告、広がる航空路線…　変わる関西の交通網",
+      "titleJaRuby": "<ruby>消<rt>き</rt></ruby>えるフェリー・<ruby>中<rt>なか</rt></ruby>づり<ruby>広<rt>こう</rt></ruby><ruby>告<rt>こく</rt></ruby>、<ruby>広<rt>ひろ</rt></ruby>がる<ruby>航<rt>こう</rt></ruby><ruby>空<rt>くう</rt></ruby><ruby>路<rt>ろ</rt></ruby><ruby>線<rt>せん</rt></ruby>…　<ruby>変<rt>か</rt></ruby>わる<ruby>関<rt>かん</rt></ruby><ruby>西<rt>さい</rt></ruby>の<ruby>交<rt>こう</rt></ruby><ruby>通<rt>つう</rt></ruby><ruby>網<rt>もう</rt></ruby>",
+      "titleZh": "消失的渡輪與車廂吊牌廣告、擴充的航空航線…改頭換面的關西交通網",
+      "originalExcerpt": {
+        "text": "関西の交通網や鉄道の車内サービスが変わりつつあります。大阪市内を南北に貫く「なにわ筋線」は建設費が膨らむなか、2031年の開業を目指します。特急列車の刷新や有料座席サービスの拡大が進む一方、長年親しまれた中づり広告の廃止やフェリー航路からの撤退も決まりました。",
+        "attribution": "出典：日本経済新聞｜依法合理引用原文導言摘錄"
+      },
+      "article": {
+        "isAdapted": true,
+        "adaptationNotice": "編寫精讀文章｜JLPT N1・商務日文教材（依據日本経済新聞原報導事實改寫，非原文全文轉載）",
+        "level": "JLPT N1・商務日文",
+        "paragraphs": [
+          {
+            "id": "p1",
+            "ja": "関西の交通網や鉄道の車内サービスにおいて変化が進んでいる。スマートフォンの普及により紙媒体の広告は岐路に立たされており、阪急電鉄は2027年4月から全線で中づり広告の掲出を終了する。一方で、有料で座席を確保できる需要の高まりを受け、JR西日本はサービス「うれしート」の対象列車を拡大させている。各社は共通サービスの見直しと有料快適座席の拡充を進めている。",
+            "jaRuby": "<ruby>関<rt>かん</rt></ruby><ruby>西<rt>さい</rt></ruby>の<ruby>交<rt>こう</rt></ruby><ruby>通<rt>つう</rt></ruby><ruby>網<rt>もう</rt></ruby>や<ruby>鉄<rt>てつ</rt></ruby><ruby>道<rt>どう</rt></ruby>の<ruby>車<rt>しゃ</rt></ruby><ruby>内<rt>ない</rt></ruby>サービスにおいて<ruby>変<rt>へん</rt></ruby><ruby>化<rt>か</rt></ruby>が<ruby>進<rt>すす</rt></ruby>んでいる。スマートフォンの<ruby>普<rt>ふ</rt></ruby><ruby>及<rt>きゅう</rt></ruby>により<ruby>紙<rt>かみ</rt></ruby><ruby>媒<rt>ばい</rt></ruby><ruby>体<rt>たい</rt></ruby>の<ruby>広<rt>こう</rt></ruby><ruby>告<rt>こく</rt></ruby>は<ruby>岐<rt>き</rt></ruby><ruby>路<rt>ろ</rt></ruby>に<ruby>立<rt>た</rt></ruby>たされており、<ruby>阪<rt>はん</rt></ruby><ruby>急<rt>きゅう</rt></ruby><ruby>電<rt>でん</rt></ruby><ruby>鉄<rt>てつ</rt></ruby>は2027<ruby>年<rt>ねん</rt></ruby>4<ruby>月<rt>がつ</rt></ruby>から<ruby>全<rt>ぜん</rt></ruby><ruby>線<rt>せん</rt></ruby>で<ruby>中<rt>なか</rt></ruby>づり<ruby>広<rt>こう</rt></ruby><ruby>告<rt>こく</rt></ruby>の<ruby>掲<rt>けい</rt></ruby><ruby>出<rt>しゅつ</rt></ruby>を<ruby>終<rt>しゅう</rt></ruby><ruby>了<rt>りょう</rt></ruby>する。いっぽうで、<ruby>有<rt>ゆう</rt></ruby><ruby>料<rt>りょう</rt></ruby>で<ruby>座<rt>ざ</rt></ruby><ruby>席<rt>せき</rt></ruby>を<ruby>確<rt>かく</rt></ruby><ruby>保<rt>ほ</rt></ruby>できる<ruby>需<rt>じゅ</rt></ruby><ruby>要<rt>よう</rt></ruby>の<ruby>高<rt>たか</rt></ruby>まりを<ruby>受<rt>う</rt></ruby>け、JR<ruby>西<rt>にし</rt></ruby><ruby>日<rt>に</rt></ruby><ruby>本<rt>ほん</rt></ruby>はサービス「うれしート」の<ruby>対<rt>たい</rt></ruby><ruby>象<rt>しょう</rt></ruby><ruby>列<rt>れっ</rt></ruby><ruby>車<rt>しゃ</rt></ruby>を<ruby>擴<rt>かく</rt></ruby><ruby>大<rt>だい</rt></ruby>させている。各<ruby>社<rt>しゃ</rt></ruby>は<ruby>共<rt>きょう</rt></ruby><ruby>通<rt>つう</rt></ruby>サービスのマ<ruby>直<rt>なお</rt></ruby>しと<ruby>有<rt>ゆう</rt></ruby><ruby>料<rt>りょう</rt></ruby><ruby>快<rt>かい</rt></ruby><ruby>適<rt>てき</rt></ruby><ruby>座<rt>ざ</rt></ruby><ruby>席<rt>せき</rt></ruby>の<ruby>拡<rt>かく</rt></ruby><ruby>充<rt>じゅう</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めている。",
+            "zh": "關西的交通網路與鐵路車廂服務正在發生變化。隨著智慧型手機普及，紙本媒體廣告正面臨轉折點，阪急電鐵決定自2027年4月起在全線停止懸掛車廂吊牌廣告。另一方面，順應付出額外費用確保費用的需求提升，JR西日本正擴大付費指定席「Ureshito」服務的適用列車。各家公司正著手檢討過往的標準服務，並積極擴充付費舒適座席。"
+          },
+          {
+            "id": "p2",
+            "ja": "大阪市内を南北に貫く新線「なにわ筋線」は、建設費が当初の約2倍となる約6400億円へと膨らむ見通しとなった。このような巨額の財政負担を押して、大阪府と大阪市は2031年春の開業目標を堅持する方針だ。開業すれば南海電鉄の特急「ラピート」が関西国際空港から大阪駅へ直接乗り入れる計画で、ラピートの車両自体も2031年にも初めて刷新される見通しとなっている。",
+            "jaRuby": "<ruby>大<rt>おお</rt></ruby><ruby>阪<rt>さか</rt></ruby><ruby>市<rt>し</rt></ruby><ruby>内<rt>ない</rt></ruby>を<ruby>南<rt>なん</rt></ruby><ruby>北<rt>ぼく</rt></ruby>に<ruby>貫<rt>つらぬ</rt></ruby>く<ruby>新<rt>しん</rt></ruby><ruby>線<rt>せん</rt></ruby>「なにわ<ruby>筋<rt>すじ</rt></ruby><ruby>線<rt>せん</rt></ruby>」は、<ruby>建<rt>けん</rt></ruby><ruby>設<rt>せつ</rt></ruby><ruby>費<rt>ひ</rt></ruby>が<ruby>当<rt>とう</rt></ruby><ruby>初<rt>しょ</rt></ruby>の<ruby>約<rt>やく</rt></ruby>2<ruby>倍<rt>ばい</rt></ruby>となる<ruby>約<rt>やく</rt></ruby>6400<ruby>億<rt>おく</rt></ruby><ruby>円<rt>えん</rt></ruby>へと<ruby>膨<rt>ふくら</rt></ruby>む<ruby>見<rt>み</rt></ruby><ruby>通<rt>とお</rt></ruby>しとなった。このような<ruby>巨<rt>きょ</rt></ruby><ruby>額<rt>がく</rt></ruby>の<ruby>財<rt>ざい</rt></ruby><ruby>政<rt>せい</rt></ruby><ruby>負<rt>ふ</rt></ruby><ruby>担<rt>たん</rt></ruby>を<ruby>押<rt>お</rt></ruby>して、<ruby>大<rt>おお</rt></ruby><ruby>阪<rt>さか</rt></ruby><ruby>府<rt>ふ</rt></ruby>と<ruby>大<rt>おお</rt></ruby><ruby>阪<rt>さか</rt></ruby><ruby>市<rt>し</rt></ruby>は2031<ruby>年<rt>ねん</rt></ruby><ruby>春<rt>はる</rt></ruby>の<ruby>開<rt>かい</rt></ruby><ruby>業<rt>ぎょう</rt></ruby><ruby>目<rt>もく</rt></ruby><ruby>標<rt>ひょう</rt></ruby>を<ruby>堅<rt>けん</rt></ruby><ruby>持<rt>じ</rt></ruby>する<ruby>方<rt>ほう</rt></ruby><ruby>針<rt>しん</rt></ruby>だ。<ruby>開<rt>かい</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>すれば<ruby>南<rt>なん</rt></ruby><ruby>海<rt>かい</rt></ruby><ruby>電<rt>でん</rt></ruby><ruby>鉄<rt>てつ</rt></ruby>の<ruby>特<rt>とく</rt></ruby><ruby>急<rt>きゅう</rt></ruby>「ラピート」が<ruby>関<rt>かん</rt></ruby><ruby>西<rt>さい</rt></ruby><ruby>国<rt>こく</rt></ruby><ruby>際<rt>さい</rt></ruby><ruby>空<rt>くう</rt></ruby><ruby>港<rt>こう</rt></ruby>から<ruby>大<rt>おお</rt></ruby><ruby>阪<rt>さか</rt></ruby><ruby>駅<rt>えき</rt></ruby>へ<ruby>直<rt>ちょく</rt></ruby><ruby>接<rt>せつ</rt></ruby><ruby>乗<rt>の</rt></ruby>り<ruby>入<rt>い</rt></ruby>れる<ruby>計<rt>けい</rt></ruby><ruby>画<rt>かく</rt></ruby>で、ラピートの<ruby>車<rt>しゃ</rt></ruby><ruby>両<rt>りょう</rt></ruby><ruby>自<rt>じ</rt></ruby><ruby>体<rt>たい</rt></ruby>も2031<ruby>年<rt>ねん</rt></ruby>にも<ruby>初<rt>はじ</rt></ruby>めて<ruby>刷<rt>さっ</rt></ruby><ruby>新<rt>しん</rt></ruby>される<ruby>見<rt>み</rt></ruby><ruby>通<rt>とお</rt></ruby>しとなっている。",
+            "zh": "貫穿大阪市南北的新路線「浪速筋線」，建設費用預計將膨脹至當初約2倍的6400億日圓。頂著如此巨額的財政負擔，大阪府與大阪市仍堅持2031年春季通車的目標方針。一旦通車，南海電鐵的特急列車「Rapi:t」計畫將從關西國際空港直接駛入大阪站，而Rapi:t車輛本身預計也將在2031年迎來首次全新改版。"
+          },
+          {
+            "id": "p3",
+            "ja": "北陸新幹線の大阪延伸は7月に小浜・京都ルートへ再決定したものの、建設費の高騰や地元の財政負担など課題が多く開業までは長年月を要する。こうした中、JR西日本は大阪と敦賀を結ぶ特急「サンダーバード」に対し、車両の老朽化に対応し安全性や快適性を高めるため、2030年度にも新型車両を投入する方針を示した。",
+            "jaRuby": "<ruby>北<rt>ほく</rt></ruby><ruby>陸<rt>りく</rt></ruby><ruby>新<rt>しん</rt></ruby><ruby>幹<rt>かん</rt></ruby><ruby>線<rt>せん</rt></ruby>の<ruby>大<rt>おお</rt></ruby><ruby>阪<rt>さか</rt></ruby><ruby>延<rt>えん</rt></ruby><ruby>伸<rt>しん</rt></ruby>は7<ruby>月<rt>がつ</rt></ruby>に<ruby>小<rt>お</rt></ruby><ruby>浜<rt>はま</rt></ruby>・<ruby>京<rt>きょう</rt></ruby><ruby>都<rt>と</rt></ruby>ルートへ<ruby>再<rt>さい</rt></ruby><ruby>決<rt>けっ</rt></ruby><ruby>定<rt>てい</rt></ruby>したものの、<ruby>建<rt>けん</rt></ruby><ruby>設<rt>せつ</rt></ruby><ruby>費<rt>ひ</rt></ruby>の<ruby>高<rt>こう</rt></ruby><ruby>騰<rt>とう</rt></ruby>や<ruby>地<rt>じ</rt></ruby><ruby>元<rt>もと</rt></ruby>の<ruby>財<rt>ざい</rt></ruby><ruby>政<rt>せい</rt></ruby><ruby>負<rt>ふ</rt></ruby><ruby>担<rt>たん</rt></ruby>など<ruby>課<rt>か</rt></ruby><ruby>題<rt>だい</rt></ruby>が<ruby>多<rt>おお</rt></ruby>く<ruby>開<rt>かい</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>までは<ruby>長<rt>ちょう</rt></ruby><ruby>年<rt>ねん</rt></ruby><ruby>月<rt>げつ</rt></ruby>を<ruby>要<rt>よう</rt></ruby>する。こうした<ruby>中<rt>なか</rt></ruby>、JR<ruby>西<rt>にし</rt></ruby><ruby>日<rt>に</rt></ruby><ruby>本<rt>ほん</rt></ruby>は<ruby>大<rt>おお</rt></ruby><ruby>阪<rt>さか</rt></ruby>と<ruby>敦<rt>つる</rt></ruby><ruby>賀<rt>が</rt></ruby>を<ruby>結<rt>むす</rt></ruby>ぶ<ruby>特<rt>とく</rt></ruby><ruby>急<rt>きゅう</rt></ruby>「サンダーバード」に<ruby>対<rt>たい</rt></ruby>し、<ruby>車<rt>しゃ</rt></ruby><ruby>両<rt>りょう</rt></ruby>の<ruby>老<rt>ろう</rt></ruby><ruby>朽<rt>きゅう</rt></ruby><ruby>化<rt>か</rt></ruby>に<ruby>対<rt>たい</rt></ruby><ruby>応<rt>おう</rt></ruby>し<ruby>安<rt>あん</rt></ruby><ruby>全<rt>ぜん</rt></ruby><ruby>性<rt>せい</rt></ruby>や<ruby>快<rt>かい</rt></ruby><ruby>適<rt>てき</rt></ruby><ruby>性<rt>せい</rt></ruby>を<ruby>高<rt>たか</rt></ruby>めるため、2030<ruby>年<rt>ねん</rt></ruby><ruby>度<rt>ど</rt></ruby>にも<ruby>新<rt>しん</rt></ruby><ruby>型<rt>がた</rt></ruby><ruby>車<rt>しゃ</rt></ruby><ruby>両<rt>りょう</rt></ruby>を<ruby>投<rt>とう</rt></ruby><ruby>入<rt>にゅう</rt></ruby>する<ruby>方<rt>ほう</rt></ruby><ruby>針<rt>しん</rt></ruby>を<ruby>示<rt>した</rt></ruby>した。",
+            "zh": "北陸新幹線大阪延伸段雖於7月再次確定採用小濱-京都路線，但由於建設費用飆升及地方政府財政負擔等課題眾多，距離正式通車仍需漫長歲月。在此背景下，JR西日本針對連接大阪與敦賀的特急「Thunderbird」列車，提出計畫於2030年度引進新型車輛，以因應車輛老化並提高安全性與舒適度。"
+          },
+          {
+            "id": "p4",
+            "ja": "2026年の関西交通界では、フェリー航路からの撤退が決まる一方で、32年ぶりに復活した航空路線が登場するなど大きな動きが見られた。変化する利用者のニーズに応じた交通網の再編が着実に進行している。",
+            "jaRuby": "2026<ruby>年<rt>ねん</rt></ruby>の<ruby>関<rt>かん</rt></ruby><ruby>西<rt>さい</rt></ruby><ruby>交<rt>こう</rt></ruby><ruby>通<rt>つう</rt></ruby><ruby>界<rt>かい</rt></ruby>では、フェリー<ruby>航<rt>こう</rt></ruby><ruby>路<rt>ろ</rt></ruby>からの<ruby>撤<rt>てっ</rt></ruby><ruby>退<rt>たい</rt></ruby>が<ruby>決<rt>き</rt></ruby>まるいっぽうで、32<ruby>年<rt>ねん</rt></ruby>ぶりに<ruby>復<rt>ふく</rt></ruby><ruby>活<rt>かつ</rt></ruby>した<ruby>航<rt>こう</rt></ruby><ruby>空<rt>くう</rt></ruby><ruby>路<rt>ろ</rt></ruby><ruby>線<rt>せん</rt></ruby>が<ruby>登<rt>とう</rt></ruby><ruby>場<rt>じょう</rt></ruby>するなど<ruby>大<rt>おお</rt></ruby>きな<ruby>動<rt>うご</rt></ruby>きが<ruby>見<rt>み</rt></ruby>られた。<ruby>変<rt>へん</rt></ruby><ruby>化<rt>か</rt></ruby>する<ruby>利<rt>り</rt></ruby><ruby>用<rt>よう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>のニーズに<ruby>応<rt>おう</rt></ruby>じた<ruby>交<rt>こう</rt></ruby><ruby>通<rt>つう</rt></ruby><ruby>網<rt>もう</rt></ruby>の<ruby>再<rt>さい</rt></ruby><ruby>編<rt>へん</rt></ruby>が<ruby>着<rt>ちゃく</rt></ruby><ruby>実<rt>じつ</rt></ruby>に<ruby>進<rt>しん</rt></ruby><ruby>行<rt>こう</rt></ruby>している。",
+            "zh": "在2026年的關西交通界中，一方面出現了退出渡輪航線的決定，另一方面也有睽違32年重新復活的航空公司路線登場等重大動向。順應乘客需求轉變的交通網絡重組正著實推進中。"
+          }
+        ]
+      },
+      "keyPoints": [
+        {
+          "title": "なにわ筋線建設費膨脹至6400億日圓",
+          "detail": "雖然建設成本比最初預估翻倍至約6400億日圓，但大阪府與大阪市仍維持2031年春季通車的目標，南海特急「Rapi:t」亦預計直接駛入大阪站並更新車款。"
+        },
+        {
+          "title": "鐵道服務轉型：取消紙本吊牌廣告與擴大付費座席",
+          "detail": "因應智慧型手機普及，阪急電車將於2027年4月終止車廂吊牌廣告；JR西日本則持續擴充追加費用保證有座位的「Ureshito」付費服務。"
+        },
+        {
+          "title": "新幹線延伸面臨挑戰與特急列車硬體升級",
+          "detail": "北陸新幹線延伸至大阪路線雖確定，但因成本與財政問題通車遙遙無期；JR西日本預計於2030年度為特急「Thunderbird」投入新型車輛以因應車輛老化。"
+        }
+      ],
+      "impactAnalysis": {
+        "disclaimer": "以下是整理者的分析，不是新聞內容。",
+        "facts": [
+          "阪急電鐵決定自2027年4月起全線取消車廂紙本中吊廣告。",
+          "JR西日本正在擴大付費座席服務「Ureshito」的適用列車範圍。",
+          "「浪速筋線」建設費預估膨脹至約6400億日圓（約當初2倍），但仍維持2031年春通車目標。",
+          "北陸新幹線大阪延伸段於7月重新確定採用「小濱・京都路線」。",
+          "JR西日本計畫於2030年度為大阪至敦賀的特急列車「Thunderbird」引進新型車輛。"
+        ],
+        "inferences": [
+          "智慧型手機的完全普及使得鐵道乘客閱讀車廂紙本廣告的機率顯著下降，轉向數位化或取消實體廣告將成未來鐵道營運趨勢。",
+          "鐵道公司正從「一律同質的基礎服務」轉變為「針對高意願付款顧客提供收費舒適座席」的商業模式，以增加高附加價值收益。",
+          "建材與人力成本飆升嚴重衝擊日本重大基礎建設的預算控管，地方政府如何在巨額赤字壓力與建設效益間取得平衡將是關鍵。"
+        ]
+      },
+      "vocabulary": [
+        {
+          "id": "v-20261227-1",
+          "word": "岐路",
+          "reading": "きろ",
+          "pos": "名詞",
+          "jlpt": "N1",
+          "colorKey": "teal",
+          "meaningZh": "叉路；轉折點、分水嶺",
+          "newsExample": {
+            "ja": "スマートフォンの普及により紙媒体の広告は岐路に立たされており、阪急電鉄は2027年4月から全線で中づり広告の掲出を終了する。",
+            "zh": "隨著智慧型手機普及，紙本媒體廣告正面臨轉折點，阪急電鐵決定自2027年4月起在全線停止懸掛車廂吊牌廣告。",
+            "sourceLabel": "出自本篇精讀文章（依據日本経済新聞報導改寫）"
+          },
+          "collocations": [
+            "岐路に立つ（站在分水嶺／轉折點上）",
+            "人生の岐路（人生的十字路口）",
+            "歴史的岐路（歷史性的轉折點）"
+          ],
+          "context": "常用於描述事物、事業或人生面臨必須作出重大抉擇、轉變方向的關鍵節點。屬高階商務與新聞寫作常見詞彙。",
+          "extensionExample": {
+            "ja": "デジタル化の波に伴い、紙の書籍を発行してきた伝統的な出版社は経営の岐路に立たされている。",
+            "zh": "隨著數位化浪潮，出版紙本圖書的傳統出版社正面臨經營上的轉折點。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        },
+        {
+          "id": "v-20261227-2",
+          "word": "膨らむ",
+          "reading": "ふくらむ",
+          "pos": "自動詞（五段）",
+          "jlpt": "N1",
+          "colorKey": "coral",
+          "meaningZh": "膨脹；（費用、期待等）急劇增加",
+          "newsExample": {
+            "ja": "大阪市内を南北に貫く新線「なにわ筋線」は、建設費が当初の約2倍となる約6400億円へと膨らむ見通しとなった。",
+            "zh": "貫穿大阪市南北的新路線「浪速筋線」，建設費用預計將膨脹至當初約2倍的6400億日圓。",
+            "sourceLabel": "出自本篇精讀文章（依據日本経済新聞報導改寫）"
+          },
+          "collocations": [
+            "予算が膨らむ（預算暴增）",
+            "赤字が膨らむ（赤字擴大）",
+            "期待が膨らむ（期待高漲）"
+          ],
+          "context": "除表示物理上的膨脹（如氣球膨脹）外，在商務與經濟新聞中極常用於形容費用、預算、債務或希望等規模急速擴大。",
+          "extensionExample": {
+            "ja": "物価高騰と人件費の上昇により、新工場の建設費用は当初の想定を超えて膨らんでいる。",
+            "zh": "由於物價飆升與人事成本增加，新工廠的建設費用已超越最初預估並大幅暴增。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        },
+        {
+          "id": "v-20261227-3",
+          "word": "堅持",
+          "reading": "けんじ",
+          "pos": "名詞・他動詞（サ變）",
+          "jlpt": "N1",
+          "colorKey": "indigo",
+          "meaningZh": "堅持（立場、方針或目標不改變）",
+          "newsExample": {
+            "ja": "巨額の財政負担を押して、大阪府と大阪市は2031年春の開業目標を堅持する方針だ。",
+            "zh": "頂著如此巨額的財政負擔，大阪府與大阪市仍堅持2031年春季通車的目標方針。",
+            "sourceLabel": "出自本篇精讀文章（依據日本経済新聞報導改寫）"
+          },
+          "collocations": [
+            "目標を堅持する（堅持目標）",
+            "立場を堅持する（堅持立場）",
+            "方針を堅持する（堅持方針）"
+          ],
+          "context": "常用於政治、企業經營與外交新聞中，表示不屈服於外部壓力或困難，繼續貫徹既定的原則、路線或時間表。",
+          "extensionExample": {
+            "ja": "同社は苦しい財務状況にあっても、研究開発への投資を惜しまない独自の姿勢を堅持している。",
+            "zh": "該公司即使處於艱困的財務狀況中，仍堅持不吝於研發投資的獨特態度。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        },
+        {
+          "id": "v-20261227-4",
+          "word": "刷新",
+          "reading": "さっしん",
+          "pos": "名詞・他動詞（サ變）",
+          "jlpt": "N1",
+          "colorKey": "amber",
+          "meaningZh": "煥然一新、全面更新、改組",
+          "newsExample": {
+            "ja": "ラピートの車両自体も2031年にも初めて刷新される見通しとなっている。",
+            "zh": "Rapi:t車輛本身預計也將在2031年迎來首次全新改版。",
+            "sourceLabel": "出自本篇精讀文章（依據日本経済新聞報導改寫）"
+          },
+          "collocations": [
+            "イメージを刷新する（刷新形象）",
+            "人事体制を刷新する（改組人事體制）",
+            "システムを刷新する（全面更新系統）"
+          ],
+          "context": "指消除舊有的弊端、老舊狀態，大幅度更新或進行全新的改革。常用於企業形象、組織架構或產品設施的升級。",
+          "extensionExample": {
+            "ja": "経営陣は顧客の信頼を取り戻すため、来年度までに社内体制を刷新することを決定した。",
+            "zh": "經營團隊為了找回顧客的信任，決定於下年度前徹底改組公司內部體制。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        },
+        {
+          "id": "v-20261227-5",
+          "word": "老朽化",
+          "reading": "ろうきゅうか",
+          "pos": "名詞・自動詞（サ變）",
+          "jlpt": "N1",
+          "colorKey": "sage",
+          "meaningZh": "老舊化、老朽衰變",
+          "newsExample": {
+            "ja": "JR西日本は大阪と敦賀を結ぶ特急「サンダーバード」に対し、車両の老朽化に対応し安全性や快適性を高めるため、2030年度にも新型車両を投入する方針を示した。",
+            "zh": "JR西日本針對連接大阪與敦賀的特急「Thunderbird」列車，提出計畫於2030年度引進新型車輛，以因應車輛老化並提高安全性與舒適度。",
+            "sourceLabel": "出自本篇精讀文章（依據日本経済新聞報導改寫）"
+          },
+          "collocations": [
+            "インフラの老朽化（基礎設施老舊化）",
+            "老朽化した設備（老舊設備）",
+            "老朽化が進む（老舊化加劇）"
+          ],
+          "context": "指建築物、車輛、機械或社會基礎設施經過長時間使用而變舊衰變。在公共事業、公共安全與社會問題討論中出現頻率極高。",
+          "extensionExample": {
+            "ja": "高度経済成長期に建設されたインフラの老朽化対策は、自治体にとって緊急の課題となっている。",
+            "zh": "針對高度經濟成長期建造的基礎設施進行老舊對策，已成為地方政府的當務之急。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        }
+      ],
+      "grammar": {
+        "id": "g-20261227-1",
+        "pattern": "〜を押して",
+        "reading": "〜をおして",
+        "jlpt": "N1",
+        "meaningZh": "頂著…、不顧…、克服…（硬是進行某事）",
+        "nuance": "表示不顧嚴酷的客觀困難、強烈反對或糟糕狀況（如疾病、巨額負擔、惡劣天候等），堅持推動行動。帶有意志堅定或硬性強推的語感。",
+        "connection": "名詞 + を押して",
+        "articleExample": {
+          "ja": "巨額の財政負担を押して、大阪府と大阪市は2031年春の開業目標を堅持する方針だ。",
+          "zh": "頂著如此巨額的財政負擔，大阪府與大阪市仍堅持2031年春季通車的目標方針。",
+          "sourceLabel": "出自本篇精讀文章"
+        },
+        "extensionExamples": [
+          {
+            "ja": "社長は周囲の強い反対を押して、新規事業への巨額投資を決断した。",
+            "zh": "社長頂著周圍強烈的反對，決斷對新事業進行巨額投資。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          },
+          {
+            "ja": "彼は体調の不良を押して重要な商談に出席し、見事に契約を成立させた。",
+            "zh": "他不顧身體不適出席了重要的商務談判，並出色地促成了合約簽訂。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        ],
+        "comparisons": [
+          {
+            "pattern": "〜を押して",
+            "difference": "著重於「頂著客觀困難/負擔/反對仍強行採取行動」，後項通常接帶有積極意志的動作。"
+          },
+          {
+            "pattern": "〜をものともせずに",
+            "difference": "著重於「完全無視或不在乎障礙與危險」，強調勇氣、無畏的精神，口氣比「〜を押して」更有英勇感。"
+          }
+        ],
+        "commonMistakes": [
+          {
+            "wrong": "× 財政負担を押しで、開業目標を堅持する。",
+            "right": "○ 財政負担を押して、開業目標を堅持する。",
+            "explanation": "動詞「押す」的て形為「押して」，不可錯寫為濁音「押しで」。"
+          },
+          {
+            "wrong": "× 雨を押して、公園で遊んだ。（用於輕微日常玩樂不自然）",
+            "right": "○ 悪天候を押して、救援隊は現地に向かった。（用於具重大目的或克服困難時）",
+            "explanation": "「〜を押して」通常用於需要克服較大困難、具有重大目的或意志的正式場合，不宜隨意用於一般日常娛樂。"
+          }
+        ]
+      },
+      "issueNumber": 21
+    },
     {
       "id": "2026-12-26",
       "date": "2026-12-26",

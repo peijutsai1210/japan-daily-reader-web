@@ -1,7 +1,272 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-26T23:34:09.224Z",
+  "updatedAt": "2026-12-27T23:31:57.007Z",
   "editions": [
+    {
+      "id": "2026-12-28",
+      "date": "2026-12-28",
+      "displayDate": "2026年12月28日（一）",
+      "category": "経済・商業",
+      "tags": [
+        "日経平均",
+        "AI投資",
+        "株式市場"
+      ],
+      "source": {
+        "name": "日本経済新聞",
+        "url": "https://www.nikkei.com/article/DGXZQOFL234LTTT21C26A2000000/",
+        "publishedAt": "2026-12-27T23:15:00.000Z",
+        "publishedLabel": "2026年12月28日 08:15 JST",
+        "country": "JP"
+      },
+      "titleJa": "｢AI期待復活で日経平均9万円も｣　武者リサーチの武者氏",
+      "titleJaRuby": "｢<ruby>AI<rt>エーアイ</rt></ruby><ruby>期<rt>き</rt></ruby><ruby>待<rt>たい</rt></ruby><ruby>復<rt>ふく</rt></ruby><ruby>活<rt>かつ</rt></ruby>で<ruby>日<rt>にっ</rt></ruby><ruby>経<rt>けい</rt></ruby><ruby>平<rt>へい</rt></ruby><ruby>均<rt>きん</rt></ruby>9<ruby>万<rt>まん</rt></ruby><ruby>円<rt>えん</rt></ruby>も｣　<ruby>武<rt>む</rt></ruby><ruby>者<rt>しゃ</rt></ruby>リサーチの<ruby>武<rt>む</rt></ruby><ruby>者<rt>しゃ</rt></ruby><ruby>氏<rt>し</rt></ruby>",
+      "titleZh": "「AI期待復甦，日經指數上看9萬日圓」 武者Research武者氏如是說",
+      "originalExcerpt": {
+        "text": "2026年の日経平均株価は年前半から上昇基調となり、6月25日には7万2366円34銭と最高値を付けた。人工知能（AI）への成長期待を背景に半導体関連株を中心に相場全体をけん引した。もっとも、その後はAIの過剰投資などが意識され、伸び悩んでいる。武者リサーチで代表を務める武者陵司氏は「AI革命の先行きについて強気にみている」と主張し、27年の日経平均については最高値を上回る「8万5000〜9万円」と試算する。",
+        "attribution": "出典：日本経済新聞｜依法合理引用原文導言摘錄"
+      },
+      "article": {
+        "isAdapted": true,
+        "adaptationNotice": "編寫精讀文章｜JLPT N1・商務日文教材（依據日本経済新聞原報導事實改寫，非原文全文轉載）",
+        "level": "JLPT N1・商務日文",
+        "paragraphs": [
+          {
+            "id": "p1",
+            "ja": "2026年の日本株式市場において、日経平均株価は年前半を通じて極めて好調な上昇基調を維持し、6月25日には7万2366円34銭という過去最高値を記録するに至った。この相場の上昇を力強く牽引したのは、人工知能（AI）分野における技術革新と持続的な成長期待であり、特に半導体関連株を中心に世界中から大規模な投資資金が集中的に流入した。市場関係者の間では、先端テクノロジーの本格的な普及が日本企業の構造改革と収益拡大を後押しするとの前向きな見方が広がっていた。",
+            "jaRuby": "2026<ruby>年<rt>ねん</rt></ruby>の<ruby>日<rt>に</rt></ruby><ruby>本<rt>ほん</rt></ruby><ruby>株<rt>かぶ</rt></ruby><ruby>式<rt>しき</rt></ruby><ruby>市<rt>し</rt></ruby><ruby>場<rt>じょう</rt></ruby>において、<ruby>日<rt>にっ</rt></ruby><ruby>経<rt>けい</rt></ruby><ruby>平<rt>へい</rt></ruby><ruby>均<rt>きん</rt></ruby><ruby>株<rt>かぶ</rt></ruby><ruby>価<rt>か</rt></ruby>は<ruby>年<rt>ねん</rt></ruby><ruby>前<rt>ぜん</rt></ruby><ruby>半<rt>はん</rt></ruby>を<ruby>通<rt>つう</rt></ruby>じて<ruby>極<rt>きわ</rt></ruby>めて<ruby>好<rt>こう</rt></ruby><ruby>調<rt>ちょう</rt></ruby>な<ruby>上<rt>じょう</rt></ruby><ruby>昇<rt>しょう</rt></ruby><ruby>基<rt>き</rt></ruby><ruby>調<rt>ちょう</rt></ruby>を<ruby>維<rt>い</rt></ruby><ruby>持<rt>じ</rt></ruby>し、6<ruby>月<rt>がつ</rt></ruby>25<ruby>日<rt>にち</rt></ruby>には7<ruby>万<rt>まん</rt></ruby>2366<ruby>円<rt>えん</rt></ruby>34<ruby>銭<rt>せん</rt></ruby>という<ruby>過<rt>か</rt></ruby><ruby>去<rt>こ</rt></ruby><ruby>最<rt>さい</rt></ruby><ruby>高<rt>こう</rt></ruby><ruby>値<rt>ね</rt></ruby>を<ruby>記<rt>き</rt></ruby><ruby>録<rt>ろく</rt></ruby>するに<ruby>至<rt>いた</rt></ruby>った。この<ruby>相<rt>あい</rt></ruby><ruby>場<rt>ば</rt></ruby>の<ruby>上<rt>じょう</rt></ruby><ruby>昇<rt>しょう</rt></ruby>を<ruby>力<rt>ちから</rt></ruby><ruby>強<rt>づよ</rt></ruby>く<ruby>牽<rt>けん</rt></ruby><ruby>引<rt>いん</rt></ruby>したのは、<ruby>人<rt>じん</rt></ruby><ruby>工<rt>こう</rt></ruby><ruby>知<rt>ち</rt></ruby><ruby>能<rt>のう</rt></ruby>（AI）<ruby>分<rt>ぶん</rt></ruby><ruby>野<rt>や</rt></ruby>における<ruby>技<rt>ぎ</rt></ruby><ruby>術<rt>じゅつ</rt></ruby><ruby>革<rt>かく</rt></ruby><ruby>新<rt>しん</rt></ruby>と<ruby>持<rt>じ</rt></ruby><ruby>続<rt>ぞく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>成<rt>せい</rt></ruby><ruby>長<rt>ちょう</rt></ruby><ruby>期<rt>き</rt></ruby><ruby>待<rt>たい</rt></ruby>であり、<ruby>特<rt>とく</rt></ruby>に<ruby>半<rt>はん</rt></ruby><ruby>導<rt>どう</rt></ruby><ruby>体<rt>たい</rt></ruby><ruby>関<rt>かん</rt></ruby><ruby>連<rt>れん</rt></ruby><ruby>株<rt>かぶ</rt></ruby>を<ruby>中<rt>ちゅう</rt></ruby><ruby>心<rt>しん</rt></ruby>に<ruby>世<rt>せ</rt></ruby><ruby>界<rt>かい</rt></ruby><ruby>中<rt>じゅう</rt></ruby>から<ruby>大<rt>だい</rt></ruby><ruby>規<rt>き</rt></ruby><ruby>模<rt>ぼ</rt></ruby>な<ruby>投<rt>とう</rt></ruby><ruby>資<rt>し</rt></ruby><ruby>資<rt>し</rt></ruby><ruby>金<rt>きん</rt></ruby>が<ruby>集<rt>しゅう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>流<rt>りゅう</rt></ruby><ruby>入<rt>にゅう</rt></ruby>した。<ruby>市<rt>し</rt></ruby><ruby>場<rt>じょう</rt></ruby><ruby>関<rt>かん</rt></ruby><ruby>係<rt>けい</rt></ruby><ruby>者<rt>しゃ</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>では、<ruby>先<rt>せん</rt></ruby><ruby>端<rt>たん</rt></ruby>テクノロジーの<ruby>本<rt>ほん</rt></ruby><ruby>格<rt>かく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>普<rt>ふ</rt></ruby><ruby>及<rt>きゅう</rt></ruby>が<ruby>日<rt>に</rt></ruby><ruby>本<rt>ほん</rt></ruby><ruby>企<rt>き</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>の<ruby>構<rt>こう</rt></ruby><ruby>造<rt>ぞう</rt></ruby><ruby>革<rt>かく</rt></ruby><ruby>新<rt>しん</rt></ruby>と<ruby>収<rt>しゅう</rt></ruby><ruby>益<rt>えき</rt></ruby><ruby>擴<rt>かく</rt></ruby><ruby>大<rt>だい</rt></ruby>を<ruby>後<rt>あと</rt></ruby><ruby>押<rt>お</rt></ruby>しするとの<ruby>前<rt>まえ</rt></ruby><ruby>向<rt>む</rt></ruby>きな<ruby>見<rt>み</rt></ruby><ruby>方<rt>かた</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>がっていた。",
+            "zh": "在2026年的日本股市中，日經平均指數在上半年持續保持極為強勁的上漲基調，並於6月25日創下7萬2366.34日圓的歷史新高。強烈牽引本輪大盤上漲的，是對人工智慧（AI）領域技術創新與持續成長的期待，特別是以半導體相關股票為中心，來自全球的大規模投資資金集中流入。市場人士普遍認為，尖端科技的普及將有力推動日本企業進行結構改革與提升收益。"
+          },
+          {
+            "id": "p2",
+            "ja": "しかしながら、年後半に入るとAIインフラ構築に対する巨額の過剰投資への懸念が市場参加者の間で強く意識されるようになり、株価は高値圏で一時的に伸び悩む局面を迎えた。市場では期待の先行による買い注文が一巡したことで、投資家が企業の今後の収益化スピードや投資対効果の実態を慎重に見極める動きが強まった。さらに年末に向けては、相対的に出遅れていた銘柄への見直し買いが広がる一方、米国株式市場の動向や主要テック企業の決算発表を控えて投資家の慎重姿勢が見られた。",
+            "jaRuby": "しかしながら、<ruby>年<rt>ねん</rt></ruby><ruby>後<rt>ご</rt></ruby><ruby>半<rt>はん</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るとAIインフラ<ruby>構<rt>こう</rt></ruby><ruby>築<rt>ちく</rt></ruby>に<ruby>対<rt>たい</rt></ruby>する<ruby>巨<rt>きょ</rt></ruby><ruby>額<rt>がく</rt></ruby>の<ruby>過<rt>か</rt></ruby><ruby>剰<rt>じょう</rt></ruby><ruby>投<rt>とう</rt></ruby><ruby>資<rt>し</rt></ruby>への<ruby>懸<rt>けん</rt></ruby><ruby>念<rt>ねん</rt></ruby>が<ruby>市<rt>し</rt></ruby><ruby>場<rt>じょう</rt></ruby><ruby>参<rt>さん</rt></ruby><ruby>加<rt>か</rt></ruby><ruby>者<rt>しゃ</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>で<ruby>強<rt>つよ</rt></ruby>く<ruby>意<rt>い</rt></ruby><ruby>識<rt>しき</rt></ruby>されるようになり、<ruby>株<rt>かぶ</rt></ruby><ruby>価<rt>か</rt></ruby>は<ruby>高<rt>たか</rt></ruby><ruby>値<rt>ね</rt></ruby><ruby>圏<rt>けん</rt></ruby>で<ruby>一<rt>いち</rt></ruby><ruby>時<rt>じ</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>伸<rt>の</rt></ruby>び<ruby>悩<rt>なや</rt></ruby>む<ruby>局<rt>きょく</rt></ruby><ruby>面<rt>めん</rt></ruby>を<ruby>迎<rt>むか</rt></ruby>えた。<ruby>市<rt>し</rt></ruby><ruby>場<rt>じょう</rt></ruby>では<ruby>期<rt>き</rt></ruby><ruby>待<rt>たい</rt></ruby>の<ruby>先<rt>せん</rt></ruby><ruby>行<rt>こう</rt></ruby>による<ruby>買<rt>か</rt></ruby>い<ruby>注<rt>ちゅう</rt></ruby><ruby>文<rt>もん</rt></ruby>が<ruby>一<rt>いち</rt></ruby><ruby>巡<rt>じゅん</rt></ruby>したことで、<ruby>投<rt>とう</rt></ruby><ruby>資<rt>し</rt></ruby><ruby>家<rt>か</rt></ruby>が<ruby>企<rt>き</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>の<ruby>今<rt>こん</rt></ruby><ruby>後<rt>ご</rt></ruby>の<ruby>収<rt>しゅう</rt></ruby><ruby>益<rt>えき</rt></ruby><ruby>化<rt>か</rt></ruby>スピードや<ruby>投<rt>とう</rt></ruby><ruby>資<rt>し</rt></ruby><ruby>対<rt>たい</rt></ruby><ruby>效<rt>こう</rt></ruby><ruby>果<rt>か</rt></ruby>の<ruby>実<rt>じっ</rt></ruby><ruby>態<rt>たい</rt></ruby>を<ruby>慎<rt>しん</rt></ruby><ruby>重<rt>ちょう</rt></ruby>に<ruby>見<rt>み</rt></ruby><ruby>極<rt>きわ</rt></ruby>める<ruby>動<rt>うご</rt></ruby>きが<ruby>強<rt>つよ</rt></ruby>まった。さらに<ruby>年<rt>ねん</rt></ruby><ruby>末<rt>まつ</rt></ruby>に<ruby>向<rt>む</rt></ruby>けては、<ruby>相<rt>あい</rt></ruby><ruby>対<rt>たい</rt></ruby><ruby>的<rt>てき</rt></ruby>に出<ruby>遅<rt>おく</rt></ruby>れていた<ruby>銘<rt>めい</rt></ruby><ruby>柄<rt>がら</rt></ruby>への<ruby>見<rt>み</rt></ruby><ruby>直<rt>なお</rt></ruby>し<ruby>買<rt>か</rt></ruby>いが<ruby>広<rt>ひろ</rt></ruby>がる<ruby>一<rt>いっ</rt></ruby><ruby>方<rt>ほう</rt></ruby>、<ruby>米<rt>べい</rt></ruby><ruby>国<rt>こく</rt></ruby><ruby>株<rt>かぶ</rt></ruby><ruby>式<rt>しき</rt></ruby><ruby>市<rt>し</rt></ruby><ruby>場<rt>じょう</rt></ruby>の<ruby>動<rt>どう</rt></ruby><ruby>向<rt>こう</rt></ruby>や<ruby>主<rt>しゅ</rt></ruby><ruby>要<rt>よう</rt></ruby>テック<ruby>企<rt>き</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>の<ruby>決<rt>けっ</rt></ruby><ruby>算<rt>さん</rt></ruby><ruby>発<rt>はっ</rt></ruby><ruby>表<rt>ひょう</rt></ruby>を<ruby>控<rt>ひか</rt></ruby>えて<ruby>投<rt>とう</rt></ruby><ruby>資<rt>し</rt></ruby><ruby>家<rt>か</rt></ruby>の<ruby>慎<rt>しん</rt></ruby><ruby>重<rt>ちょう</rt></ruby><ruby>姿<rt>し</rt></ruby><ruby>勢<rt>せい</rt></ruby>が見られた。",
+            "zh": "然而，進入下半年後，對於AI基礎建設巨額過度投資的疑慮開始在市場參與者之間被高度重視，股市在高檔進入暫時停滯不前的情勢。隨著期待先行帶動的買盤告一段落，投資人開始謹慎審視企業未來的獲利速度與投資報酬率。此外，臨近年底，雖然漲幅落後的股票出現補漲重新評估買盤，但面臨美股走勢及主要科技巨頭即將公布的財報，投資人的觀望態度依然濃厚。"
+          },
+          {
+            "id": "p3",
+            "ja": "こうした市場環境の不透明感が高まる情勢の中で、武者リサーチで代表を務める武者陵司氏は、AI革命の将来的な発展可能性に対して引き続ききわめて強気な見解を維持している。武者氏は短期的な過剰投資懸念や警戒感の台頭を認めつつも、技術革新が産業構造全般にもたらす長期的な成長インパクトを見誤ってはならないと主張している。",
+            "jaRuby": "こうした<ruby>市<rt>し</rt></ruby><ruby>場<rt>じょう</rt></ruby><ruby>環<rt>かん</rt></ruby><ruby>境<rt>きょう</rt></ruby>の<ruby>不<rt>ふ</rt></ruby><ruby>透<rt>とう</rt></ruby><ruby>明<rt>めい</rt></ruby><ruby>感<rt>かん</rt></ruby>が<ruby>高<rt>たか</rt></ruby>まる<ruby>情<rt>じょう</rt></ruby><ruby>勢<rt>せい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で、<ruby>武<rt>む</rt></ruby><ruby>者<rt>しゃ</rt></ruby>リサーチで<ruby>代<rt>だい</rt></ruby><ruby>表<rt>ひょう</rt></ruby>を<ruby>務<rt>つと</rt></ruby>める<ruby>武<rt>む</rt></ruby><ruby>者<rt>しゃ</rt></ruby><ruby>陵<rt>りょう</rt></ruby><ruby>司<rt>じ</rt></ruby><ruby>氏<rt>し</rt></ruby>は、AI<ruby>革<rt>かく</rt></ruby><ruby>命<rt>めい</rt></ruby>の<ruby>将<rt>しょう</rt></ruby><ruby>来<rt>らい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>発<rt>はっ</rt></ruby><ruby>展<rt>てん</rt></ruby><ruby>可<rt>か</rt></ruby><ruby>能<rt>のう</rt></ruby><ruby>性<rt>せい</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して<ruby>引<rt>ひ</rt></ruby>き<ruby>続<rt>つづ</rt></ruby>いきわめて<ruby>強<rt>つよ</rt></ruby><ruby>気<rt>き</rt></ruby>な<ruby>見<rt>けん</rt></ruby><ruby>解<rt>かい</rt></ruby>を<ruby>維<rt>い</rt></ruby><ruby>持<rt>じ</rt></ruby>している。<ruby>武<rt>む</rt></ruby><ruby>者<rt>しゃ</rt></ruby><ruby>氏<rt>し</rt></ruby>は<ruby>短<rt>たん</rt></ruby><ruby>期<rt>き</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>過<rt>か</rt></ruby><ruby>剰<rt>じょう</rt></ruby><ruby>投<rt>とう</rt></ruby><ruby>資<rt>し</rt></ruby><ruby>懸<rt>けん</rt></ruby><ruby>念<rt>ねん</rt></ruby>や<ruby>警<rt>けい</rt></ruby><ruby>戒<rt>かい</rt></ruby><ruby>感<rt>かん</rt></ruby>の<ruby>台<rt>たい</rt></ruby><ruby>頭<rt>とう</rt></ruby>を<ruby>認<rt>みと</rt></ruby>めつつも、<ruby>技<rt>ぎ</rt></ruby><ruby>術<rt>じゅつ</rt></ruby><ruby>革<rt>かく</rt></ruby><ruby>新<rt>しん</rt></ruby>が<ruby>産<rt>さん</rt></ruby><ruby>業<rt>ぎょう</rt></ruby><ruby>構<rt>こう</rt></ruby><ruby>造<rt>ぞう</rt></ruby><ruby>全<rt>ぜん</rt></ruby><ruby>般<rt>はん</rt></ruby>にもたらす<ruby>長<rt>ちょう</rt></ruby><ruby>期<rt>き</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>成<rt>せい</rt></ruby><ruby>長<rt>ちょう</rt></ruby>インパクトを<ruby>見<rt>み</rt></ruby><ruby>誤<rt>あやま</rt></ruby>ってはならないと<ruby>主<rt>しゅ</rt></ruby><ruby>張<rt>ちょう</rt></ruby>している。",
+            "zh": "在市場環境不確定性升高的情勢下，擔任武者Research代表的武者陵司氏，對AI革命未來的發展潛力依然保持極為看好的看多立場。武者氏坦言雖然短期內過度投資疑慮與戒心有所抬頭，但他強調切不可低估技術創新為整體產業結構帶來的長期成長衝擊與影響。"
+          },
+          {
+            "id": "p4",
+            "ja": "同氏は現在の市場データや経済動向を踏まえた上で、2027年の日経平均株価については過去最高値を大きく上回る8万5000円から9万円という高水準に達する可能性があると試算している。大和証券の壁谷氏が27年3月末の株価を8万3000円と予測するなど他の専門家からも先行きの高値を見込む声が上がる中、AI期待の再燃が今後の株式市場における新たな上昇相場を切り開く鍵を握っていると言えよう。",
+            "jaRuby": "同<ruby>氏<rt>し</rt></ruby>は<ruby>現<rt>げん</rt></ruby><ruby>在<rt>ざい</rt></ruby>の<ruby>市<rt>し</rt></ruby><ruby>場<rt>じょう</rt></ruby>データや<ruby>経<rt>けい</rt></ruby><ruby>済<rt>ざい</rt></ruby><ruby>動<rt>どう</rt></ruby><ruby>向<rt>こう</rt></ruby>を<ruby>踏<rt>ふ</rt></ruby>まえた<ruby>上<rt>うえ</rt></ruby>で、2027<ruby>年<rt>ねん</rt></ruby>の<ruby>日<rt>にっ</rt></ruby><ruby>経<rt>けい</rt></ruby><ruby>平<rt>へい</rt></ruby><ruby>均<rt>きん</rt></ruby><ruby>株<rt>かぶ</rt></ruby><ruby>価<rt>か</rt></ruby>については<ruby>過<rt>か</rt></ruby><ruby>去<rt>こ</rt></ruby><ruby>最<rt>さい</rt></ruby><ruby>高<rt>こう</rt></ruby><ruby>値<rt>ね</rt></ruby>を<ruby>大<rt>おお</rt></ruby>きく<ruby>上<rt>うえ</rt></ruby><ruby>回<rt>まわ</rt></ruby>る8<ruby>万<rt>まん</rt></ruby>5000<ruby>円<rt>えん</rt></ruby>から9<ruby>万<rt>まん</rt></ruby><ruby>円<rt>えん</rt></ruby>という<ruby>高<rt>こう</rt></ruby><ruby>水<rt>すい</rt></ruby><ruby>準<rt>じゅん</rt></ruby>に<ruby>達<rt>たっ</rt></ruby>する<ruby>可<rt>か</rt></ruby><ruby>能<rt>のう</rt></ruby><ruby>性<rt>せい</rt></ruby>があると<ruby>試<rt>し</rt></ruby><ruby>算<rt>さん</rt></ruby>している。<ruby>大<rt>だ</rt></ruby><ruby>和<rt>いわ</rt></ruby><ruby>証<rt>しょう</rt></ruby><ruby>券<rt>けん</rt></ruby>の<ruby>壁<rt>かべ</rt></ruby><ruby>谷<rt>や</rt></ruby><ruby>氏<rt>し</rt></ruby>が27<ruby>年<rt>ねん</rt></ruby>3<ruby>月<rt>がつ</rt></ruby><ruby>末<rt>まつ</rt></ruby>の<ruby>株<rt>かぶ</rt></ruby><ruby>価<rt>か</rt></ruby>を8<ruby>万<rt>まん</rt></ruby>3000<ruby>円<rt>えん</rt></ruby>と<ruby>予<rt>よ</rt></ruby><ruby>測<rt>そく</rt></ruby>するなど<ruby>他<rt>ほか</rt></ruby>の<ruby>專<rt>せん</rt></ruby><ruby>門<rt>もん</rt></ruby><ruby>家<rt>か</rt></ruby>からも<ruby>先<rt>さき</rt></ruby><ruby>行<rt>ゆ</rt></ruby>きの<ruby>高<rt>たか</rt></ruby><ruby>値<rt>ね</rt></ruby>を<ruby>見<rt>み</rt></ruby><ruby>込<rt>こ</rt></ruby>む<ruby>声<rt>こえ</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がる<ruby>中<rt>なか</rt></ruby>、AI<ruby>期<rt>き</rt></ruby><ruby>待<rt>たい</rt></ruby>の<ruby>再<rt>さい</rt></ruby><ruby>燃<rt>ねん</rt></ruby>が<ruby>今<rt>こん</rt></ruby><ruby>後<rt>ご</rt></ruby>の<ruby>株<rt>かぶ</rt></ruby><ruby>式<rt>しき</rt></ruby><ruby>市<rt>し</rt></ruby><ruby>場<rt>じょう</rt></ruby>における<ruby>新<rt>あら</rt></ruby>たな<ruby>上<rt>じょう</rt></ruby><ruby>昇<rt>しょう</rt></ruby><ruby>相<rt>あい</rt></ruby><ruby>場<rt>ば</rt></ruby>を<ruby>切<rt>き</rt></ruby>り<ruby>開<rt>ひら</rt></ruby>く<ruby>鍵<rt>かぎ</rt></ruby>を<ruby>握<rt>にぎ</rt></ruby>っていると<ruby>言<rt>い</rt></ruby>えよう。",
+            "zh": "他在考量當前市場數據與經濟動向的基礎上，試算2027年日經平均指數有機會大幅突破歷史高位，達到8萬5000至9萬日圓的高點。大和證券的壁谷氏亦預測27年3月底株價可達8萬3000日圓，在多位專家看好未來高點的背景下，AI期待的再度燃起，可謂掌握著能否開啟未來股市全新大漲波段的關鍵。"
+          }
+        ]
+      },
+      "keyPoints": [
+        {
+          "title": "2026年日經指數創新高後陷入盤整",
+          "detail": "2026年6月25日日經指數受到半導體與AI成長期待帶動，創下7萬2366.34日圓歷史新高，但下半年因AI過度投資疑慮而高檔滯漲。"
+        },
+        {
+          "title": "武者陵司氏看好2027年上看9萬日圓",
+          "detail": "武者Research代表武者陵司主張對AI革命維持強氣立場，試算2027年日經指數將大幅超越歷史紀錄，達到8萬5000至9萬日圓。"
+        },
+        {
+          "title": "機構法人普遍看好未來大盤高點",
+          "detail": "大和證券壁谷氏亦預估2027年3月底日經指數將達8萬3000日圓；年末落後補漲股與美股科技股財報成為焦點。"
+        }
+      ],
+      "impactAnalysis": {
+        "disclaimer": "以下是整理者的分析，不是新聞內容。",
+        "facts": [
+          "2026年6月25日日經平均指數創下7萬2366円34銭的歷史新高。",
+          "武者陵司氏試算2027年日經指數將達8万5000〜9万円。",
+          "大和證券壁谷氏預測2027年3月末日經指數為8万3000円。"
+        ],
+        "inferences": [
+          "若科技巨頭在2027年的財報中證明AI投資的回報率，市場對過度投資的疑慮將逐漸消退。",
+          "當主要科技股盤整時，資金可能轉向落後補漲股票，帶動整體股市更健全的輪動。"
+        ]
+      },
+      "vocabulary": [
+        {
+          "id": "v-20261228-1",
+          "word": "牽引",
+          "reading": "けんいん",
+          "pos": "名詞・他動詞（サ変）",
+          "jlpt": "N1",
+          "colorKey": "teal",
+          "meaningZh": "牽引、帶動、拉動（經濟或團隊）",
+          "newsExample": {
+            "ja": "この相場の上昇を力強く牽引したのは、人工知能（AI）分野における技術革新と持続的な成長期待であり、特に半導体関連株を中心に世界中から大規模な投資資金が集中的に流入した。",
+            "zh": "強烈牽引本輪大盤上漲的，是對人工智慧（AI）領域技術創新與持續成長的期待，特別是以半導體相關股票為中心，來自全球的大規模投資資金集中流入。",
+            "sourceLabel": "出自本篇精讀文章（依據日本経済新聞報導改寫）"
+          },
+          "collocations": [
+            "相場を牽引する（帶動大盤）",
+            "市場の牽引役（市場的帶頭羊）",
+            "経済成長を牽引する（帶動經濟成長）"
+          ],
+          "context": "常用於商業新聞、經濟分析與企業報導，指某個產業、企業或因子拉動整體經濟或股市上漲。",
+          "extensionExample": {
+            "ja": "電気自動車市場の急成長が、バッテリー業界全体の業績を牽引している。",
+            "zh": "電動車市場的快速成長，正帶動著整體電池產業的業績。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        },
+        {
+          "id": "v-20261228-2",
+          "word": "意識",
+          "reading": "いしき",
+          "pos": "名詞・他動詞（サ変）",
+          "jlpt": "N1",
+          "colorKey": "coral",
+          "meaningZh": "意識到、注意到；（市場）關注、介意",
+          "newsExample": {
+            "ja": "しかしながら、年後半に入るとAIインフラ構築に対する巨額の過剰投資への懸念が市場参加者の間で強く意識されるようになり、株価は高値圏で一時的に伸び悩む局面を迎えた。",
+            "zh": "然而，進入下半年後，對於AI基礎建設巨額過度投資的疑慮開始在市場參與者之間被高度重視，股市在高檔進入暫時停滯不前的情勢。",
+            "sourceLabel": "出自本篇精讀文章（依據日本経済新聞報導改寫）"
+          },
+          "collocations": [
+            "過剰投資が意識される（介意過度投資）",
+            "リスクを意識する（意識到風險）",
+            "採算性を意識した経営（注重效益的經營）"
+          ],
+          "context": "在金融與商務日文中，「〜が意識される」常指市場參與者開始密切關注或介意某個特定的風險因素或經濟指標。",
+          "extensionExample": {
+            "ja": "米国の金利動向が意識され、株式市場では売り注文が先行した。",
+            "zh": "由於市場介意美國的利率走勢，股市中賣單佔據了主導地位。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        },
+        {
+          "id": "v-20261228-3",
+          "word": "局面",
+          "reading": "きょくめん",
+          "pos": "名詞",
+          "jlpt": "N1",
+          "colorKey": "indigo",
+          "meaningZh": "局面、情勢、階段",
+          "newsExample": {
+            "ja": "しかしながら、年後半に入るとAIインフラ構築に対する巨額の過剰投資への懸念が市場参加者の間で強く意識されるようになり、株価は高値圏で一時的に伸び悩む局面を迎えた。",
+            "zh": "然而，進入下半年後，對於AI基礎建設巨額過度投資的疑慮開始在市場參與者之間被高度重視，股市在高檔進入暫時停滯不前的情勢。",
+            "sourceLabel": "出自本篇精讀文章（依據日本経済新聞報導改寫）"
+          },
+          "collocations": [
+            "局面を迎える（迎來……的局面）",
+            "新しい局面に入る（進入新階段）",
+            "厳しい局面に直面する（直面嚴峻局面）"
+          ],
+          "context": "常用於經濟、政治與策略分析，用來描述事態發展過程中的某一特定階段或形勢轉折點。",
+          "extensionExample": {
+            "ja": "交渉は最終局面を迎え、双方の妥協点が探られている。",
+            "zh": "談判已進入最後階段，雙方正在尋求折衷方案。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        },
+        {
+          "id": "v-20261228-4",
+          "word": "台頭",
+          "reading": "たいとう",
+          "pos": "名詞・自動詞（サ変）",
+          "jlpt": "N1",
+          "colorKey": "amber",
+          "meaningZh": "抬頭、崛起、興起",
+          "newsExample": {
+            "ja": "武者氏は短期的な過剰投資懸念や警戒感の台頭を認めつつも、技術革新が産業構造全般にもたらす長期的な成長インパクトを見誤ってはならないと主張している。",
+            "zh": "武者氏坦言雖然短期內過度投資疑慮與戒心有所抬頭，但他強調切不可低估技術創新為整體產業結構帶來的長期成長衝擊與影響。",
+            "sourceLabel": "出自本篇精讀文章（依據日本経済新聞報導改寫）"
+          },
+          "collocations": [
+            "警戒感が台頭する（戒心抬頭）",
+            "新興企業の台頭（新興企業的崛起）",
+            "保護主義の台頭（保護主義的興起）"
+          ],
+          "context": "指某種勢力、傾向、思想或疑慮從無到有、顯著增強或顯露頭角。",
+          "extensionExample": {
+            "ja": "アジア市場において地場スタートアップの台頭が目立っている。",
+            "zh": "在亞洲市場中，在地初創企業的崛起尤為顯著。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        },
+        {
+          "id": "v-20261228-5",
+          "word": "試算",
+          "reading": "しさん",
+          "pos": "名詞・他動詞（サ変）",
+          "jlpt": "N1",
+          "colorKey": "sage",
+          "meaningZh": "試算、估算、預算推算",
+          "newsExample": {
+            "ja": "同氏は現在の市場データや経済動向を踏まえた上で、2027年の日経平均株価については過去最高値を大きく上回る8万5000円から9万円という高水準に達する可能性があると試算している。",
+            "zh": "他在考量當前市場數據與經濟動向的基礎上，試算2027年日經平均指數有機會大幅突破歷史高位，達到8萬5000至9萬日圓的高點。",
+            "sourceLabel": "出自本篇精讀文章（依據日本経済新聞報導改寫）"
+          },
+          "collocations": [
+            "株価を試算する（估算股價）",
+            "影響を試算する（試算影響幅度）",
+            "試算結果を発表する（公布試算結果）"
+          ],
+          "context": "常用於金融機構、經濟學家或政府發布根據理論模型或現有數據所推算出的未來預測數字。",
+          "extensionExample": {
+            "ja": "シンクタンクの試算によると、新税制の導入により税収が約1兆円増加する見込みだ。",
+            "zh": "根據智庫的試算，推行新稅制預計將使稅收增加約1兆日圓。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        }
+      ],
+      "grammar": {
+        "id": "g-20261228-1",
+        "pattern": "〜を踏まえた上で",
+        "reading": "〜をふまえたうえで",
+        "jlpt": "N1",
+        "meaningZh": "在考慮/立基於……的基礎之上，再進行下一個動作",
+        "nuance": "極具正式感與邏輯性的商務/新聞用語。表示充分考慮某種事實、經驗、數據或前提條件後，採取行動或作出推論判斷。",
+        "connection": "名詞＋を踏まえた上で",
+        "articleExample": {
+          "ja": "同氏は現在の市場データや経済動向を踏まえた上で、2027年の日経平均株価については過去最高値を大きく上回る8万5000円から9万円に達する可能性があると試算している。",
+          "zh": "他在考量當前市場數據與經濟動向的基礎上，試算2027年日經平均指數有機會大幅突破歷史高位，達到8萬5000至9萬日圓的高點。",
+          "sourceLabel": "出自本篇精讀文章"
+        },
+        "extensionExamples": [
+          {
+            "ja": "顧客からのフィードバックを踏まえた上で、製品の仕様変更を最終決定した。",
+            "zh": "在考量顧客反饋的基礎上，我們對產品規格的變更作出了最終決定。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          },
+          {
+            "ja": "過去の失敗を踏まえた上で、新しいリスク管理体制を構築しなければならない。",
+            "zh": "必須在吸取過去失敗經驗的基礎上，建立新的風險管理機制。",
+            "sourceLabel": "AI 編寫延伸例句",
+            "isAiGenerated": true
+          }
+        ],
+        "comparisons": [
+          {
+            "pattern": "〜を踏まえた上で",
+            "difference": "著重於「充分審視某項客觀事實、數據或經驗作為根基，進而做出後續行動或決定」。"
+          },
+          {
+            "pattern": "〜に基づいて",
+            "difference": "單純表示「依據某規範、標準或事實依據」，不一定強調經過仔細考量與審慎評估的過程。"
+          }
+        ],
+        "commonMistakes": [
+          {
+            "wrong": "× 過去の経験を踏まえたから、新しい戦略を立てた。",
+            "right": "○ 過去の経験を踏まえた上で、新しい戦略を立てた。",
+            "explanation": "「〜を踏まえる」作為前置條件時，應接續「〜た上で」或直接作修飾語「〜を踏まえて」，不可直接用「〜踏まえたから」表商務邏輯推演。"
+          },
+          {
+            "wrong": "× データを踏まえる上で、判断します。",
+            "right": "○ データを踏まえた上で、判断します。",
+            "explanation": "「踏まえる」必須使用過去式動詞連體形「踏まえた」才能接續「上で」。"
+          }
+        ]
+      },
+      "issueNumber": 22
+    },
     {
       "id": "2026-12-27",
       "date": "2026-12-27",

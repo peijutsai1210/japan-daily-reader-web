@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "lastRunAt": "2027-01-02T07:30:52.634+08:00",
-  "lastSuccessAt": "2027-01-02T07:30:52.634+08:00",
+  "lastRunAt": "2027-01-02T11:23:00.892+08:00",
+  "lastSuccessAt": "2027-01-02T11:23:00.892+08:00",
   "latestEditionDate": "2027-01-02",
   "latestSource": "日本経済新聞",
   "latestSourceUrl": "https://www.nikkei.com/article/DGXZQOGR0203H0S7A100C2000000/",
@@ -9,6 +9,13 @@
   "lastError": null,
   "schedule": "每日台灣時間 07:30（UTC 23:30，含週末假日）",
   "history": [
+    {
+      "runAt": "2027-01-02T11:23:00.892+08:00",
+      "status": "ok",
+      "editionDate": "2027-01-02",
+      "source": "日本経済新聞",
+      "message": "今日（2027-01-02）晨報已存在，保留既有內容不覆蓋"
+    },
     {
       "runAt": "2027-01-02T07:30:52.634+08:00",
       "status": "ok",
@@ -211,13 +218,6 @@
       "editionDate": "2026-12-26",
       "source": "日本経済新聞",
       "message": "成功生成 2026-12-26 晨報（來源：日本経済新聞）"
-    },
-    {
-      "runAt": "2026-12-25T16:00:05.194+08:00",
-      "status": "ok",
-      "editionDate": "2026-12-25",
-      "source": "日本経済新聞",
-      "message": "今日（2026-12-25）晨報已存在，保留既有內容不覆蓋"
     }
   ]
 }
